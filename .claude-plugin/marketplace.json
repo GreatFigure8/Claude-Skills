@@ -517,6 +517,20 @@
       "skills": [
         "./"
       ]
+    },
+    {
+      "name": "eplus-great-plains-source",
+      "description": "Query and profile ePlus's Microsoft Dynamics GP (Great Plains) databases through the ePlus SQL Server MCP for the GP-to-Oracle Fusion conversion: routes finance concepts (COA, trial balance, journals, AP, AR, bank, multicurrency, tax, SOP/POP/inventory) to verified tables, keys and codes, with tested T-SQL and ePlus data-quality traps.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "eplus",
+      "source": "./Skills/eplus-great-plains-source",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
     }
   ]
 }

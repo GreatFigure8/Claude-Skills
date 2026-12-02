@@ -1,0 +1,5789 @@
+{
+ "CM20200": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/financial/cm-transaction-cm20200/",
+  "fields": [
+   [
+    "CMRECNUM",
+    "Record Number"
+   ],
+   [
+    "sRecNum",
+    "Record Number String"
+   ],
+   [
+    "RCRDSTTS",
+    "Record Status"
+   ],
+   [
+    "CHEKBKID",
+    "Checkbook ID"
+   ],
+   [
+    "CMTrxNum",
+    "CM Trx Number"
+   ],
+   [
+    "CMTrxType",
+    "CM Trx Type"
+   ],
+   [
+    "TRXDATE",
+    "TRX Date"
+   ],
+   [
+    "GLPOSTDT",
+    "GL Posting Date"
+   ],
+   [
+    "TRXAMNT",
+    "TRX Amount"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CMLinkID",
+    "CMLinkID"
+   ],
+   [
+    "paidtorcvdfrom",
+    "Paid ToRcvd From"
+   ],
+   [
+    "DSCRIPTN",
+    "Description"
+   ],
+   [
+    "Recond",
+    "Reconciled"
+   ],
+   [
+    "RECONUM",
+    "Reconcile Number"
+   ],
+   [
+    "ClrdAmt",
+    "Cleared Amount"
+   ],
+   [
+    "clearedate",
+    "Cleared Date"
+   ],
+   [
+    "VOIDED",
+    "Voided"
+   ],
+   [
+    "VOIDDATE",
+    "Void Date"
+   ],
+   [
+    "VOIDPDATE",
+    "Void GL Posting Date"
+   ],
+   [
+    "VOIDDESC",
+    "Void Description"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "AUDITTRAIL",
+    "Audit Trail Code"
+   ],
+   [
+    "DEPTYPE",
+    "Deposit Type"
+   ],
+   [
+    "SOURCDOC",
+    "Source Document"
+   ],
+   [
+    "SRCDOCTYP",
+    "Source Doc Type"
+   ],
+   [
+    "SRCDOCNUM",
+    "Source Doc Number"
+   ],
+   [
+    "POSTEDDT",
+    "Posted Date"
+   ],
+   [
+    "PTDUSRID",
+    "Posted User ID"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "MDFUSRID",
+    "Modified User ID"
+   ],
+   [
+    "USERDEF1",
+    "User Defined 1"
+   ],
+   [
+    "USERDEF2",
+    "User Defined 2"
+   ],
+   [
+    "ORIGAMT",
+    "Originating Amount"
+   ],
+   [
+    "Checkbook_Amount",
+    "Checkbook Amount"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "EXGTBLID",
+    "Exchange Table ID"
+   ],
+   [
+    "XCHGRATE",
+    "Exchange Rate"
+   ],
+   [
+    "EXCHDATE",
+    "Exchange Date"
+   ],
+   [
+    "TIME1",
+    "Time"
+   ],
+   [
+    "RTCLCMTD",
+    "Rate Calculation Method"
+   ],
+   [
+    "EXPNDATE",
+    "Expiration Date"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "DECPLCUR",
+    "Decimal Places Currency"
+   ],
+   [
+    "DENXRATE",
+    "Denomination Exchange Rate"
+   ],
+   [
+    "MCTRXSTT",
+    "MC Transaction State"
+   ],
+   [
+    "Xfr_Record_Number",
+    "Xfr Record Number"
+   ],
+   [
+    "EFTFLAG",
+    "EFT Flag"
+   ],
+   [
+    "VNDCHKNM",
+    "Vendor Check Name"
+   ]
+  ],
+  "enums": {
+   "MCTRXSTT": "0\tEuro currency is not created or no denomination currencies are enabled.\n\t\t1\tOriginating is not a denomination; Functional is not a denomination\n\t\t2\tOriginating is not a denomination; Functional is the Euro currency.\n\t\t3\tOriginating is not a denomination; Functional is a denomination.\n\t\t4\tOriginating is a denomination; Functional is not a denomination.\n\t\t5\tOriginating is a denomination; Functional is a denomination.\n\t\t6\tOriginating is a denomination; Functional is the Euro currency.\n\t\t7\tOriginating is the Euro currency; Functional is a denomination.\n\t\t8\tOriginating is the Euro currency; Functional is not a denomination."
+  }
+ },
+ "CM20300": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/financial/cm-receipt-cm20300/",
+  "fields": [
+   [
+    "CMRECNUM",
+    "Record Number"
+   ],
+   [
+    "sRecNum",
+    "Record Number String"
+   ],
+   [
+    "CNTRLTYP",
+    "Control Type"
+   ],
+   [
+    "DEPOSITED",
+    "Deposited"
+   ],
+   [
+    "MDFUSRID",
+    "Modified User ID"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "CHEKBKID",
+    "Checkbook ID"
+   ],
+   [
+    "depositnumber",
+    "Deposit Number"
+   ],
+   [
+    "RCPTNMBR",
+    "Receipt Number"
+   ],
+   [
+    "receiptdate",
+    "Receipt Date"
+   ],
+   [
+    "RCPTAMT",
+    "Receipt Amount"
+   ],
+   [
+    "RcpType",
+    "Receipt Type"
+   ],
+   [
+    "CARDNAME",
+    "Card Name"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "BANKNAME",
+    "Bank Name"
+   ],
+   [
+    "BNKBRNCH",
+    "Bank Branch"
+   ],
+   [
+    "GLPOSTDT",
+    "GL Posting Date"
+   ],
+   [
+    "POSTEDDT",
+    "Posted Date"
+   ],
+   [
+    "PTDUSRID",
+    "Posted User ID"
+   ],
+   [
+    "CMLinkID",
+    "CMLinkID"
+   ],
+   [
+    "RcvdFrom",
+    "Received From"
+   ],
+   [
+    "DSCRIPTN",
+    "Description"
+   ],
+   [
+    "VOIDED",
+    "Voided"
+   ],
+   [
+    "VOIDDATE",
+    "Void Date"
+   ],
+   [
+    "VOIDPDATE",
+    "Void GL Posting Date"
+   ],
+   [
+    "VOIDDESC",
+    "Void Description"
+   ],
+   [
+    "USERDEF1",
+    "User Defined 1"
+   ],
+   [
+    "USERDEF2",
+    "User Defined 2"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "RCRDSTTS",
+    "Record Status"
+   ],
+   [
+    "SOURCDOC",
+    "Source Document"
+   ],
+   [
+    "SRCDOCNUM",
+    "Source Doc Number"
+   ],
+   [
+    "SRCDOCTYP",
+    "Source Doc Type"
+   ],
+   [
+    "AUDITTRAIL",
+    "Audit Trail Code"
+   ],
+   [
+    "ORIGAMT",
+    "Originating Amount"
+   ],
+   [
+    "Checkbook_Amount",
+    "Checkbook Amount"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "RCVGRATETPID",
+    "Receiving Rate Type ID"
+   ],
+   [
+    "EXGTBLID",
+    "Exchange Table ID"
+   ],
+   [
+    "XCHGRATE",
+    "Exchange Rate"
+   ],
+   [
+    "Receiving_Exchange_Rate",
+    "Receiving Exchange Rate"
+   ],
+   [
+    "EXCHDATE",
+    "Exchange Date"
+   ],
+   [
+    "TIME1",
+    "Time"
+   ],
+   [
+    "RTCLCMTD",
+    "Rate Calculation Method"
+   ],
+   [
+    "RCVGRTCLCMTD",
+    "Receiving Rate Calc Method"
+   ],
+   [
+    "EXPNDATE",
+    "Expiration Date"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "DECPLCUR",
+    "Decimal Places Currency"
+   ],
+   [
+    "RLGANLOS",
+    "Realized Gain-Loss Amount"
+   ],
+   [
+    "Cash_Account_Index",
+    "Cash Account Index"
+   ],
+   [
+    "Realized_GL_Account_Inde",
+    "Realized GL Account Index"
+   ],
+   [
+    "DENXRATE",
+    "Denomination Exchange Rate"
+   ],
+   [
+    "MCTRXSTT",
+    "MC Transaction State"
+   ],
+   [
+    "Receiving_DenomEXRate",
+    "Receiving Denomination Exchange Rate"
+   ],
+   [
+    "Receiving_MC_Transaction",
+    "Receiving MC Transaction State"
+   ],
+   [
+    "PMNTNMBR",
+    "Payment Number"
+   ],
+   [
+    "EFTFLAG",
+    "EFT Flag"
+   ]
+  ],
+  "enums": {
+   "MCTRXSTT": "0\tEuro currency is not created or no denomination currencies are enabled.\n\t\t1\tOriginating is not a denomination; Functional is not a denomination\n\t\t2\tOriginating is not a denomination; Functional is the Euro currency.\n\t\t3\tOriginating is not a denomination; Functional is a denomination.\n\t\t4\tOriginating is a denomination; Functional is not a denomination.\n\t\t5\tOriginating is a denomination; Functional is a denomination.\n\t\t6\tOriginating is a denomination; Functional is the Euro currency.\n\t\t7\tOriginating is the Euro currency; Functional is a denomination.\n\t\t8\tOriginating is the Euro currency; Functional is not a denomination."
+  }
+ },
+ "RM20101": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/sales/rm-open-file-rm20101/",
+  "fields": [
+   [
+    "CUSTNMBR",
+    "Customer Number"
+   ],
+   [
+    "CPRCSTNM",
+    "Corporate Customer Number"
+   ],
+   [
+    "DOCNUMBR",
+    "Document Number"
+   ],
+   [
+    "CHEKNMBR",
+    "Check Number"
+   ],
+   [
+    "BACHNUMB",
+    "Batch Number"
+   ],
+   [
+    "BCHSOURC",
+    "Batch Source"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "RMDTYPAL",
+    "RM Document Type-All"
+   ],
+   [
+    "CSHRCTYP",
+    "Cash Receipt Type"
+   ],
+   [
+    "CBKIDCRD",
+    "Checkbook ID Credit Card"
+   ],
+   [
+    "CBKIDCSH",
+    "Checkbook ID Cash"
+   ],
+   [
+    "CBKIDCHK",
+    "Checkbook ID Check"
+   ],
+   [
+    "DUEDATE",
+    "Due Date"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "POSTDATE",
+    "Post Date"
+   ],
+   [
+    "PSTUSRID",
+    "Post User ID"
+   ],
+   [
+    "GLPOSTDT",
+    "GL Posting Date"
+   ],
+   [
+    "LSTEDTDT",
+    "Last Edit Date"
+   ],
+   [
+    "LSTUSRED",
+    "Last User to Edit"
+   ],
+   [
+    "ORTRXAMT",
+    "Original Trx Amount"
+   ],
+   [
+    "CURTRXAM",
+    "Current Trx Amount"
+   ],
+   [
+    "SLSAMNT",
+    "Sales Amount"
+   ],
+   [
+    "COSTAMNT",
+    "Cost Amount"
+   ],
+   [
+    "FRTAMNT",
+    "Freight Amount"
+   ],
+   [
+    "MISCAMNT",
+    "Misc Amount"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "COMDLRAM",
+    "Commission Dollar Amount"
+   ],
+   [
+    "CASHAMNT",
+    "Cash Amount"
+   ],
+   [
+    "DISTKNAM",
+    "Discount Taken Amount"
+   ],
+   [
+    "DISAVAMT",
+    "Discount Available Amount"
+   ],
+   [
+    "DISAVTKN",
+    "Discount Available Taken"
+   ],
+   [
+    "DISCRTND",
+    "Discount Returned"
+   ],
+   [
+    "DISCDATE",
+    "Discount Date"
+   ],
+   [
+    "DSCDLRAM",
+    "Discount Dollar Amount"
+   ],
+   [
+    "DSCPCTAM",
+    "Discount Percent Amount"
+   ],
+   [
+    "WROFAMNT",
+    "Write Off Amount"
+   ],
+   [
+    "TRXDSCRN",
+    "Transaction Description"
+   ],
+   [
+    "CSPORNBR",
+    "Customer Purchase Order Number"
+   ],
+   [
+    "SLPRSNID",
+    "Salesperson ID"
+   ],
+   [
+    "SLSTERCD",
+    "Sales Territory Code"
+   ],
+   [
+    "DINVPDOF",
+    "Date Invoice Paid Off"
+   ],
+   [
+    "PPSAMDED",
+    "PPS Amount Deducted"
+   ],
+   [
+    "GSTDSAMT",
+    "GST Discount Amount"
+   ],
+   [
+    "DELETE1",
+    "Delete"
+   ],
+   [
+    "AGNGBUKT",
+    "Aging Bucket"
+   ],
+   [
+    "VOIDSTTS",
+    "Void Status"
+   ],
+   [
+    "VOIDDATE",
+    "Void Date"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "TRDISAMT",
+    "Trade Discount Amount"
+   ],
+   [
+    "SLSCHDID",
+    "Sales Schedule ID"
+   ],
+   [
+    "FRTSCHID",
+    "Freight Schedule ID"
+   ],
+   [
+    "MSCSCHID",
+    "Misc Schedule ID"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "Tax_Date",
+    "Tax Date"
+   ],
+   [
+    "APLYWITH",
+    "Apply Withholding"
+   ],
+   [
+    "SALEDATE",
+    "Sale Date"
+   ],
+   [
+    "CORRCTN",
+    "Correction"
+   ],
+   [
+    "SIMPLIFD",
+    "Simplified"
+   ],
+   [
+    "Electronic",
+    "Electronic"
+   ],
+   [
+    "ECTRX",
+    "EC Transaction"
+   ],
+   [
+    "BKTSLSAM",
+    "Backout Sales Amount"
+   ],
+   [
+    "BKTFRTAM",
+    "Backout Freight Amount"
+   ],
+   [
+    "BKTMSCAM",
+    "Backout Misc Amount"
+   ],
+   [
+    "BackoutTradeDisc",
+    "Backout Trade Discount Amount"
+   ],
+   [
+    "Factoring",
+    "Factoring"
+   ],
+   [
+    "DIRECTDEBIT",
+    "Direct Debit"
+   ],
+   [
+    "ADRSCODE",
+    "Address Code"
+   ],
+   [
+    "EFTFLAG",
+    "EFT Flag"
+   ]
+  ],
+  "enums": {
+   "RMDTYPAL": "0\tBalance Carried Forward\n1\tSales / Invoice\n2\tScheduled Payments\n3\tDebit Memo\n4\tFinance Charge\n5\tService Repairs\n6\tWarranties\n7\tCredit Memo\n8\tReturns\n9\tPayments",
+   "ECTRX": "0\tNot an EU Transaction.\n1\tEU Transaction."
+  }
+ },
+ "PM20000": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/purchasing/pm-transaction-open-file-pm20000/",
+  "fields": [
+   [
+    "VCHRNMBR",
+    "Voucher Number"
+   ],
+   [
+    "VENDORID",
+    "Vendor ID"
+   ],
+   [
+    "DOCTYPE",
+    "Document Type"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "DOCNUMBR",
+    "Document Number"
+   ],
+   [
+    "DOCAMNT",
+    "Document Amount"
+   ],
+   [
+    "CURTRXAM",
+    "Current Trx Amount"
+   ],
+   [
+    "DISTKNAM",
+    "Discount Taken Amount"
+   ],
+   [
+    "DISCAMNT",
+    "Discount Amount"
+   ],
+   [
+    "DSCDLRAM",
+    "Discount Dollar Amount"
+   ],
+   [
+    "BACHNUMB",
+    "Batch Number"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "BCHSOURC",
+    "Batch Source"
+   ],
+   [
+    "DISCDATE",
+    "Discount Date"
+   ],
+   [
+    "DUEDATE",
+    "Due Date"
+   ],
+   [
+    "PORDNMBR",
+    "Purchase Order Number"
+   ],
+   [
+    "TEN99AMNT",
+    "1099 Amount"
+   ],
+   [
+    "WROFAMNT",
+    "Write Off Amount"
+   ],
+   [
+    "DISAMTAV",
+    "Discount Amount Available"
+   ],
+   [
+    "TRXDSCRN",
+    "Transaction Description"
+   ],
+   [
+    "UN1099AM",
+    "Unapplied 1099 Amount"
+   ],
+   [
+    "BKTPURAM",
+    "Backout Purchases Amount"
+   ],
+   [
+    "BKTFRTAM",
+    "Backout Freight Amount"
+   ],
+   [
+    "BKTMSCAM",
+    "Backout Misc Amount"
+   ],
+   [
+    "VOIDED",
+    "Voided"
+   ],
+   [
+    "HOLD",
+    "Hold"
+   ],
+   [
+    "CHEKBKID",
+    "Checkbook ID"
+   ],
+   [
+    "DINVPDOF",
+    "Date Invoice Paid Off"
+   ],
+   [
+    "PPSAMDED",
+    "PPS Amount Deducted"
+   ],
+   [
+    "PPSTAXRT",
+    "PPS Tax Rate"
+   ],
+   [
+    "PGRAMSBJ",
+    "Percent Of Gross Amount Subject"
+   ],
+   [
+    "GSTDSAMT",
+    "GST Discount Amount"
+   ],
+   [
+    "POSTEDDT",
+    "Posted Date"
+   ],
+   [
+    "PTDUSRID",
+    "Posted User ID"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "MDFUSRID",
+    "Modified User ID"
+   ],
+   [
+    "PYENTTYP",
+    "Payment Entry Type"
+   ],
+   [
+    "CARDNAME",
+    "Card Name"
+   ],
+   [
+    "PRCHAMNT",
+    "Purchases Amount"
+   ],
+   [
+    "TRDISAMT",
+    "Trade Discount Amount"
+   ],
+   [
+    "MSCCHAMT",
+    "Misc Charges Amount"
+   ],
+   [
+    "FRTAMNT",
+    "Freight Amount"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "TTLPYMTS",
+    "Total Payments"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "PCHSCHID",
+    "Purchase Schedule ID"
+   ],
+   [
+    "FRTSCHID",
+    "Freight Schedule ID"
+   ],
+   [
+    "MSCSCHID",
+    "Misc Schedule ID"
+   ],
+   [
+    "PSTGDATE",
+    "Posting Date"
+   ],
+   [
+    "DISAVTKN",
+    "Discount Available Taken"
+   ],
+   [
+    "CNTRLTYP",
+    "Control Type"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "PRCTDISC",
+    "Percent Discount"
+   ],
+   [
+    "RETNAGAM",
+    "Retainage Amount"
+   ],
+   [
+    "ICTRX",
+    "IC TRX"
+   ],
+   [
+    "Tax_Date",
+    "Tax Date"
+   ],
+   [
+    "PRCHDATE",
+    "Purchase Date"
+   ],
+   [
+    "CORRCTN",
+    "Correction"
+   ],
+   [
+    "SIMPLIFD",
+    "Simplified"
+   ],
+   [
+    "BNKRCAMT",
+    "Bank Receipts Amount"
+   ],
+   [
+    "APLYWITH",
+    "Apply Withholding"
+   ],
+   [
+    "Electronic",
+    "Electronic"
+   ],
+   [
+    "ECTRX",
+    "EC Transaction"
+   ],
+   [
+    "DocPrinted",
+    "DocPrinted"
+   ],
+   [
+    "TaxInvReqd",
+    "Tax Invoice Required"
+   ],
+   [
+    "VNDCHKNM",
+    "Vendor Check Name"
+   ],
+   [
+    "BackoutTradeDisc",
+    "Backout Trade Discount Amount"
+   ],
+   [
+    "CBVAT",
+    "Cash Based VAT"
+   ],
+   [
+    "VADCDTRO",
+    "Vendor Address Code - Remit To"
+   ],
+   [
+    "TEN99TYPE",
+    "1099 Type"
+   ],
+   [
+    "TEN99BOXNUMBER",
+    "1099 Box Number"
+   ],
+   [
+    "PONUMBER",
+    "PO Number"
+   ],
+   [
+    "Workflow_Status",
+    "Workflow Status"
+   ],
+   [
+    "InvoiceReceiptDate",
+    "Invoice Receipt Date"
+   ],
+   [
+    "LNGDESC",
+    "Long Description2"
+   ]
+  ],
+  "enums": {
+   "DOCTYPE": "1\tInvoice\n2\tFinance Charge\n3\tMiscellaneous Charges\n4\tReturn\n5\tCredit Memo",
+   "PYENTTYP": "0\tCheck\n1\tCash\n2\tCredit Card",
+   "CNTRLTYP": "0\tVoucher types\n1\tPayment types\n2\tPrinted alignment forms",
+   "ICTRX": "0\tNot intercompany.\n1\tIntercompany",
+   "ECTRX": "0\tNot an EU Transaction.\n1\tEU Transaction.",
+   "DocPrinted": "0\tRecord has not been printed.\n1\tRecord has been printed."
+  }
+ },
+ "SOP30200": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/sales/sales-transaction-history-sop30200/",
+  "fields": [
+   [
+    "SOPTYPE",
+    "SOP Type"
+   ],
+   [
+    "SOPNUMBE",
+    "SOP Number"
+   ],
+   [
+    "ORIGTYPE",
+    "Original Type"
+   ],
+   [
+    "ORIGNUMB",
+    "Original Number"
+   ],
+   [
+    "DOCID",
+    "Document ID"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "GLPOSTDT",
+    "GL Posting Date"
+   ],
+   [
+    "QUOTEDAT",
+    "Quote Date"
+   ],
+   [
+    "QUOEXPDA",
+    "Quote Expiration Date"
+   ],
+   [
+    "ORDRDATE",
+    "Order Date"
+   ],
+   [
+    "INVODATE",
+    "Invoice Date"
+   ],
+   [
+    "BACKDATE",
+    "Back Order Date"
+   ],
+   [
+    "RETUDATE",
+    "Return Date"
+   ],
+   [
+    "ReqShipDate",
+    "Requested Ship Date"
+   ],
+   [
+    "FUFILDAT",
+    "Fulfillment Date"
+   ],
+   [
+    "ACTLSHIP",
+    "Actual Ship Date"
+   ],
+   [
+    "DISCDATE",
+    "Discount Date"
+   ],
+   [
+    "DUEDATE",
+    "Due Date"
+   ],
+   [
+    "REPTING",
+    "Repeating"
+   ],
+   [
+    "TRXFREQU",
+    "TRX Frequency"
+   ],
+   [
+    "TIMEREPD",
+    "Times Repeated"
+   ],
+   [
+    "TIMETREP",
+    "Times To Repeat"
+   ],
+   [
+    "DYSTINCR",
+    "Days to Increment"
+   ],
+   [
+    "DTLSTREP",
+    "Date Last Repeated"
+   ],
+   [
+    "DSTBTCH1",
+    "Dest Batch 1"
+   ],
+   [
+    "DSTBTCH2",
+    "Dest Batch 2"
+   ],
+   [
+    "USDOCID1",
+    "Use Document ID 1"
+   ],
+   [
+    "USDOCID2",
+    "Use Document ID 2"
+   ],
+   [
+    "DISCFRGT",
+    "Discount Available Freight"
+   ],
+   [
+    "ORDAVFRT",
+    "Originating Discount Available Freight"
+   ],
+   [
+    "DISCMISC",
+    "Discount Available Misc"
+   ],
+   [
+    "ORDAVMSC",
+    "Originating Discount Available Misc"
+   ],
+   [
+    "DISAVAMT",
+    "Discount Available Amount"
+   ],
+   [
+    "ORDAVAMT",
+    "Originating Discount Available Amount"
+   ],
+   [
+    "DISCRTND",
+    "Discount Returned"
+   ],
+   [
+    "ORDISRTD",
+    "Originating Discount Returned"
+   ],
+   [
+    "DISTKNAM",
+    "Discount Taken Amount"
+   ],
+   [
+    "ORDISTKN",
+    "Originating Discount Taken Amount"
+   ],
+   [
+    "DSCPCTAM",
+    "Discount Percent Amount"
+   ],
+   [
+    "DSCDLRAM",
+    "Discount Dollar Amount"
+   ],
+   [
+    "ORDDLRAT",
+    "Originating Discount Dollar Amount"
+   ],
+   [
+    "DISAVTKN",
+    "Discount Available Taken"
+   ],
+   [
+    "ORDATKN",
+    "Originating Discount Available Taken"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "PRCLEVEL",
+    "PriceLevel"
+   ],
+   [
+    "LOCNCODE",
+    "Location Code"
+   ],
+   [
+    "BCHSOURC",
+    "Batch Source"
+   ],
+   [
+    "BACHNUMB",
+    "Batch Number"
+   ],
+   [
+    "CUSTNMBR",
+    "Customer Number"
+   ],
+   [
+    "CUSTNAME",
+    "Customer Name"
+   ],
+   [
+    "CSTPONBR",
+    "Customer PO Number"
+   ],
+   [
+    "PROSPECT",
+    "Prospect"
+   ],
+   [
+    "MSTRNUMB",
+    "Master Number"
+   ],
+   [
+    "PCKSLPNO",
+    "Packing Slip Number"
+   ],
+   [
+    "PICTICNU",
+    "Picking Ticket Number"
+   ],
+   [
+    "MRKDNAMT",
+    "Markdown Amount"
+   ],
+   [
+    "ORMRKDAM",
+    "Originating Markdown Amount"
+   ],
+   [
+    "PRBTADCD",
+    "Primary Billto Address Code"
+   ],
+   [
+    "PRSTADCD",
+    "Primary Shipto Address Code"
+   ],
+   [
+    "CNTCPRSN",
+    "Contact Person"
+   ],
+   [
+    "ShipToName",
+    "ShipToName"
+   ],
+   [
+    "ADDRESS1",
+    "Address 1"
+   ],
+   [
+    "ADDRESS2",
+    "Address 2"
+   ],
+   [
+    "ADDRESS3",
+    "Address 3"
+   ],
+   [
+    "CITY",
+    "City"
+   ],
+   [
+    "STATE",
+    "State"
+   ],
+   [
+    "ZIPCODE",
+    "Zip Code"
+   ],
+   [
+    "CCode",
+    "Country Code"
+   ],
+   [
+    "COUNTRY",
+    "Country"
+   ],
+   [
+    "PHNUMBR1",
+    "Phone Number 1"
+   ],
+   [
+    "PHNUMBR2",
+    "Phone Number 2"
+   ],
+   [
+    "PHONE3",
+    "Phone 3"
+   ],
+   [
+    "FAXNUMBR",
+    "Fax Number"
+   ],
+   [
+    "COMAPPTO",
+    "Commission Applied To"
+   ],
+   [
+    "COMMAMNT",
+    "Commission Amount"
+   ],
+   [
+    "OCOMMAMT",
+    "Originating Commission Amount"
+   ],
+   [
+    "CMMSLAMT",
+    "Commission Sale Amount"
+   ],
+   [
+    "ORCOSAMT",
+    "Originating Commission Sales Amount"
+   ],
+   [
+    "NCOMAMNT",
+    "Non-Commissioned Amount"
+   ],
+   [
+    "ORNCMAMT",
+    "Originating Non-Commissioned Amount"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "TRDISAMT",
+    "Trade Discount Amount"
+   ],
+   [
+    "ORTDISAM",
+    "Originating Trade Discount Amount"
+   ],
+   [
+    "TRDISPCT",
+    "Trade Discount Percent"
+   ],
+   [
+    "SUBTOTAL",
+    "Subtotal"
+   ],
+   [
+    "ORSUBTOT",
+    "Originating Subtotal"
+   ],
+   [
+    "REMSUBTO",
+    "Remaining Subtotal"
+   ],
+   [
+    "OREMSUBT",
+    "Originating Remaining Subtotal"
+   ],
+   [
+    "EXTDCOST",
+    "Extended Cost"
+   ],
+   [
+    "OREXTCST",
+    "Originating Extended Cost"
+   ],
+   [
+    "FRTAMNT",
+    "Freight Amount"
+   ],
+   [
+    "ORFRTAMT",
+    "Originating Freight Amount"
+   ],
+   [
+    "MISCAMNT",
+    "Misc Amount"
+   ],
+   [
+    "ORMISCAMT",
+    "Originating Misc Amount"
+   ],
+   [
+    "TXENGCLD",
+    "Tax Engine Called"
+   ],
+   [
+    "TAXEXMT1",
+    "Tax Exempt 1"
+   ],
+   [
+    "TAXEXMT2",
+    "Tax Exempt 2"
+   ],
+   [
+    "TXRGNNUM",
+    "Tax Registration Number"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "TXSCHSRC",
+    "Tax Schedule Source"
+   ],
+   [
+    "BSIVCTTL",
+    "Based On Invoice Total"
+   ],
+   [
+    "FRTSCHID",
+    "Freight Schedule ID"
+   ],
+   [
+    "FRTTXAMT",
+    "Freight Tax Amount"
+   ],
+   [
+    "ORFRTTAX",
+    "Originating Freight Tax Amount"
+   ],
+   [
+    "FRGTTXBL",
+    "Freight Taxable"
+   ],
+   [
+    "MSCSCHID",
+    "Misc Schedule ID"
+   ],
+   [
+    "MSCTXAMT",
+    "Misc Tax Amount"
+   ],
+   [
+    "ORMSCTAX",
+    "Originating Misc Tax Amount"
+   ],
+   [
+    "MISCTXBL",
+    "Misc Taxable"
+   ],
+   [
+    "BKTFRTAM",
+    "Backout Freight Amount"
+   ],
+   [
+    "ORBKTFRT",
+    "Originating Backout Freight Amount"
+   ],
+   [
+    "BKTMSCAM",
+    "Backout Misc Amount"
+   ],
+   [
+    "ORBKTMSC",
+    "Originating Backout Misc Amount"
+   ],
+   [
+    "BCKTXAMT",
+    "Backout Tax Amount"
+   ],
+   [
+    "OBTAXAMT",
+    "Originating Backout Tax Amount"
+   ],
+   [
+    "TXBTXAMT",
+    "Taxable Tax Amount"
+   ],
+   [
+    "OTAXTAMT",
+    "Originating Taxable Tax Amount"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "ORTAXAMT",
+    "Originating Tax Amount"
+   ],
+   [
+    "ECTRX",
+    "EC Transaction"
+   ],
+   [
+    "DOCAMNT",
+    "Document Amount"
+   ],
+   [
+    "ORDOCAMT",
+    "Originating Document Amount"
+   ],
+   [
+    "PYMTRCVD",
+    "Payment Received"
+   ],
+   [
+    "ORPMTRVD",
+    "Originating Payment Received"
+   ],
+   [
+    "DEPRECVD",
+    "Deposit Received"
+   ],
+   [
+    "ORDEPRVD",
+    "Originating Deposit Received"
+   ],
+   [
+    "CODAMNT",
+    "COD Amount"
+   ],
+   [
+    "ORCODAMT",
+    "Originating COD Amount"
+   ],
+   [
+    "ACCTAMNT",
+    "Account Amount"
+   ],
+   [
+    "ORACTAMT",
+    "Originating Account Amount"
+   ],
+   [
+    "SALSTERR",
+    "Sales Territory"
+   ],
+   [
+    "SLPRSNID",
+    "Salesperson ID"
+   ],
+   [
+    "UPSZONE",
+    "UPS Zone"
+   ],
+   [
+    "TIMESPRT",
+    "Times Printed"
+   ],
+   [
+    "PSTGSTUS",
+    "Posting Status"
+   ],
+   [
+    "VOIDSTTS",
+    "Void Status"
+   ],
+   [
+    "ALLOCABY",
+    "Allocate By"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "EXGTBLID",
+    "Exchange Table ID"
+   ],
+   [
+    "XCHGRATE",
+    "Exchange Rate"
+   ],
+   [
+    "DENXRATE",
+    "Denomination Exchange Rate"
+   ],
+   [
+    "EXCHDATE",
+    "Exchange Date"
+   ],
+   [
+    "TIME1",
+    "Time"
+   ],
+   [
+    "RTCLCMTD",
+    "Rate Calculation Method"
+   ],
+   [
+    "MCTRXSTT",
+    "MC Transaction State"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "SOPHDRE1",
+    "SOP HDR Errors 1"
+   ],
+   [
+    "SOPHDRE2",
+    "SOP HDR Errors 2"
+   ],
+   [
+    "SOPLNERR",
+    "SOP LINE Errors"
+   ],
+   [
+    "SOPHDRFL",
+    "SOP HDR Flags"
+   ],
+   [
+    "COMMNTID",
+    "Comment ID"
+   ],
+   [
+    "REFRENCE",
+    "Reference"
+   ],
+   [
+    "POSTEDDT",
+    "Posted Date"
+   ],
+   [
+    "PTDUSRID",
+    "Posted User ID"
+   ],
+   [
+    "USER2ENT",
+    "User To Enter"
+   ],
+   [
+    "CREATDDT",
+    "Created Date"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "Tax_Date",
+    "Tax Date"
+   ],
+   [
+    "APLYWITH",
+    "Apply Withholding"
+   ],
+   [
+    "WITHHAMT",
+    "Withholding Amount"
+   ],
+   [
+    "SHPPGDOC",
+    "Shipping Document"
+   ],
+   [
+    "CORRCTN",
+    "Correction"
+   ],
+   [
+    "SIMPLIFD",
+    "Simplified"
+   ],
+   [
+    "DOCNCORR",
+    "Document Number Corrected"
+   ],
+   [
+    "SEQNCORR",
+    "Sequence Number Corrected"
+   ],
+   [
+    "SALEDATE",
+    "Sale Date"
+   ],
+   [
+    "EXCEPTIONALDEMAND",
+    "Exceptional Demand"
+   ],
+   [
+    "Flags",
+    "Flags"
+   ],
+   [
+    "SOPSTATUS",
+    "SOP Status"
+   ],
+   [
+    "SHIPCOMPLETE",
+    "Ship Complete Document"
+   ],
+   [
+    "DIRECTDEBIT",
+    "Direct Debit"
+   ],
+   [
+    "WorkflowApprStatCreditLm",
+    "Workflow Approval Status Credit Limit"
+   ],
+   [
+    "WorkflowPriorityCreditLm",
+    "Workflow Priority Credit Limit"
+   ],
+   [
+    "WorkflowApprStatusQuote",
+    "Workflow Approval Status Quote"
+   ],
+   [
+    "WorkflowPriorityQuote",
+    "Workflow Priority Quote"
+   ],
+   [
+    "Workflow_Status",
+    "Workflow Status"
+   ],
+   [
+    "ContractExchangeRateStat",
+    "Contract Exchange Rate Status"
+   ],
+   [
+    "Print_Phone_NumberGB",
+    "Print Phone Number GB"
+   ]
+  ],
+  "enums": {
+   "ECTRX": "0\tNot an EU Transaction.\n1\tEU Transaction.",
+   "MCTRXSTT": "0\tEuro currency is not created or no denomination currencies are enabled.\n\t\t1\tOriginating is not a denomination; Functional is not a denomination\n\t\t2\tOriginating is not a denomination; Functional is the Euro currency.\n\t\t3\tOriginating is not a denomination; Functional is a denomination.\n\t\t4\tOriginating is a denomination; Functional is not a denomination.\n\t\t5\tOriginating is a denomination; Functional is a denomination.\n\t\t6\tOriginating is a denomination; Functional is the Euro currency.\n\t\t7\tOriginating is the Euro currency; Functional is a denomination.\n\t\t8\tOriginating is the Euro currency; Functional is not a denomination."
+  }
+ },
+ "POP30100": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/purchasing/purchase-order-history-pop30100/",
+  "fields": [
+   [
+    "PONUMBER",
+    "PO Number"
+   ],
+   [
+    "POSTATUS",
+    "PO Status"
+   ],
+   [
+    "STATGRP",
+    "Status Group"
+   ],
+   [
+    "POTYPE",
+    "PO Type"
+   ],
+   [
+    "USER2ENT",
+    "User To Enter"
+   ],
+   [
+    "CONFIRM1",
+    "Confirm With"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "LSTEDTDT",
+    "Last Edit Date"
+   ],
+   [
+    "LSTPRTDT",
+    "Last Printed Date"
+   ],
+   [
+    "PRMDATE",
+    "Promised Date"
+   ],
+   [
+    "PRMSHPDTE",
+    "Promised Ship Date"
+   ],
+   [
+    "REQDATE",
+    "Required Date"
+   ],
+   [
+    "REQTNDT",
+    "Requisition Date"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "TXRGNNUM",
+    "Tax Registration Number"
+   ],
+   [
+    "REMSUBTO",
+    "Remaining Subtotal"
+   ],
+   [
+    "SUBTOTAL",
+    "Subtotal"
+   ],
+   [
+    "TRDISAMT",
+    "Trade Discount Amount"
+   ],
+   [
+    "TRDPCTPR",
+    "Trade Discount Percent (Precise)"
+   ],
+   [
+    "FRTAMNT",
+    "Freight Amount"
+   ],
+   [
+    "MSCCHAMT",
+    "Misc Charges Amount"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "VENDORID",
+    "Vendor ID"
+   ],
+   [
+    "VENDNAME",
+    "Vendor Name"
+   ],
+   [
+    "MINORDER",
+    "Minimum Order"
+   ],
+   [
+    "VADCDPAD",
+    "Vendor Address Code - Purchase Address"
+   ],
+   [
+    "CMPANYID",
+    "Company ID"
+   ],
+   [
+    "PRBTADCD",
+    "Primary Billto Address Code"
+   ],
+   [
+    "PRSTADCD",
+    "Primary Shipto Address Code"
+   ],
+   [
+    "CMPNYNAM",
+    "Company Name"
+   ],
+   [
+    "CONTACT",
+    "Contact"
+   ],
+   [
+    "ADDRESS1",
+    "Address 1"
+   ],
+   [
+    "ADDRESS2",
+    "Address 2"
+   ],
+   [
+    "ADDRESS3",
+    "Address 3"
+   ],
+   [
+    "CITY",
+    "City"
+   ],
+   [
+    "STATE",
+    "State"
+   ],
+   [
+    "ZIPCODE",
+    "Zip Code"
+   ],
+   [
+    "CCode",
+    "Country Code"
+   ],
+   [
+    "COUNTRY",
+    "Country"
+   ],
+   [
+    "PHONE1",
+    "Phone 1"
+   ],
+   [
+    "PHONE2",
+    "Phone 2"
+   ],
+   [
+    "PHONE3",
+    "Phone 3"
+   ],
+   [
+    "FAX",
+    "Fax"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "DSCDLRAM",
+    "Discount Dollar Amount"
+   ],
+   [
+    "DSCPCTAM",
+    "Discount Percent Amount"
+   ],
+   [
+    "DISAMTAV",
+    "Discount Amount Available"
+   ],
+   [
+    "DISCDATE",
+    "Discount Date"
+   ],
+   [
+    "DUEDATE",
+    "Due Date"
+   ],
+   [
+    "CUSTNMBR",
+    "Customer Number"
+   ],
+   [
+    "TIMESPRT",
+    "Times Printed"
+   ],
+   [
+    "CREATDDT",
+    "Created Date"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "PONOTIDS",
+    "PO Note ID Array"
+   ],
+   [
+    "PONOTIDS_1",
+    "PO Note ID Array[1]"
+   ],
+   [
+    "PONOTIDS_2",
+    "PO Note ID Array[2]"
+   ],
+   [
+    "PONOTIDS_3",
+    "PO Note ID Array[3]"
+   ],
+   [
+    "PONOTIDS_4",
+    "PO Note ID Array[4]"
+   ],
+   [
+    "PONOTIDS_5",
+    "PO Note ID Array[5]"
+   ],
+   [
+    "PONOTIDS_6",
+    "PO Note ID Array[6]"
+   ],
+   [
+    "PONOTIDS_7",
+    "PO Note ID Array[7]"
+   ],
+   [
+    "PONOTIDS_8",
+    "PO Note ID Array[8]"
+   ],
+   [
+    "PONOTIDS_9",
+    "PO Note ID Array[9]"
+   ],
+   [
+    "PONOTIDS_10",
+    "PO Note ID Array[10]"
+   ],
+   [
+    "PONOTIDS_11",
+    "PO Note ID Array[11]"
+   ],
+   [
+    "PONOTIDS_12",
+    "PO Note ID Array[12]"
+   ],
+   [
+    "PONOTIDS_13",
+    "PO Note ID Array[13]"
+   ],
+   [
+    "PONOTIDS_14",
+    "PO Note ID Array[14]"
+   ],
+   [
+    "PONOTIDS_15",
+    "PO Note ID Array[15]"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "COMMNTID",
+    "Comment ID"
+   ],
+   [
+    "CANCSUB",
+    "Canceled Subtotal"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "EXGTBLID",
+    "Exchange Table ID"
+   ],
+   [
+    "XCHGRATE",
+    "Exchange Rate"
+   ],
+   [
+    "EXCHDATE",
+    "Exchange Date"
+   ],
+   [
+    "TIME1",
+    "Time"
+   ],
+   [
+    "RATECALC",
+    "Rate Calc Method"
+   ],
+   [
+    "DENXRATE",
+    "Denomination Exchange Rate"
+   ],
+   [
+    "MCTRXSTT",
+    "MC Transaction State"
+   ],
+   [
+    "OREMSUBT",
+    "Originating Remaining Subtotal"
+   ],
+   [
+    "ORSUBTOT",
+    "Originating Subtotal"
+   ],
+   [
+    "Originating_Canceled_Sub",
+    "Originating Canceled Subtotal"
+   ],
+   [
+    "ORTDISAM",
+    "Originating Trade Discount Amount"
+   ],
+   [
+    "ORFRTAMT",
+    "Originating Freight Amount"
+   ],
+   [
+    "OMISCAMT",
+    "Originating Misc Charges Amount"
+   ],
+   [
+    "ORTAXAMT",
+    "Originating Tax Amount"
+   ],
+   [
+    "ORDDLRAT",
+    "Originating Discount Dollar Amount"
+   ],
+   [
+    "ODISAMTAV",
+    "Originating Discount Amount Available"
+   ],
+   [
+    "BUYERID",
+    "Buyer ID"
+   ],
+   [
+    "ALLOWSOCMTS",
+    "Allow SO Commitments"
+   ],
+   [
+    "DISGRPER",
+    "Discount Grace Period"
+   ],
+   [
+    "DUEGRPER",
+    "Due Date Grace Period"
+   ],
+   [
+    "Revision_Number",
+    "Revision Number"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "TXSCHSRC",
+    "Tax Schedule Source"
+   ],
+   [
+    "BSIVCTTL",
+    "Based On Invoice Total"
+   ],
+   [
+    "Purchase_Freight_Taxable",
+    "Purchase Freight Taxable"
+   ],
+   [
+    "Purchase_Misc_Taxable",
+    "Purchase Misc Taxable"
+   ],
+   [
+    "FRTSCHID",
+    "Freight Schedule ID"
+   ],
+   [
+    "MSCSCHID",
+    "Misc Schedule ID"
+   ],
+   [
+    "FRTTXAMT",
+    "Freight Tax Amount"
+   ],
+   [
+    "ORFRTTAX",
+    "Originating Freight Tax Amount"
+   ],
+   [
+    "MSCTXAMT",
+    "Misc Tax Amount"
+   ],
+   [
+    "ORMSCTAX",
+    "Originating Misc Tax Amount"
+   ],
+   [
+    "BCKTXAMT",
+    "Backout Tax Amount"
+   ],
+   [
+    "OBTAXAMT",
+    "Originating Backout Tax Amount"
+   ],
+   [
+    "BackoutFreightTaxAmt",
+    "Backout Freight Tax Amount"
+   ],
+   [
+    "OrigBackoutFreightTaxAmt",
+    "Originating Backout Freight Tax Amount"
+   ],
+   [
+    "BackoutMiscTaxAmt",
+    "Backout Misc Tax Amount"
+   ],
+   [
+    "OrigBackoutMiscTaxAmt",
+    "Originating Backout Misc Tax Amount"
+   ],
+   [
+    "Flags",
+    "Flags"
+   ],
+   [
+    "POPCONTNUM",
+    "POP Contract Number"
+   ],
+   [
+    "CONTENDDTE",
+    "Contract End Date"
+   ],
+   [
+    "CNTRLBLKTBY",
+    "Control Blanket By"
+   ],
+   [
+    "PURCHCMPNYNAM",
+    "Purchase Company Name"
+   ],
+   [
+    "PURCHCONTACT",
+    "Purchase Contact"
+   ],
+   [
+    "PURCHADDRESS1",
+    "Purchase Address 1"
+   ],
+   [
+    "PURCHADDRESS2",
+    "Purchase Address 2"
+   ],
+   [
+    "PURCHADDRESS3",
+    "Purchase Address 3"
+   ],
+   [
+    "PURCHCITY",
+    "Purchase City"
+   ],
+   [
+    "PURCHSTATE",
+    "Purchase State"
+   ],
+   [
+    "PURCHZIPCODE",
+    "Purchase Zip Code"
+   ],
+   [
+    "PURCHCCode",
+    "Purchase Country Code"
+   ],
+   [
+    "PURCHCOUNTRY",
+    "Purchase Country"
+   ],
+   [
+    "PURCHPHONE1",
+    "Purchase Phone 1"
+   ],
+   [
+    "PURCHPHONE2",
+    "Purchase Phone 2"
+   ],
+   [
+    "PURCHPHONE3",
+    "Purchase Phone 3"
+   ],
+   [
+    "PURCHFAX",
+    "Purchase Fax"
+   ],
+   [
+    "BLNKTLINEEXTQTYSUM",
+    "Total Blanket Line Ext Qty"
+   ],
+   [
+    "Workflow_Approval_Status",
+    "Workflow Approval Status"
+   ],
+   [
+    "Workflow_Priority",
+    "Workflow Priority"
+   ],
+   [
+    "Workflow_Status",
+    "Workflow Status"
+   ],
+   [
+    "Print_Phone_NumberGB",
+    "Print Phone Number GB"
+   ],
+   [
+    "PrepaymentAmount",
+    "Prepayment Amount"
+   ],
+   [
+    "OriginatingPrepaymentAmt",
+    "Originating Prepayment Amount"
+   ]
+  ],
+  "enums": {
+   "POTYPE": "1\tStandard\n2\tDrop Ship\n3\tBlanket\n4\tBlanket Drop Ship",
+   "RATECALC": "0\tMultiply\n1\tDivide",
+   "MCTRXSTT": "0\tEuro currency is not created or no denomination currencies are enabled.\n\t\t1\tOriginating is not a denomination; Functional is not a denomination\n\t\t2\tOriginating is not a denomination; Functional is the Euro currency.\n\t\t3\tOriginating is not a denomination; Functional is a denomination.\n\t\t4\tOriginating is a denomination; Functional is not a denomination.\n\t\t5\tOriginating is a denomination; Functional is a denomination.\n\t\t6\tOriginating is a denomination; Functional is the Euro currency.\n\t\t7\tOriginating is the Euro currency; Functional is a denomination.\n\t\t8\tOriginating is the Euro currency; Functional is not a denomination."
+  }
+ },
+ "GL00100": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/financial/account-master-gl00100/",
+  "fields": [
+   [
+    "ACTINDX",
+    "Account Index"
+   ],
+   [
+    "ACTNUMBR_1",
+    "Account Number:Account_Segment_Pool1"
+   ],
+   [
+    "ACTNUMBR",
+    "Account Number"
+   ],
+   [
+    "ACTNUMBR_2",
+    "Account Number:Account_Segment_Pool2"
+   ],
+   [
+    "ACTNUMBR_3",
+    "Account Number:Account_Segment_Pool3"
+   ],
+   [
+    "ACTNUMBR_4",
+    "Account Number:Account_Segment_Pool4"
+   ],
+   [
+    "ACTNUMBR_5",
+    "Account Number:Account_Segment_Pool5"
+   ],
+   [
+    "ACTNUMBR_6",
+    "Account Number:Account_Segment_Pool6"
+   ],
+   [
+    "ACTNUMBR_7",
+    "Account Number:Account_Segment_Pool7"
+   ],
+   [
+    "ACTNUMBR_8",
+    "Account Number:Account_Segment_Pool8"
+   ],
+   [
+    "ACTNUMBR_9",
+    "Account Number:Account_Segment_Pool9"
+   ],
+   [
+    "ACTNUMBR_10",
+    "Account Number:Account_Segment_Pool10"
+   ],
+   [
+    "ACTALIAS",
+    "Account Alias"
+   ],
+   [
+    "MNACSGMT",
+    "Main Account Segment"
+   ],
+   [
+    "ACCTTYPE",
+    "Account Type"
+   ],
+   [
+    "ACTDESCR",
+    "Account Description"
+   ],
+   [
+    "PSTNGTYP",
+    "Posting Type"
+   ],
+   [
+    "ACCATNUM",
+    "Account Category Number"
+   ],
+   [
+    "ACTIVE",
+    "Active"
+   ],
+   [
+    "TPCLBLNC",
+    "Typical Balance"
+   ],
+   [
+    "DECPLACS",
+    "Decimal Places"
+   ],
+   [
+    "FXDORVAR",
+    "Fixed Or Variable"
+   ],
+   [
+    "BALFRCLC",
+    "Balance For Calculation"
+   ],
+   [
+    "DSPLKUPS",
+    "Display In Lookups"
+   ],
+   [
+    "CNVRMTHD",
+    "Conversion Method"
+   ],
+   [
+    "HSTRCLRT",
+    "Historical Rate"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "CREATDDT",
+    "Created Date"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "USERDEF1",
+    "User Defined 1"
+   ],
+   [
+    "USERDEF2",
+    "User Defined 2"
+   ],
+   [
+    "PostSlsIn",
+    "Post Sales In"
+   ],
+   [
+    "PostIvIn",
+    "Post Inventory In"
+   ],
+   [
+    "PostPurchIn",
+    "Post Purchasing In"
+   ],
+   [
+    "PostPRIn",
+    "Post Payroll In"
+   ],
+   [
+    "ADJINFL",
+    "Adjust for Inflation"
+   ],
+   [
+    "INFLAREV",
+    "Inflation Revenue Account Index"
+   ],
+   [
+    "INFLAEQU",
+    "Inflation Equity Account Index"
+   ],
+   [
+    "ACCTENTR",
+    "Allow Account Entry"
+   ],
+   [
+    "USRDEFS1",
+    "User Defined String 1"
+   ],
+   [
+    "USRDEFS2",
+    "User Defined String 2"
+   ],
+   [
+    "Clear_Balance",
+    "Clear Balance"
+   ],
+   [
+    "Workflow_Status",
+    "Workflow Status"
+   ]
+  ],
+  "enums": {
+   "ACCTTYPE": "1\tPosting Account\n2\tUnit Account\n3\tPosting Allocation Account\n4\tUnit Allocation Account",
+   "PSTNGTYP": "0\tBalance Sheet accounts have their balance brought forward to the next year during a Year-End Close.\n1\tProfit and Loss accounts have their balance closed to a retained earnings account during the Year-End Close.",
+   "TPCLBLNC": "0\tDebit\n1\tCredit"
+  }
+ },
+ "PM00200": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/purchasing/pm-vendor-master-file-pm00200/",
+  "fields": [
+   [
+    "VENDORID",
+    "Vendor ID"
+   ],
+   [
+    "VENDNAME",
+    "Vendor Name"
+   ],
+   [
+    "VNDCHKNM",
+    "Vendor Check Name"
+   ],
+   [
+    "VENDSHNM",
+    "Vendor Short Name"
+   ],
+   [
+    "VADDCDPR",
+    "Vendor Address Code - Primary"
+   ],
+   [
+    "VADCDPAD",
+    "Vendor Address Code - Purchase Address"
+   ],
+   [
+    "VADCDSFR",
+    "Vendor Address Code - Ship From"
+   ],
+   [
+    "VADCDTRO",
+    "Vendor Address Code - Remit To"
+   ],
+   [
+    "VNDCLSID",
+    "Vendor Class ID"
+   ],
+   [
+    "VNDCNTCT",
+    "Vendor Contact"
+   ],
+   [
+    "ADDRESS1",
+    "Address 1"
+   ],
+   [
+    "ADDRESS2",
+    "Address 2"
+   ],
+   [
+    "ADDRESS3",
+    "Address 3"
+   ],
+   [
+    "CITY",
+    "City"
+   ],
+   [
+    "STATE",
+    "State"
+   ],
+   [
+    "ZIPCODE",
+    "Zip Code"
+   ],
+   [
+    "COUNTRY",
+    "Country"
+   ],
+   [
+    "PHNUMBR1",
+    "Phone Number 1"
+   ],
+   [
+    "PHNUMBR2",
+    "Phone Number 2"
+   ],
+   [
+    "PHONE3",
+    "Phone 3"
+   ],
+   [
+    "FAXNUMBR",
+    "Fax Number"
+   ],
+   [
+    "UPSZONE",
+    "UPS Zone"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "ACNMVNDR",
+    "Account Number With Vendor"
+   ],
+   [
+    "TXIDNMBR",
+    "Tax ID Number"
+   ],
+   [
+    "VENDSTTS",
+    "Vendor Status"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "TXRGNNUM",
+    "Tax Registration Number"
+   ],
+   [
+    "PARVENID",
+    "Parent Vendor ID"
+   ],
+   [
+    "TRDDISCT",
+    "Trade Discount"
+   ],
+   [
+    "TEN99TYPE",
+    "1099 Type"
+   ],
+   [
+    "TEN99BOXNUMBER",
+    "1099 Box Number"
+   ],
+   [
+    "MINORDER",
+    "Minimum Order"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "MINPYTYP",
+    "Minimum Payment Type"
+   ],
+   [
+    "MINPYPCT",
+    "Minimum Payment Percent"
+   ],
+   [
+    "MINPYDLR",
+    "Minimum Payment Dollar"
+   ],
+   [
+    "MXIAFVND",
+    "Maximum Invoice Amount For Vendors"
+   ],
+   [
+    "MAXINDLR",
+    "Maximum Invoice Dollar"
+   ],
+   [
+    "COMMENT1",
+    "Comment1"
+   ],
+   [
+    "COMMENT2",
+    "Comment2"
+   ],
+   [
+    "USERDEF1",
+    "User Defined 1"
+   ],
+   [
+    "USERDEF2",
+    "User Defined 2"
+   ],
+   [
+    "CRLMTDLR",
+    "Credit Limit Dollar"
+   ],
+   [
+    "PYMNTPRI",
+    "Payment Priority"
+   ],
+   [
+    "KPCALHST",
+    "Keep Calendar History"
+   ],
+   [
+    "KGLDSTHS",
+    "Keep GL Dist History"
+   ],
+   [
+    "KPERHIST",
+    "Keep Period History"
+   ],
+   [
+    "KPTRXHST",
+    "Keep Trx History"
+   ],
+   [
+    "HOLD",
+    "Hold"
+   ],
+   [
+    "PTCSHACF",
+    "Post To Cash Account From"
+   ],
+   [
+    "CREDTLMT",
+    "Credit Limit"
+   ],
+   [
+    "WRITEOFF",
+    "Writeoff"
+   ],
+   [
+    "MXWOFAMT",
+    "Maximum Write Off Amount"
+   ],
+   [
+    "SBPPSDED",
+    "Subject To PPS Deductions"
+   ],
+   [
+    "PPSTAXRT",
+    "PPS Tax Rate"
+   ],
+   [
+    "DXVARNUM",
+    "Deduction Exemption/Variation Number"
+   ],
+   [
+    "CRTCOMDT",
+    "Certificate Commencing Date"
+   ],
+   [
+    "CRTEXPDT",
+    "Certificate Expiration Date"
+   ],
+   [
+    "RTOBUTKN",
+    "Reporting Obligation Undertaken"
+   ],
+   [
+    "XPDTOBLG",
+    "Expiration Date Obligation"
+   ],
+   [
+    "PRSPAYEE",
+    "Prescribed Payee"
+   ],
+   [
+    "PMAPINDX",
+    "PM AP Index"
+   ],
+   [
+    "PMCSHIDX",
+    "PM Cash Index"
+   ],
+   [
+    "PMDAVIDX",
+    "PM Discount Available Index"
+   ],
+   [
+    "PMDTKIDX",
+    "PM Discount Taken Index"
+   ],
+   [
+    "PMFINIDX",
+    "PM Finance Charge Index"
+   ],
+   [
+    "PMMSCHIX",
+    "PM Misc Charges Index"
+   ],
+   [
+    "PMFRTIDX",
+    "PM Freight Index"
+   ],
+   [
+    "PMTAXIDX",
+    "PM Tax Index"
+   ],
+   [
+    "PMWRTIDX",
+    "PM Write Offs Index"
+   ],
+   [
+    "PMPRCHIX",
+    "PM Purchases Index"
+   ],
+   [
+    "PMRTNGIX",
+    "PM Retainage Index"
+   ],
+   [
+    "PMTDSCIX",
+    "PM Trade Discount Index"
+   ],
+   [
+    "ACPURIDX",
+    "Accrued Purchases Index"
+   ],
+   [
+    "PURPVIDX",
+    "Purchase Price Variance Index"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "CHEKBKID",
+    "Checkbook ID"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "CREATDDT",
+    "Created Date"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "Revalue_Vendor",
+    "Revalue Vendor"
+   ],
+   [
+    "Post_Results_To",
+    "Post Results To"
+   ],
+   [
+    "FREEONBOARD",
+    "Free On Board"
+   ],
+   [
+    "GOVCRPID",
+    "Governmental Corporate ID"
+   ],
+   [
+    "GOVINDID",
+    "Governmental Individual ID"
+   ],
+   [
+    "DISGRPER",
+    "Discount Grace Period"
+   ],
+   [
+    "DUEGRPER",
+    "Due Date Grace Period"
+   ],
+   [
+    "DOCFMTID",
+    "Document Format ID"
+   ],
+   [
+    "TaxInvRecvd",
+    "Tax Invoice Received"
+   ],
+   [
+    "USERLANG",
+    "User Language ID"
+   ],
+   [
+    "WithholdingType",
+    "Withholding Type"
+   ],
+   [
+    "WithholdingFormType",
+    "Withholding Form Type"
+   ],
+   [
+    "WithholdingEntityType",
+    "Withholding Entity Type"
+   ],
+   [
+    "TaxFileNumMode",
+    "Tax File Number Mode"
+   ],
+   [
+    "BRTHDATE",
+    "Birth Date"
+   ],
+   [
+    "LaborPmtType",
+    "Labor Payment Type"
+   ],
+   [
+    "CCode",
+    "Country Code"
+   ],
+   [
+    "DECLID",
+    "Declarant ID"
+   ],
+   [
+    "CBVAT",
+    "Cash Based VAT"
+   ],
+   [
+    "Workflow_Approval_Status",
+    "Workflow Approval Status"
+   ],
+   [
+    "Workflow_Priority",
+    "Workflow Priority"
+   ],
+   [
+    "Workflow_Status",
+    "Workflow Status"
+   ],
+   [
+    "VADCD1099",
+    "Vendor Address Code - 1099"
+   ],
+   [
+    "ONEPAYPERVENDINV",
+    "One Pay Per Vendor Invoice"
+   ],
+   [
+    "VENDDBA",
+    "DBA"
+   ]
+  ],
+  "enums": {}
+ },
+ "RM00101": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/sales/rm-customer-mstr-rm00101/",
+  "fields": [
+   [
+    "CUSTNMBR",
+    "Customer Number"
+   ],
+   [
+    "CUSTNAME",
+    "Customer Name"
+   ],
+   [
+    "CUSTCLAS",
+    "Customer Class"
+   ],
+   [
+    "CPRCSTNM",
+    "Corporate Customer Number"
+   ],
+   [
+    "CNTCPRSN",
+    "Contact Person"
+   ],
+   [
+    "STMTNAME",
+    "Statement Name"
+   ],
+   [
+    "SHRTNAME",
+    "Short Name"
+   ],
+   [
+    "ADRSCODE",
+    "Address Code"
+   ],
+   [
+    "UPSZONE",
+    "UPS Zone"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "ADDRESS1",
+    "Address 1"
+   ],
+   [
+    "ADDRESS2",
+    "Address 2"
+   ],
+   [
+    "ADDRESS3",
+    "Address 3"
+   ],
+   [
+    "COUNTRY",
+    "Country"
+   ],
+   [
+    "CITY",
+    "City"
+   ],
+   [
+    "STATE",
+    "State"
+   ],
+   [
+    "ZIP",
+    "Zip"
+   ],
+   [
+    "PHONE1",
+    "Phone 1"
+   ],
+   [
+    "PHONE2",
+    "Phone 2"
+   ],
+   [
+    "PHONE3",
+    "Phone 3"
+   ],
+   [
+    "FAX",
+    "Fax"
+   ],
+   [
+    "PRBTADCD",
+    "Primary Billto Address Code"
+   ],
+   [
+    "PRSTADCD",
+    "Primary Shipto Address Code"
+   ],
+   [
+    "STADDRCD",
+    "Statement Address Code"
+   ],
+   [
+    "SLPRSNID",
+    "Salesperson ID"
+   ],
+   [
+    "CHEKBKID",
+    "Checkbook ID"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "CRLMTTYP",
+    "Credit Limit Type"
+   ],
+   [
+    "CRLMTAMT",
+    "Credit Limit Amount"
+   ],
+   [
+    "CRLMTPER",
+    "Credit Limit Period"
+   ],
+   [
+    "CRLMTPAM",
+    "Credit Limit Period Amount"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "CUSTDISC",
+    "Customer Discount"
+   ],
+   [
+    "PRCLEVEL",
+    "PriceLevel"
+   ],
+   [
+    "MINPYTYP",
+    "Minimum Payment Type"
+   ],
+   [
+    "MINPYDLR",
+    "Minimum Payment Dollar"
+   ],
+   [
+    "MINPYPCT",
+    "Minimum Payment Percent"
+   ],
+   [
+    "FNCHATYP",
+    "Finance Charge Amt Type"
+   ],
+   [
+    "FNCHPCNT",
+    "Finance Charge Percent"
+   ],
+   [
+    "FINCHDLR",
+    "Finance Charge Dollar"
+   ],
+   [
+    "MXWOFTYP",
+    "Maximum Writeoff Type"
+   ],
+   [
+    "MXWROFAM",
+    "Max Writeoff Amount"
+   ],
+   [
+    "COMMENT1",
+    "Comment1"
+   ],
+   [
+    "COMMENT2",
+    "Comment2"
+   ],
+   [
+    "USERDEF1",
+    "User Defined 1"
+   ],
+   [
+    "USERDEF2",
+    "User Defined 2"
+   ],
+   [
+    "TAXEXMT1",
+    "Tax Exempt 1"
+   ],
+   [
+    "TAXEXMT2",
+    "Tax Exempt 2"
+   ],
+   [
+    "TXRGNNUM",
+    "Tax Registration Number"
+   ],
+   [
+    "BALNCTYP",
+    "Balance Type"
+   ],
+   [
+    "STMTCYCL",
+    "Statement Cycle"
+   ],
+   [
+    "BANKNAME",
+    "Bank Name"
+   ],
+   [
+    "BNKBRNCH",
+    "Bank Branch"
+   ],
+   [
+    "SALSTERR",
+    "Sales Territory"
+   ],
+   [
+    "DEFCACTY",
+    "Default Cash Account Type"
+   ],
+   [
+    "RMCSHACC",
+    "RM Cash Account Index"
+   ],
+   [
+    "RMARACC",
+    "RM AR Account Index"
+   ],
+   [
+    "RMSLSACC",
+    "RM Sales Account Index"
+   ],
+   [
+    "RMIVACC",
+    "RM IV Account Index"
+   ],
+   [
+    "RMCOSACC",
+    "RM Cost Of Sales Account Index"
+   ],
+   [
+    "RMTAKACC",
+    "RM Discounts Taken Account Index"
+   ],
+   [
+    "RMAVACC",
+    "RM Discounts Avail Account Index"
+   ],
+   [
+    "RMFCGACC",
+    "RM Finance Charge Account Index"
+   ],
+   [
+    "RMWRACC",
+    "RM Writeoff Account Index"
+   ],
+   [
+    "RMSORACC",
+    "RM Sales Order Returns Account Index"
+   ],
+   [
+    "FRSTINDT",
+    "First Invoice Date"
+   ],
+   [
+    "INACTIVE",
+    "Inactive"
+   ],
+   [
+    "HOLD",
+    "Hold"
+   ],
+   [
+    "CRCARDID",
+    "Credit Card ID"
+   ],
+   [
+    "CRCRDNUM",
+    "Credit Card Number"
+   ],
+   [
+    "CCRDXPDT",
+    "Credit Card Exp Date"
+   ],
+   [
+    "KPDSTHST",
+    "Keep Distribution History"
+   ],
+   [
+    "KPCALHST",
+    "Keep Calendar History"
+   ],
+   [
+    "KPERHIST",
+    "Keep Period History"
+   ],
+   [
+    "KPTRXHST",
+    "Keep Trx History"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "CREATDDT",
+    "Created Date"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "Revalue_Customer",
+    "Revalue Customer"
+   ],
+   [
+    "Post_Results_To",
+    "Post Results To"
+   ],
+   [
+    "FINCHID",
+    "Finance Charge ID"
+   ],
+   [
+    "GOVCRPID",
+    "Governmental Corporate ID"
+   ],
+   [
+    "GOVINDID",
+    "Governmental Individual ID"
+   ],
+   [
+    "DISGRPER",
+    "Discount Grace Period"
+   ],
+   [
+    "DUEGRPER",
+    "Due Date Grace Period"
+   ],
+   [
+    "DOCFMTID",
+    "Document Format ID"
+   ],
+   [
+    "Send_Email_Statements",
+    "Send Email Statements"
+   ],
+   [
+    "USERLANG",
+    "User Language ID"
+   ],
+   [
+    "GPSFOINTEGRATIONID",
+    "GPSFO Integration ID"
+   ],
+   [
+    "INTEGRATIONSOURCE",
+    "Integration Source"
+   ],
+   [
+    "INTEGRATIONID",
+    "Integration ID"
+   ],
+   [
+    "ORDERFULFILLDEFAULT",
+    "Order Fulfillment Shortage Default"
+   ],
+   [
+    "CUSTPRIORITY",
+    "Customer Priority"
+   ],
+   [
+    "CCode",
+    "Country Code"
+   ],
+   [
+    "DECLID",
+    "Declarant ID"
+   ],
+   [
+    "RMOvrpymtWrtoffAcctIdx",
+    "RM Overpayment Writeoff Account Index"
+   ],
+   [
+    "SHIPCOMPLETE",
+    "Ship Complete Document"
+   ],
+   [
+    "CBVAT",
+    "Cash Based VAT"
+   ],
+   [
+    "INCLUDEINDP",
+    "Include in Demand Planning"
+   ]
+  ],
+  "enums": {}
+ },
+ "SY40100": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/company/period-setup-sy40100/",
+  "fields": [
+   [
+    "CLOSED",
+    "Origin Closed"
+   ],
+   [
+    "SERIES",
+    "Series"
+   ],
+   [
+    "ODESCTN",
+    "Origin Description"
+   ],
+   [
+    "FORIGIN",
+    "First Origin"
+   ],
+   [
+    "PERIODID",
+    "Period ID"
+   ],
+   [
+    "PERIODDT",
+    "Period Date"
+   ],
+   [
+    "PERNAME",
+    "Period Name"
+   ],
+   [
+    "PSERIES",
+    "Period Series"
+   ],
+   [
+    "PSERIES_1",
+    "Period Series[1]"
+   ],
+   [
+    "PSERIES_2",
+    "Period Series[2]"
+   ],
+   [
+    "PSERIES_3",
+    "Period Series[3]"
+   ],
+   [
+    "PSERIES_4",
+    "Period Series[4]"
+   ],
+   [
+    "PSERIES_5",
+    "Period Series[5]"
+   ],
+   [
+    "PSERIES_6",
+    "Period Series[6]"
+   ],
+   [
+    "YEAR1",
+    "Year"
+   ],
+   [
+    "PERDENDT",
+    "Period-Ending Date"
+   ]
+  ],
+  "enums": {}
+ },
+ "SY00300": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/company/account-format-setup-sy00300/",
+  "fields": [
+   [
+    "SGMTNUMB",
+    "Segment Number"
+   ],
+   [
+    "SGMTNAME",
+    "Segment Name"
+   ],
+   [
+    "LOFSGMNT",
+    "Length of Segment"
+   ],
+   [
+    "MXLENSEG",
+    "Max Length of Segment"
+   ],
+   [
+    "USDFSGKY",
+    "User Define Segment Key"
+   ],
+   [
+    "MNSEGIND",
+    "Main Segment Indicator"
+   ],
+   [
+    "SegmentWidth",
+    "SegmentWidth"
+   ]
+  ],
+  "enums": {}
+ },
+ "MC40200": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/system/currency-setup-mc40200/",
+  "fields": [
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "CRNCYDSC",
+    "Currency Description"
+   ],
+   [
+    "CRNCYSYM",
+    "Currency Symbol"
+   ],
+   [
+    "CNYSYMAR",
+    "Currency Symbol Array"
+   ],
+   [
+    "CNYSYMAR_1",
+    "Currency Symbol Array[1]"
+   ],
+   [
+    "CNYSYMAR_2",
+    "Currency Symbol Array[2]"
+   ],
+   [
+    "CNYSYMAR_3",
+    "Currency Symbol Array[3]"
+   ],
+   [
+    "CYSYMPLC",
+    "Currency Symbol Placement"
+   ],
+   [
+    "INCLSPAC",
+    "Include Space"
+   ],
+   [
+    "NEGSYMBL",
+    "Negative Symbol"
+   ],
+   [
+    "NGSMAMPC",
+    "Negative Symbol Amount Placement"
+   ],
+   [
+    "NEGSMPLC",
+    "Negative Symbol Placement"
+   ],
+   [
+    "DECSYMBL",
+    "Decimal Symbol"
+   ],
+   [
+    "DECPLCUR",
+    "Decimal Places Currency"
+   ],
+   [
+    "THOUSSYM",
+    "Thousands Symbol"
+   ],
+   [
+    "CURTEXT_1",
+    "Currency Text[1]"
+   ],
+   [
+    "CURTEXT_2",
+    "Currency Text[2]"
+   ],
+   [
+    "CURTEXT",
+    "Currency Text"
+   ],
+   [
+    "CURTEXT_3",
+    "Currency Text[3]"
+   ],
+   [
+    "ISOCURRC",
+    "ISO Currency Code"
+   ],
+   [
+    "CURLNGID",
+    "Currency Language ID"
+   ]
+  ],
+  "enums": {}
+ },
+ "POP30300": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/purchasing/purchasing-receipt-history-pop30300/",
+  "fields": [
+   [
+    "POPRCTNM",
+    "POP Receipt Number"
+   ],
+   [
+    "POPTYPE",
+    "POP Type"
+   ],
+   [
+    "VNDDOCNM",
+    "Vendor Document Number"
+   ],
+   [
+    "receiptdate",
+    "Receipt Date"
+   ],
+   [
+    "GLPOSTDT",
+    "GL Posting Date"
+   ],
+   [
+    "ACTLSHIP",
+    "Actual Ship Date"
+   ],
+   [
+    "BCHSOURC",
+    "Batch Source"
+   ],
+   [
+    "BACHNUMB",
+    "Batch Number"
+   ],
+   [
+    "VENDORID",
+    "Vendor ID"
+   ],
+   [
+    "VENDNAME",
+    "Vendor Name"
+   ],
+   [
+    "SUBTOTAL",
+    "Subtotal"
+   ],
+   [
+    "TRDISAMT",
+    "Trade Discount Amount"
+   ],
+   [
+    "TRDPCTPR",
+    "Trade Discount Percent (Precise)"
+   ],
+   [
+    "FRTAMNT",
+    "Freight Amount"
+   ],
+   [
+    "MISCAMNT",
+    "Misc Amount"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "TEN99AMNT",
+    "1099 Amount"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "DSCPCTAM",
+    "Discount Percent Amount"
+   ],
+   [
+    "DSCDLRAM",
+    "Discount Dollar Amount"
+   ],
+   [
+    "DISAVAMT",
+    "Discount Available Amount"
+   ],
+   [
+    "DISCDATE",
+    "Discount Date"
+   ],
+   [
+    "DUEDATE",
+    "Due Date"
+   ],
+   [
+    "REFRENCE",
+    "Reference"
+   ],
+   [
+    "VOIDSTTS",
+    "Void Status"
+   ],
+   [
+    "RCPTNOTE_1",
+    "Receipt Note ID Array[1]"
+   ],
+   [
+    "RCPTNOTE",
+    "Receipt Note ID Array"
+   ],
+   [
+    "RCPTNOTE_2",
+    "Receipt Note ID Array[2]"
+   ],
+   [
+    "RCPTNOTE_3",
+    "Receipt Note ID Array[3]"
+   ],
+   [
+    "RCPTNOTE_4",
+    "Receipt Note ID Array[4]"
+   ],
+   [
+    "RCPTNOTE_5",
+    "Receipt Note ID Array[5]"
+   ],
+   [
+    "RCPTNOTE_6",
+    "Receipt Note ID Array[6]"
+   ],
+   [
+    "RCPTNOTE_7",
+    "Receipt Note ID Array[7]"
+   ],
+   [
+    "RCPTNOTE_8",
+    "Receipt Note ID Array[8]"
+   ],
+   [
+    "POPHDR1",
+    "POP HDR Errors 1"
+   ],
+   [
+    "POPHDR2",
+    "POP HDR Errors 2"
+   ],
+   [
+    "POPLNERR",
+    "POP LINE Errors"
+   ],
+   [
+    "POSTEDDT",
+    "Posted Date"
+   ],
+   [
+    "PTDUSRID",
+    "Posted User ID"
+   ],
+   [
+    "USER2ENT",
+    "User To Enter"
+   ],
+   [
+    "CREATDDT",
+    "Created Date"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "VCHRNMBR",
+    "Voucher Number"
+   ],
+   [
+    "Tax_Date",
+    "Tax Date"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "EXGTBLID",
+    "Exchange Table ID"
+   ],
+   [
+    "XCHGRATE",
+    "Exchange Rate"
+   ],
+   [
+    "EXCHDATE",
+    "Exchange Date"
+   ],
+   [
+    "TIME1",
+    "Time"
+   ],
+   [
+    "RATECALC",
+    "Rate Calc Method"
+   ],
+   [
+    "DENXRATE",
+    "Denomination Exchange Rate"
+   ],
+   [
+    "MCTRXSTT",
+    "MC Transaction State"
+   ],
+   [
+    "ORSUBTOT",
+    "Originating Subtotal"
+   ],
+   [
+    "ORTDISAM",
+    "Originating Trade Discount Amount"
+   ],
+   [
+    "ORFRTAMT",
+    "Originating Freight Amount"
+   ],
+   [
+    "ORMISCAMT",
+    "Originating Misc Amount"
+   ],
+   [
+    "ORTAXAMT",
+    "Originating Tax Amount"
+   ],
+   [
+    "OR1099AM",
+    "Originating 1099 Amount"
+   ],
+   [
+    "ORDDLRAT",
+    "Originating Discount Dollar Amount"
+   ],
+   [
+    "ORDAVAMT",
+    "Originating Discount Available Amount"
+   ],
+   [
+    "SIMPLIFD",
+    "Simplified"
+   ],
+   [
+    "WITHHAMT",
+    "Withholding Amount"
+   ],
+   [
+    "ECTRX",
+    "EC Transaction"
+   ],
+   [
+    "TXRGNNUM",
+    "Tax Registration Number"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "BSIVCTTL",
+    "Based On Invoice Total"
+   ],
+   [
+    "Purchase_Freight_Taxable",
+    "Purchase Freight Taxable"
+   ],
+   [
+    "Purchase_Misc_Taxable",
+    "Purchase Misc Taxable"
+   ],
+   [
+    "FRTSCHID",
+    "Freight Schedule ID"
+   ],
+   [
+    "MSCSCHID",
+    "Misc Schedule ID"
+   ],
+   [
+    "FRTTXAMT",
+    "Freight Tax Amount"
+   ],
+   [
+    "ORFRTTAX",
+    "Originating Freight Tax Amount"
+   ],
+   [
+    "MSCTXAMT",
+    "Misc Tax Amount"
+   ],
+   [
+    "ORMSCTAX",
+    "Originating Misc Tax Amount"
+   ],
+   [
+    "BCKTXAMT",
+    "Backout Tax Amount"
+   ],
+   [
+    "OBTAXAMT",
+    "Originating Backout Tax Amount"
+   ],
+   [
+    "TaxInvReqd",
+    "Tax Invoice Required"
+   ],
+   [
+    "BackoutFreightTaxAmt",
+    "Backout Freight Tax Amount"
+   ],
+   [
+    "OrigBackoutFreightTaxAmt",
+    "Originating Backout Freight Tax Amount"
+   ],
+   [
+    "BackoutMiscTaxAmt",
+    "Backout Misc Tax Amount"
+   ],
+   [
+    "OrigBackoutMiscTaxAmt",
+    "Originating Backout Misc Tax Amount"
+   ],
+   [
+    "TaxInvRecvd",
+    "Tax Invoice Received"
+   ],
+   [
+    "APLYWITH",
+    "Apply Withholding"
+   ],
+   [
+    "PPSTAXRT",
+    "PPS Tax Rate"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "Total_Landed_Cost_Amount",
+    "Total Landed Cost Amount"
+   ],
+   [
+    "CBVAT",
+    "Cash Based VAT"
+   ],
+   [
+    "VADCDTRO",
+    "Vendor Address Code - Remit To"
+   ],
+   [
+    "REVALJRNENTRY",
+    "Revaluation Journal Entry"
+   ],
+   [
+    "REVALTRXSOURCE",
+    "Revaluation TRX Source"
+   ],
+   [
+    "TEN99TYPE",
+    "1099 Type"
+   ],
+   [
+    "TEN99BOXNUMBER",
+    "1099 Box Number"
+   ],
+   [
+    "REPLACEGOODS",
+    "Replace Returned Goods"
+   ],
+   [
+    "INVOICEEXPECTED",
+    "Invoice Expected Returns"
+   ],
+   [
+    "PrepaymentAmount",
+    "Prepayment Amount"
+   ],
+   [
+    "OriginatingPrepaymentAmt",
+    "Originating Prepayment Amount"
+   ],
+   [
+    "POP_HDR_Errors_4",
+    "POP HDR Errors 4"
+   ],
+   [
+    "DISTKNAM",
+    "Discount Taken Amount"
+   ],
+   [
+    "ORDISTKN",
+    "Originating Discount Taken Amount"
+   ],
+   [
+    "DISAVTKN",
+    "Discount Available Taken"
+   ],
+   [
+    "ORDATKN",
+    "Originating Discount Available Taken"
+   ],
+   [
+    "InvoiceReceiptDate",
+    "Invoice Receipt Date"
+   ],
+   [
+    "Workflow_Status",
+    "Workflow Status"
+   ]
+  ],
+  "enums": {
+   "RATECALC": "0\tMultiply\n1\tDivide",
+   "MCTRXSTT": "0\tEuro currency is not created or no denomination currencies are enabled.\n\t\t1\tOriginating is not a denomination; Functional is not a denomination\n\t\t2\tOriginating is not a denomination; Functional is the Euro currency.\n\t\t3\tOriginating is not a denomination; Functional is a denomination.\n\t\t4\tOriginating is a denomination; Functional is not a denomination.\n\t\t5\tOriginating is a denomination; Functional is a denomination.\n\t\t6\tOriginating is a denomination; Functional is the Euro currency.\n\t\t7\tOriginating is the Euro currency; Functional is a denomination.\n\t\t8\tOriginating is the Euro currency; Functional is not a denomination.",
+   "ECTRX": "0\tNot an EU Transaction.\n1\tEU Transaction."
+  }
+ },
+ "PM30300": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/purchasing/pm-apply-to-history-file-pm30300/",
+  "fields": [
+   [
+    "VENDORID",
+    "Vendor ID"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "DATE1",
+    "Date"
+   ],
+   [
+    "GLPOSTDT",
+    "GL Posting Date"
+   ],
+   [
+    "TIME1",
+    "Time"
+   ],
+   [
+    "VCHRNMBR",
+    "Voucher Number"
+   ],
+   [
+    "DOCTYPE",
+    "Document Type"
+   ],
+   [
+    "APFRDCNM",
+    "Apply From Document Number"
+   ],
+   [
+    "ApplyFromGLPostDate",
+    "Apply From GL Posting Date"
+   ],
+   [
+    "FROMCURR",
+    "Apply From Currency ID"
+   ],
+   [
+    "APFRMAPLYAMT",
+    "Apply From Apply Amount"
+   ],
+   [
+    "APFRMDISCTAKEN",
+    "Apply From Discount Taken Amount"
+   ],
+   [
+    "APFRMDISCAVAIL",
+    "Apply From Discount Available Taken"
+   ],
+   [
+    "APFRMWROFAMT",
+    "Apply From Write Off Amount"
+   ],
+   [
+    "ActualApplyToAmount",
+    "Actual Apply To Amount"
+   ],
+   [
+    "ActualDiscTakenAmount",
+    "Actual Discount Taken Amount"
+   ],
+   [
+    "ActualDiscAvailTaken",
+    "Actual Discount Available Taken"
+   ],
+   [
+    "ActualWriteOffAmount",
+    "Actual Write Off Amount"
+   ],
+   [
+    "APFRMEXRATE",
+    "Apply From Exchange Rate"
+   ],
+   [
+    "APFRMDENRATE",
+    "Apply From Denomination Exchange Rate"
+   ],
+   [
+    "APFRMRTCLCMETH",
+    "Apply From Rate Calc Method"
+   ],
+   [
+    "APFRMMCTRXSTT",
+    "Apply From MC Transaction State"
+   ],
+   [
+    "APTVCHNM",
+    "Apply To Voucher Number"
+   ],
+   [
+    "APTODCTY",
+    "Apply To Document Type"
+   ],
+   [
+    "APTODCNM",
+    "Apply To Document Number"
+   ],
+   [
+    "APTODCDT",
+    "Apply To Document Date"
+   ],
+   [
+    "ApplyToGLPostDate",
+    "Apply To GL Posting Date"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "APPLDAMT",
+    "Applied Amount"
+   ],
+   [
+    "DISTKNAM",
+    "Discount Taken Amount"
+   ],
+   [
+    "DISAVTKN",
+    "Discount Available Taken"
+   ],
+   [
+    "WROFAMNT",
+    "Write Off Amount"
+   ],
+   [
+    "ORAPPAMT",
+    "Originating Applied Amount"
+   ],
+   [
+    "ORDISTKN",
+    "Originating Discount Taken Amount"
+   ],
+   [
+    "ORDATKN",
+    "Originating Discount Available Taken"
+   ],
+   [
+    "ORWROFAM",
+    "Originating Write Off Amount"
+   ],
+   [
+    "APTOEXRATE",
+    "Apply To Exchange Rate"
+   ],
+   [
+    "APTODENRATE",
+    "Apply To Denomination Exchange Rate"
+   ],
+   [
+    "APTORTCLCMETH",
+    "Apply To Rate Calc Method"
+   ],
+   [
+    "APTOMCTRXSTT",
+    "Apply To MC Transaction State"
+   ],
+   [
+    "PPSAMDED",
+    "PPS Amount Deducted"
+   ],
+   [
+    "GSTDSAMT",
+    "GST Discount Amount"
+   ],
+   [
+    "TAXDTLID",
+    "Tax Detail ID"
+   ],
+   [
+    "POSTED",
+    "Posted"
+   ],
+   [
+    "TEN99AMNT",
+    "1099 Amount"
+   ],
+   [
+    "RLGANLOS",
+    "Realized Gain-Loss Amount"
+   ],
+   [
+    "APYFRMRNDAMT",
+    "Apply From Round Amount"
+   ],
+   [
+    "APYTORNDAMT",
+    "Apply To Round Amount"
+   ],
+   [
+    "APYTORNDDISC",
+    "Apply To Round Discount"
+   ],
+   [
+    "OAPYFRMRNDAMT",
+    "Originating Apply From Round Amount"
+   ],
+   [
+    "OAPYTORNDAMT",
+    "Originating Apply To Round Amount"
+   ],
+   [
+    "OAPYTORNDDISC",
+    "Originating Apply To Round Discount"
+   ],
+   [
+    "Settled_Gain_CreditCurrT",
+    "Settled Gain CreditCurrTrx"
+   ],
+   [
+    "Settled_Loss_CreditCurrT",
+    "Settled Loss CreditCurrTrx"
+   ],
+   [
+    "Settled_Gain_DebitCurrTr",
+    "Settled Gain DebitCurrTrx"
+   ],
+   [
+    "Settled_Loss_DebitCurrTr",
+    "Settled Loss DebitCurrTrx"
+   ],
+   [
+    "Settled_Gain_DebitDiscAv",
+    "Settled Gain DebitDiscAvail"
+   ],
+   [
+    "Settled_Loss_DebitDiscAv",
+    "Settled Loss DebitDiscAvail"
+   ],
+   [
+    "Revaluation_Status",
+    "Revaluation Status"
+   ],
+   [
+    "Credit1099Amount",
+    "Credit 1099 Amount"
+   ],
+   [
+    "DEFTEN99TYPE",
+    "Default 1099 Type"
+   ],
+   [
+    "DEFTEN99BOXNUMBER",
+    "Default 1099 Box Number"
+   ]
+  ],
+  "enums": {
+   "DOCTYPE": "1\tInvoice\n2\tFinance Charge\n3\tMiscellaneous Charges\n4\tReturn\n5\tCredit Memo"
+  }
+ },
+ "PM30600": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/purchasing/pm-distribution-history-file-pm30600/",
+  "fields": [
+   [
+    "DOCTYPE",
+    "Document Type"
+   ],
+   [
+    "VCHRNMBR",
+    "Voucher Number"
+   ],
+   [
+    "DSTSQNUM",
+    "Distribution Sequence Number"
+   ],
+   [
+    "CNTRLTYP",
+    "Control Type"
+   ],
+   [
+    "CRDTAMNT",
+    "Credit Amount"
+   ],
+   [
+    "DEBITAMT",
+    "Debit Amount"
+   ],
+   [
+    "DSTINDX",
+    "Distribution Account Index"
+   ],
+   [
+    "DISTTYPE",
+    "Distribution Type"
+   ],
+   [
+    "CHANGED",
+    "Changed"
+   ],
+   [
+    "USERID",
+    "User ID"
+   ],
+   [
+    "PSTGSTUS",
+    "Posting Status"
+   ],
+   [
+    "VENDORID",
+    "Vendor ID"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "PSTGDATE",
+    "Posting Date"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "ORCRDAMT",
+    "Originating Credit Amount"
+   ],
+   [
+    "ORDBTAMT",
+    "Originating Debit Amount"
+   ],
+   [
+    "APTVCHNM",
+    "Apply To Voucher Number"
+   ],
+   [
+    "APTODCTY",
+    "Apply To Document Type"
+   ],
+   [
+    "SPCLDIST",
+    "Specialized Distribution"
+   ],
+   [
+    "DistRef",
+    "Distribution Reference"
+   ]
+  ],
+  "enums": {
+   "DOCTYPE": "1\tInvoice\n2\tFinance Charge\n3\tMiscellaneous Charges\n4\tReturn\n5\tCredit Memo",
+   "CNTRLTYP": "0\tVoucher types\n1\tPayment types\n2\tPrinted alignment forms",
+   "DISTTYPE": "1\tCash\t\t\t\n2\tPayable\t\t\t\n3\tDiscount Available\t\t\n4\tDiscount Taken\t\t\n5\tFinance Charge\t\n6\tPurchase\n7\tTrade Disc.\n8\tMisc. Charge\n9\tFreight\n10\tTaxes\n11\tWriteoffs\n12\tOther\n13\tGST Disc\n14\tPPS Amount"
+  }
+ },
+ "GL20000": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/financial/year-to-date-transaction-open-gl20000/",
+  "fields": [
+   [
+    "OPENYEAR",
+    "Open Year"
+   ],
+   [
+    "JRNENTRY",
+    "Journal Entry"
+   ],
+   [
+    "RCTRXSEQ",
+    "Recurring TRX Sequence"
+   ],
+   [
+    "SOURCDOC",
+    "Source Document"
+   ],
+   [
+    "REFRENCE",
+    "Reference"
+   ],
+   [
+    "DSCRIPTN",
+    "Description"
+   ],
+   [
+    "TRXDATE",
+    "TRX Date"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "ACTINDX",
+    "Account Index"
+   ],
+   [
+    "POLLDTRX",
+    "Polled Transaction"
+   ],
+   [
+    "LASTUSER",
+    "Last User"
+   ],
+   [
+    "LSTDTEDT",
+    "Last Date Edited"
+   ],
+   [
+    "USWHPSTD",
+    "User Who Posted"
+   ],
+   [
+    "ORGNTSRC",
+    "Originating Source"
+   ],
+   [
+    "ORGNATYP",
+    "Originating Type"
+   ],
+   [
+    "QKOFSET",
+    "Quick Offset"
+   ],
+   [
+    "SERIES",
+    "Series"
+   ],
+   [
+    "ORTRXTYP",
+    "Originating TRX Type"
+   ],
+   [
+    "ORCTRNUM",
+    "Originating Control Number"
+   ],
+   [
+    "ORMSTRID",
+    "Originating Master ID"
+   ],
+   [
+    "ORMSTRNM",
+    "Originating Master Name"
+   ],
+   [
+    "ORDOCNUM",
+    "Originating Document Number"
+   ],
+   [
+    "ORPSTDDT",
+    "Originating Posted Date"
+   ],
+   [
+    "ORTRXSRC",
+    "Originating TRX Source"
+   ],
+   [
+    "OrigDTASeries",
+    "Originating DTA Series"
+   ],
+   [
+    "OrigSeqNum",
+    "Originating Sequence Number"
+   ],
+   [
+    "SEQNUMBR",
+    "Sequence Number"
+   ],
+   [
+    "DTA_GL_Status",
+    "DTA GL Status"
+   ],
+   [
+    "DTA_Index",
+    "DTA Index"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "RATETPID",
+    "Rate Type ID"
+   ],
+   [
+    "EXGTBLID",
+    "Exchange Table ID"
+   ],
+   [
+    "XCHGRATE",
+    "Exchange Rate"
+   ],
+   [
+    "EXCHDATE",
+    "Exchange Date"
+   ],
+   [
+    "TIME1",
+    "Time"
+   ],
+   [
+    "RTCLCMTD",
+    "Rate Calculation Method"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "ICTRX",
+    "IC TRX"
+   ],
+   [
+    "ORCOMID",
+    "Originating Company ID"
+   ],
+   [
+    "ORIGINJE",
+    "Originating Journal Entry"
+   ],
+   [
+    "PERIODID",
+    "Period ID"
+   ],
+   [
+    "DEBITAMT",
+    "Debit Amount"
+   ],
+   [
+    "CRDTAMNT",
+    "Credit Amount"
+   ],
+   [
+    "ORDBTAMT",
+    "Originating Debit Amount"
+   ],
+   [
+    "ORCRDAMT",
+    "Originating Credit Amount"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "PSTGNMBR",
+    "Posting Number"
+   ],
+   [
+    "PPSGNMBR",
+    "Period Posting Number"
+   ],
+   [
+    "DENXRATE",
+    "Denomination Exchange Rate"
+   ],
+   [
+    "MCTRXSTT",
+    "MC Transaction State"
+   ],
+   [
+    "CorrespondingUnit",
+    "CorrespondingUnit"
+   ],
+   [
+    "VOIDED",
+    "Voided"
+   ],
+   [
+    "Back_Out_JE",
+    "Back Out JE"
+   ],
+   [
+    "Back_Out_JE_Year",
+    "Back Out JE Year"
+   ],
+   [
+    "Correcting_JE",
+    "Correcting JE"
+   ],
+   [
+    "Correcting_JE_Year",
+    "Correcting JE Year"
+   ],
+   [
+    "Original_JE",
+    "Original JE"
+   ],
+   [
+    "Original_JE_Seq_Num",
+    "Original JE Seq Num"
+   ],
+   [
+    "Original_JE_Year",
+    "Original JE Year"
+   ],
+   [
+    "Ledger_ID",
+    "Ledger ID"
+   ],
+   [
+    "Adjustment_Transaction",
+    "Adjustment Transaction"
+   ],
+   [
+    "APRVLUSERID",
+    "Approval User ID"
+   ],
+   [
+    "APPRVLDT",
+    "Approval Date"
+   ],
+   [
+    "User_Defined_Text01",
+    "User Defined Text01"
+   ],
+   [
+    "User_Defined_Text02",
+    "User Defined Text02"
+   ]
+  ],
+  "enums": {
+   "ICTRX": "0\tNot intercompany.\n1\tIntercompany",
+   "MCTRXSTT": "0\tEuro currency is not created or no denomination currencies are enabled.\n\t\t1\tOriginating is not a denomination; Functional is not a denomination\n\t\t2\tOriginating is not a denomination; Functional is the Euro currency.\n\t\t3\tOriginating is not a denomination; Functional is a denomination.\n\t\t4\tOriginating is a denomination; Functional is not a denomination.\n\t\t5\tOriginating is a denomination; Functional is a denomination.\n\t\t6\tOriginating is a denomination; Functional is the Euro currency.\n\t\t7\tOriginating is the Euro currency; Functional is a denomination.\n\t\t8\tOriginating is the Euro currency; Functional is not a denomination."
+  }
+ },
+ "PM30200": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/purchasing/pm-paid-transaction-history-file-pm30200/",
+  "fields": [
+   [
+    "VCHRNMBR",
+    "Voucher Number"
+   ],
+   [
+    "VENDORID",
+    "Vendor ID"
+   ],
+   [
+    "DOCTYPE",
+    "Document Type"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "DOCNUMBR",
+    "Document Number"
+   ],
+   [
+    "DOCAMNT",
+    "Document Amount"
+   ],
+   [
+    "CURTRXAM",
+    "Current Trx Amount"
+   ],
+   [
+    "DISTKNAM",
+    "Discount Taken Amount"
+   ],
+   [
+    "DISCAMNT",
+    "Discount Amount"
+   ],
+   [
+    "DSCDLRAM",
+    "Discount Dollar Amount"
+   ],
+   [
+    "BACHNUMB",
+    "Batch Number"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "BCHSOURC",
+    "Batch Source"
+   ],
+   [
+    "DISCDATE",
+    "Discount Date"
+   ],
+   [
+    "DUEDATE",
+    "Due Date"
+   ],
+   [
+    "PORDNMBR",
+    "Purchase Order Number"
+   ],
+   [
+    "TEN99AMNT",
+    "1099 Amount"
+   ],
+   [
+    "WROFAMNT",
+    "Write Off Amount"
+   ],
+   [
+    "DISAMTAV",
+    "Discount Amount Available"
+   ],
+   [
+    "TRXDSCRN",
+    "Transaction Description"
+   ],
+   [
+    "UN1099AM",
+    "Unapplied 1099 Amount"
+   ],
+   [
+    "BKTPURAM",
+    "Backout Purchases Amount"
+   ],
+   [
+    "BKTFRTAM",
+    "Backout Freight Amount"
+   ],
+   [
+    "BKTMSCAM",
+    "Backout Misc Amount"
+   ],
+   [
+    "VOIDED",
+    "Voided"
+   ],
+   [
+    "HOLD",
+    "Hold"
+   ],
+   [
+    "CHEKBKID",
+    "Checkbook ID"
+   ],
+   [
+    "DINVPDOF",
+    "Date Invoice Paid Off"
+   ],
+   [
+    "PPSAMDED",
+    "PPS Amount Deducted"
+   ],
+   [
+    "PPSTAXRT",
+    "PPS Tax Rate"
+   ],
+   [
+    "PGRAMSBJ",
+    "Percent Of Gross Amount Subject"
+   ],
+   [
+    "GSTDSAMT",
+    "GST Discount Amount"
+   ],
+   [
+    "POSTEDDT",
+    "Posted Date"
+   ],
+   [
+    "PTDUSRID",
+    "Posted User ID"
+   ],
+   [
+    "MODIFDT",
+    "Modified Date"
+   ],
+   [
+    "MDFUSRID",
+    "Modified User ID"
+   ],
+   [
+    "PYENTTYP",
+    "Payment Entry Type"
+   ],
+   [
+    "CARDNAME",
+    "Card Name"
+   ],
+   [
+    "PRCHAMNT",
+    "Purchases Amount"
+   ],
+   [
+    "TRDISAMT",
+    "Trade Discount Amount"
+   ],
+   [
+    "MSCCHAMT",
+    "Misc Charges Amount"
+   ],
+   [
+    "FRTAMNT",
+    "Freight Amount"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "TTLPYMTS",
+    "Total Payments"
+   ],
+   [
+    "CURNCYID",
+    "Currency ID"
+   ],
+   [
+    "PYMTRMID",
+    "Payment Terms ID"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "PCHSCHID",
+    "Purchase Schedule ID"
+   ],
+   [
+    "FRTSCHID",
+    "Freight Schedule ID"
+   ],
+   [
+    "MSCSCHID",
+    "Misc Schedule ID"
+   ],
+   [
+    "PSTGDATE",
+    "Posting Date"
+   ],
+   [
+    "DISAVTKN",
+    "Discount Available Taken"
+   ],
+   [
+    "CNTRLTYP",
+    "Control Type"
+   ],
+   [
+    "NOTEINDX",
+    "Note Index"
+   ],
+   [
+    "PRCTDISC",
+    "Percent Discount"
+   ],
+   [
+    "RETNAGAM",
+    "Retainage Amount"
+   ],
+   [
+    "VOIDPDATE",
+    "Void GL Posting Date"
+   ],
+   [
+    "ICTRX",
+    "IC TRX"
+   ],
+   [
+    "Tax_Date",
+    "Tax Date"
+   ],
+   [
+    "PRCHDATE",
+    "Purchase Date"
+   ],
+   [
+    "CORRCTN",
+    "Correction"
+   ],
+   [
+    "SIMPLIFD",
+    "Simplified"
+   ],
+   [
+    "APLYWITH",
+    "Apply Withholding"
+   ],
+   [
+    "Electronic",
+    "Electronic"
+   ],
+   [
+    "ECTRX",
+    "EC Transaction"
+   ],
+   [
+    "DocPrinted",
+    "DocPrinted"
+   ],
+   [
+    "TaxInvReqd",
+    "Tax Invoice Required"
+   ],
+   [
+    "VNDCHKNM",
+    "Vendor Check Name"
+   ],
+   [
+    "BackoutTradeDisc",
+    "Backout Trade Discount Amount"
+   ],
+   [
+    "CBVAT",
+    "Cash Based VAT"
+   ],
+   [
+    "VADCDTRO",
+    "Vendor Address Code - Remit To"
+   ],
+   [
+    "TEN99TYPE",
+    "1099 Type"
+   ],
+   [
+    "TEN99BOXNUMBER",
+    "1099 Box Number"
+   ],
+   [
+    "PONUMBER",
+    "PO Number"
+   ],
+   [
+    "Workflow_Status",
+    "Workflow Status"
+   ],
+   [
+    "InvoiceReceiptDate",
+    "Invoice Receipt Date"
+   ],
+   [
+    "LNGDESC",
+    "Long Description2"
+   ]
+  ],
+  "enums": {
+   "DOCTYPE": "1\tInvoice\n2\tFinance Charge\n3\tMiscellaneous Charges\n4\tReturn\n5\tCredit Memo",
+   "PYENTTYP": "0\tCheck\n1\tCash\n2\tCredit Card",
+   "CNTRLTYP": "0\tVoucher types\n1\tPayment types\n2\tPrinted alignment forms",
+   "ICTRX": "0\tNot intercompany.\n1\tIntercompany",
+   "ECTRX": "0\tNot an EU Transaction.\n1\tEU Transaction.",
+   "DocPrinted": "0\tRecord has not been printed.\n1\tRecord has been printed."
+  }
+ },
+ "CM20400": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/financial/cm-distribution-cm20400/",
+  "fields": [
+   [
+    "CMDNUMWK",
+    "Link Record Number"
+   ],
+   [
+    "VOIDED",
+    "Voided"
+   ],
+   [
+    "DSTSQNUM",
+    "Distribution Sequence Number"
+   ],
+   [
+    "ACTINDX",
+    "Account Index"
+   ],
+   [
+    "DEBITAMT",
+    "Debit Amount"
+   ],
+   [
+    "CRDTAMNT",
+    "Credit Amount"
+   ],
+   [
+    "DistRef",
+    "Distribution Reference"
+   ],
+   [
+    "GLPOSTDT",
+    "GL Posting Date"
+   ],
+   [
+    "ORCRDAMT",
+    "Originating Credit Amount"
+   ],
+   [
+    "ORDBTAMT",
+    "Originating Debit Amount"
+   ]
+  ],
+  "enums": {}
+ },
+ "IV30300": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/inventory/inventory-transaction-amounts-history-iv30300/",
+  "fields": [
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "DOCTYPE",
+    "Document Type"
+   ],
+   [
+    "DOCNUMBR",
+    "Document Number"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "HSTMODUL",
+    "History Module"
+   ],
+   [
+    "CUSTNMBR",
+    "Customer Number"
+   ],
+   [
+    "ITEMNMBR",
+    "Item Number"
+   ],
+   [
+    "LNSEQNBR",
+    "Line SEQ Number"
+   ],
+   [
+    "UOFM",
+    "U Of M"
+   ],
+   [
+    "TRXQTY",
+    "TRX QTY"
+   ],
+   [
+    "UNITCOST",
+    "Unit Cost"
+   ],
+   [
+    "EXTDCOST",
+    "Extended Cost"
+   ],
+   [
+    "TRXLOCTN",
+    "TRX Location"
+   ],
+   [
+    "TRNSTLOC",
+    "Transfer To Location"
+   ],
+   [
+    "TRFQTYTY",
+    "Transfer From QTY Type"
+   ],
+   [
+    "TRTQTYTY",
+    "Transfer To QTY Type"
+   ],
+   [
+    "IVIVINDX",
+    "IV IV Index"
+   ],
+   [
+    "IVIVOFIX",
+    "IV IV Offset Index"
+   ],
+   [
+    "DECPLCUR",
+    "Decimal Places Currency"
+   ],
+   [
+    "DECPLQTY",
+    "Decimal Places QTYS"
+   ],
+   [
+    "QTYBSUOM",
+    "QTY In Base U Of M"
+   ],
+   [
+    "Reason_Code",
+    "Reason Code"
+   ]
+  ],
+  "enums": {}
+ },
+ "SOP10200": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/sales/sales-transaction-amounts-work-sop10200/",
+  "fields": [
+   [
+    "SOPTYPE",
+    "SOP Type"
+   ],
+   [
+    "SOPNUMBE",
+    "SOP Number"
+   ],
+   [
+    "LNITMSEQ",
+    "Line Item Sequence"
+   ],
+   [
+    "CMPNTSEQ",
+    "Component Sequence"
+   ],
+   [
+    "ITEMNMBR",
+    "Item Number"
+   ],
+   [
+    "ITEMDESC",
+    "Item Description"
+   ],
+   [
+    "NONINVEN",
+    "Non IV"
+   ],
+   [
+    "DROPSHIP",
+    "Drop Ship"
+   ],
+   [
+    "UOFM",
+    "U Of M"
+   ],
+   [
+    "LOCNCODE",
+    "Location Code"
+   ],
+   [
+    "UNITCOST",
+    "Unit Cost"
+   ],
+   [
+    "ORUNTCST",
+    "Originating Unit Cost"
+   ],
+   [
+    "UNITPRCE",
+    "Unit Price"
+   ],
+   [
+    "ORUNTPRC",
+    "Originating Unit Price"
+   ],
+   [
+    "XTNDPRCE",
+    "Extended Price"
+   ],
+   [
+    "OXTNDPRC",
+    "Originating Extended Price"
+   ],
+   [
+    "REMPRICE",
+    "Remaining Price"
+   ],
+   [
+    "OREPRICE",
+    "Originating Remaining Price"
+   ],
+   [
+    "EXTDCOST",
+    "Extended Cost"
+   ],
+   [
+    "OREXTCST",
+    "Originating Extended Cost"
+   ],
+   [
+    "MRKDNAMT",
+    "Markdown Amount"
+   ],
+   [
+    "ORMRKDAM",
+    "Originating Markdown Amount"
+   ],
+   [
+    "MRKDNPCT",
+    "Markdown Percent"
+   ],
+   [
+    "MRKDNTYP",
+    "Markdown Type"
+   ],
+   [
+    "INVINDX",
+    "Inventory Index"
+   ],
+   [
+    "CSLSINDX",
+    "Cost Of Sales Index"
+   ],
+   [
+    "SLSINDX",
+    "Sales Index"
+   ],
+   [
+    "MKDNINDX",
+    "Markdown Index"
+   ],
+   [
+    "RTNSINDX",
+    "Returns Index"
+   ],
+   [
+    "INUSINDX",
+    "In Use Index"
+   ],
+   [
+    "INSRINDX",
+    "In Service Index"
+   ],
+   [
+    "DMGDINDX",
+    "Damaged Index"
+   ],
+   [
+    "ITMTSHID",
+    "Item Tax Schedule ID"
+   ],
+   [
+    "IVITMTXB",
+    "IV Item Taxable"
+   ],
+   [
+    "BKTSLSAM",
+    "Backout Sales Amount"
+   ],
+   [
+    "ORBKTSLS",
+    "Originating Backout Sales Amount"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "ORTAXAMT",
+    "Originating Tax Amount"
+   ],
+   [
+    "TXBTXAMT",
+    "Taxable Tax Amount"
+   ],
+   [
+    "OTAXTAMT",
+    "Originating Taxable Tax Amount"
+   ],
+   [
+    "BSIVCTTL",
+    "Based On Invoice Total"
+   ],
+   [
+    "TRDISAMT",
+    "Trade Discount Amount"
+   ],
+   [
+    "ORTDISAM",
+    "Originating Trade Discount Amount"
+   ],
+   [
+    "DISCSALE",
+    "Discount Available Sales"
+   ],
+   [
+    "ORDAVSLS",
+    "Originating Discount Available Sales"
+   ],
+   [
+    "QUANTITY",
+    "QTY"
+   ],
+   [
+    "ATYALLOC",
+    "QTY Allocated"
+   ],
+   [
+    "QTYINSVC",
+    "QTY In Service"
+   ],
+   [
+    "QTYINUSE",
+    "QTY In Use"
+   ],
+   [
+    "QTYDMGED",
+    "QTY Damaged"
+   ],
+   [
+    "QTYRTRND",
+    "QTY Returned"
+   ],
+   [
+    "QTYONHND",
+    "QTY On Hand"
+   ],
+   [
+    "QTYCANCE",
+    "QTY Canceled"
+   ],
+   [
+    "QTYCANOT",
+    "QTY Canceled Other"
+   ],
+   [
+    "QTYONPO",
+    "QTY On PO"
+   ],
+   [
+    "QTYORDER",
+    "QTY Ordered"
+   ],
+   [
+    "QTYPRBAC",
+    "QTY Prev Back Ordered"
+   ],
+   [
+    "QTYPRBOO",
+    "QTY Prev BO On Order"
+   ],
+   [
+    "QTYPRINV",
+    "QTY Prev Invoiced"
+   ],
+   [
+    "QTYPRORD",
+    "QTY Prev Ordered"
+   ],
+   [
+    "QTYPRVRECVD",
+    "QTY Prev Received"
+   ],
+   [
+    "QTYRECVD",
+    "QTY Received"
+   ],
+   [
+    "QTYREMAI",
+    "QTY Remaining"
+   ],
+   [
+    "QTYREMBO",
+    "QTY Remaining On BO"
+   ],
+   [
+    "QTYTBAOR",
+    "QTY To Back Order"
+   ],
+   [
+    "QTYTOINV",
+    "QTY To Invoice"
+   ],
+   [
+    "QTYTORDR",
+    "QTY To Order"
+   ],
+   [
+    "QTYFULFI",
+    "QTY Fulfilled"
+   ],
+   [
+    "QTYSLCTD",
+    "QTY Selected"
+   ],
+   [
+    "QTYBSUOM",
+    "QTY In Base U Of M"
+   ],
+   [
+    "EXTQTYAL",
+    "Existing Qty Available"
+   ],
+   [
+    "EXTQTYSEL",
+    "Existing Qty Selected"
+   ],
+   [
+    "ReqShipDate",
+    "Requested Ship Date"
+   ],
+   [
+    "FUFILDAT",
+    "Fulfillment Date"
+   ],
+   [
+    "ACTLSHIP",
+    "Actual Ship Date"
+   ],
+   [
+    "SHIPMTHD",
+    "Shipping Method"
+   ],
+   [
+    "SALSTERR",
+    "Sales Territory"
+   ],
+   [
+    "SLPRSNID",
+    "Salesperson ID"
+   ],
+   [
+    "PRCLEVEL",
+    "PriceLevel"
+   ],
+   [
+    "COMMNTID",
+    "Comment ID"
+   ],
+   [
+    "BRKFLD1",
+    "Break Field 1"
+   ],
+   [
+    "BRKFLD2",
+    "Break Field 2"
+   ],
+   [
+    "BRKFLD3",
+    "Break Field 3"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "TRXSORCE",
+    "TRX Source"
+   ],
+   [
+    "SOPLNERR",
+    "SOP LINE Errors"
+   ],
+   [
+    "ORGSEQNM",
+    "Original Sequence Number Corrected"
+   ],
+   [
+    "ITEMCODE",
+    "Item Code"
+   ],
+   [
+    "PURCHSTAT",
+    "Purchasing Status"
+   ],
+   [
+    "DECPLQTY",
+    "Decimal Places QTYS"
+   ],
+   [
+    "DECPLCUR",
+    "Decimal Places Currency"
+   ],
+   [
+    "ODECPLCU",
+    "Originating Decimal Places Currency"
+   ],
+   [
+    "QTYTOSHP",
+    "QTY To Ship"
+   ],
+   [
+    "XFRSHDOC",
+    "Transferred To Shipping Document"
+   ],
+   [
+    "EXCEPTIONALDEMAND",
+    "Exceptional Demand"
+   ],
+   [
+    "TAXSCHID",
+    "Tax Schedule ID"
+   ],
+   [
+    "TXSCHSRC",
+    "Tax Schedule Source"
+   ],
+   [
+    "PRSTADCD",
+    "Primary Shipto Address Code"
+   ],
+   [
+    "ShipToName",
+    "ShipToName"
+   ],
+   [
+    "CNTCPRSN",
+    "Contact Person"
+   ],
+   [
+    "ADDRESS1",
+    "Address 1"
+   ],
+   [
+    "ADDRESS2",
+    "Address 2"
+   ],
+   [
+    "ADDRESS3",
+    "Address 3"
+   ],
+   [
+    "CITY",
+    "City"
+   ],
+   [
+    "STATE",
+    "State"
+   ],
+   [
+    "ZIPCODE",
+    "Zip Code"
+   ],
+   [
+    "CCode",
+    "Country Code"
+   ],
+   [
+    "COUNTRY",
+    "Country"
+   ],
+   [
+    "PHONE1",
+    "Phone 1"
+   ],
+   [
+    "PHONE2",
+    "Phone 2"
+   ],
+   [
+    "PHONE3",
+    "Phone 3"
+   ],
+   [
+    "FAXNUMBR",
+    "Fax Number"
+   ],
+   [
+    "Flags",
+    "Flags"
+   ],
+   [
+    "BackoutTradeDisc",
+    "Backout Trade Discount Amount"
+   ],
+   [
+    "OrigBackoutTradeDisc",
+    "Originating Backout Trade Discount Amount"
+   ],
+   [
+    "GPSFOINTEGRATIONID",
+    "GPSFO Integration ID"
+   ],
+   [
+    "INTEGRATIONSOURCE",
+    "Integration Source"
+   ],
+   [
+    "INTEGRATIONID",
+    "Integration ID"
+   ],
+   [
+    "CONTNBR",
+    "Contract Number"
+   ],
+   [
+    "CONTLNSEQNBR",
+    "Contract Line SEQ Number"
+   ],
+   [
+    "CONTSTARTDTE",
+    "Contract Start Date"
+   ],
+   [
+    "CONTENDDTE",
+    "Contract End Date"
+   ],
+   [
+    "CONTITEMNBR",
+    "Contract Item Number"
+   ],
+   [
+    "CONTSERIALNBR",
+    "Contract Serial Number"
+   ],
+   [
+    "BULKPICKPRNT",
+    "Bulk Pick Printed"
+   ],
+   [
+    "INDPICKPRNT",
+    "Individual Pick Printed"
+   ],
+   [
+    "ISLINEINTRA",
+    "IsLineIntrastat"
+   ],
+   [
+    "SOFULFILLMENTBIN",
+    "SO Fulfillment Bin"
+   ],
+   [
+    "MULTIPLEBINS",
+    "Multiple Bins"
+   ],
+   [
+    "Print_Phone_NumberGB",
+    "Print Phone Number GB"
+   ]
+  ],
+  "enums": {
+   "NONINVEN": "0\tInventory item\n1\tNon-inventory item"
+  }
+ },
+ "TX30000": {
+  "url": "https://gptables.azurecurve.co.uk/products/microsoft-dynamics-gp-0/company/tax-history-tx30000/",
+  "fields": [
+   [
+    "DOCNUMBR",
+    "Document Number"
+   ],
+   [
+    "DOCTYPE",
+    "Document Type"
+   ],
+   [
+    "SERIES",
+    "Series"
+   ],
+   [
+    "RCTRXSEQ",
+    "Recurring TRX Sequence"
+   ],
+   [
+    "SEQNUMBR",
+    "Sequence Number"
+   ],
+   [
+    "TAXDTLID",
+    "Tax Detail ID"
+   ],
+   [
+    "TXDTLPCT",
+    "Tax Detail Percent"
+   ],
+   [
+    "TXDTLAMT",
+    "Tax Detail Amount"
+   ],
+   [
+    "ACTINDX",
+    "Account Index"
+   ],
+   [
+    "DOCDATE",
+    "Document Date"
+   ],
+   [
+    "Tax_Date",
+    "Tax Date"
+   ],
+   [
+    "PSTGDATE",
+    "Posting Date"
+   ],
+   [
+    "TAXAMNT",
+    "Tax Amount"
+   ],
+   [
+    "ORTAXAMT",
+    "Originating Tax Amount"
+   ],
+   [
+    "Taxable_Amount",
+    "Taxable Amount"
+   ],
+   [
+    "Originating_Taxable_Amt",
+    "Originating Taxable Amount"
+   ],
+   [
+    "DOCAMNT",
+    "Document Amount"
+   ],
+   [
+    "ORDOCAMT",
+    "Originating Document Amount"
+   ],
+   [
+    "ECTRX",
+    "EC Transaction"
+   ],
+   [
+    "VOIDSTTS",
+    "Void Status"
+   ],
+   [
+    "CustomerVendor_ID",
+    "Customer/Vendor ID"
+   ],
+   [
+    "CURRNIDX",
+    "Currency Index"
+   ],
+   [
+    "Included_On_Return",
+    "Included On Return"
+   ],
+   [
+    "Tax_Return_ID",
+    "Tax Return ID"
+   ],
+   [
+    "TXORGN",
+    "Tax Origin"
+   ],
+   [
+    "TXDTLTYP",
+    "Tax Detail Type"
+   ],
+   [
+    "TRXSTATS",
+    "Trx Status"
+   ],
+   [
+    "RETNUM",
+    "Return Number"
+   ],
+   [
+    "YEAR1",
+    "Year"
+   ],
+   [
+    "INVATRET",
+    "Included On VAT Return"
+   ],
+   [
+    "VATCOLCD",
+    "Vat Column Code"
+   ],
+   [
+    "VATRPTID",
+    "Vat Daybook Report ID"
+   ],
+   [
+    "Revision_Number",
+    "Revision Number"
+   ],
+   [
+    "PERIODID",
+    "Period ID"
+   ],
+   [
+    "ISGLTRX",
+    "IsGLTax"
+   ]
+  ],
+  "enums": {
+   "ECTRX": "0\tNot an EU Transaction.\n1\tEU Transaction."
+  }
+ }
+}
