@@ -76,5 +76,14 @@ close all their issues (Jonathan's rules, 2026-10-28).
    call, a new goal. The record of the result lives in the chat, the notification and the
    GitHub release, never in a new commit, so `dev` and `main` stay in sync.
 
+Claude is the release tooling: it runs every release step it can do itself, end to end, and
+hands Jonathan only the steps it cannot, each named with the reason (Jonathan's rule,
+2026-11-10). At intake and before any tag, list the open runs (`gh run list` for the release
+workflow, every `docs/sprints/bmn-*/bmn.json` not done) and build the release from a base that
+holds every `dev` fix its CI needs. When a release's CI fails, Jonathan's standing answer is
+fix forward: keep the failed tag and its commit, fix on `dev` without weakening or skipping
+tests, and prove it with the next patch tag's green run; never roll back or re-tag (Jonathan's
+rule, 2026-11-04).
+
 The release doesn't fix, review or deploy anything outside its checklist, and the approval
 doesn't carry over to a later release or another run.

@@ -302,6 +302,16 @@ prefix is used).
   `deps` is merged or has a planned, stated interface (*Speed rules*); ready stories build in
   parallel, each in `isolation: "worktree"`. Record every harness worktree path and branch
   the Agent result names, plus each `wip/` branch, in `temp_refs`.
+- Write each worktree and `wip/` branch into `temp_refs` when its agent returns, in the same
+  write as the wave's state; an empty `temp_refs` at REPORT is a fault, and before CLEANUP it
+  is compared with `git worktree list` and `origin/wip/<run-slug>/*`.
+- When the run's repo is not the session's primary directory, never pass `isolation:
+  "worktree"` (it checks out the session's repo): before the first dispatch create each worker
+  worktree from the run repo with `git -C <run repo> worktree add` under
+  `<repo>/.claude/worktrees/bmn-<name>`, record it in `temp_refs`, and the merger removes it.
+- On Windows every command line that runs a bmn helper sets `PYTHONUTF8=1` and
+  `PYTHONIOENCODING=utf-8` on that same line, the merge helper first; after a helper crash,
+  read `git log` and the remote before running it again.
 - CODE, FIX, TEST and DB-SYNC agents always run in `isolation: "worktree"`; every other
   agent works in the run worktree (`{run_worktree}` in the briefs). Each isolated brief opens
   with its own worktree path and "cd there"; the run worktree is read-only to it (no new
@@ -332,6 +342,45 @@ prefix is used).
   leftover data) is fixed in the run and only what is beyond its reach goes to him, once, at
   step 7. "File and run all" on an earlier run's left-open findings: file one story issue per
   finding group and run them all in one run, without asking which (2026-10-28).
+- **Answers ahead (Jonathan's rules, 2026-11-02 to 2026-12-01).** Tests and a cycle count he
+  states at any step, even while planners or coders run, go into `bmn.json.tests` at once and
+  step 4 is never asked. A goal that hands the design pick to agents and asks for no
+  questions makes the judge vote the pick ("always choose A": A, no vote) and asks nothing at
+  steps 1, 4 or 7, taking the test sessions it names as step 4's answer. "Yes, start them" on
+  a proposed issue list, or yes with "bother me nope" to the remaining issues, runs exactly
+  those issues as one run in the order listed, asking nothing more at intake. When he says a
+  profile, network or account can reach a system, take his word and proceed. Once he says to
+  stay quiet, say nothing unless it is critical or he asks, and a story that extends a
+  direction he already picked takes it with no pick question. When he rejects a dialog and
+  types his answer, take his words as the answer and put later choices as plain text.
+- **More scope phrases (Jonathan's rules, 2026-11-01 to 2026-12-02).** Every change he asks
+  for goes through bmn end to end (intake files the issue, then the run), never a hand-rolled
+  fix outside the pipeline. "Fix dev's tests first": greening them is the run's first story,
+  merged before any other story is coded or tested on top. "Implement the rest of stories
+  <range>": every issue in the range, ones he marked optional included, plus each leftover the
+  last report lists as a first-wave story. An issue he names during intake joins this run.
+  An issue whose change `dev` reverted is unbuilt work; the reverted commit is research only.
+  Before recommending or running an issue, check it against merged PRs and `dev`: one already
+  built is named, and closing it as completed is asked once. A request that points at a
+  screenshot names the route it shows in the issue and the first step line; when he corrects
+  the target, drop that run's research and designs and restart at research, keeping
+  `stack.md` and `lessons.md`. An issue that changed mid-run is re-read from GitHub at once,
+  `input.md` and `research.md`'s last section rewritten from it, and every running worker told.
+  Work another repo needs for this run is filed there as stories under one epic, in parallel,
+  without pausing the run or editing that repo's code. A parallelism fix he approves mid-run
+  (e.g. pytest-xdist) is filed as its own issue for after the run; this run's test pins stay.
+- **Merge when green (Jonathan's rules, 2026-12-01).** "Merge <PR> when it's green" and step
+  7's "Merge into dev" answer the closing decision: once the last test run is green, merge the
+  pull request with `gh pr merge <n> --merge --delete-branch --repo <owner>/<repo>`, clean up
+  and close the run's issues, asking nothing. When `dev` moved after that test run, merge
+  `origin/dev` into the sprint branch (`--no-ff`), re-run the gates and tests on that tip, and
+  merge only once it is green.
+- **New vendors and hosted builds (Jonathan's rules, 2026-11-06 and 2026-11-26).** Build, test
+  and release run locally, driven by Claude; GitHub only hosts code, issues and PRs. Never add
+  a CI workflow or hosted build job (`.github/workflows` or any other service) or propose a
+  hosted runner without his approval in chat: a story that seems to need one lists it in the
+  report as a proposal. Before he sets up any new vendor product, explain in plain words what
+  it is, why it is needed and the alternative; never slip one into a plan as a one-line item.
 - **Issue watch (Jonathan's rules, 2026-10-28).** When the issue-watch loop finds a new bmn
   issue, plan it at once without asking, then park at "awaiting approval for coding" and say
   in one line which issue is ready and where its plans are; never code before his approval.
@@ -340,6 +389,17 @@ prefix is used).
   turn. Never propose or start child sessions (`start_session`) from the loop or a run. When a
   loop or background step acts, say in one plain line what it is doing; never present a side
   task as the main workflow.
+- **Open-issues loop (Jonathan's rules, 2026-11-30 to 2026-12-02).** The loop lists every open
+  issue (`gh issue list --state open`, no label filter), then drops only those on hold or
+  already built. Any claim about which issues are open comes from a `gh issue list` run in
+  that same turn and says when it ran, re-checked at each run phase. When his loop
+  instruction says to complete or implement the open issues, that is the coding go-ahead: take
+  each issue no other process holds (no claim, branch or worktree, or none progressing for
+  over an hour), claim it with a comment, plan and code straight on. A run the loop starts has
+  step 4 answered: one test → fix → test cycle with a test case for each issue. A tick that
+  finds nothing new posts nothing, and an instruction in the loop's first prompt holds for
+  every tick. When he says to stop the loop when done, cancel its next wake-up once the run is
+  merged and deployed, and start no further issue.
 - **Keep the task list live (Jonathan's rule, 2026-10-15).** The app's task list holds one
   item per phase or wave, exactly one in progress, updated at every phase change and worker
   return. When he asks where things are, answer with the phase and counts and refresh the list
@@ -437,6 +497,12 @@ pipeline and drop the repeated work:
   Measured, a file-level wave runs split ~10 min, plan and code overlapping ~20 min, merge
   batches ~10 min (8 stories coded in ~40–55 min); never quote a flat figure. The estimate
   names every part: code (with that breakdown), tests or none, the merge to `dev`, the total.
+  Each step's figure comes from the last two runs' git-log step times in this repo (lately
+  ~10 min a code wave, ~15 a test run, ~15 a FIX round, ~10 planning; a one-story untested
+  run ~10–15 min to code) and goes into `bmn.json` per step. The headline is the total to the
+  `dev` merge, research (~12 min) and, for UI, design + judge vote + pick (~20 min) included,
+  never a code-only figure. The report splits elapsed time into working time and time waiting
+  on Jonathan.
   Record the estimate in `bmn.json.estimate`; the report shows estimate vs actual. At every
   worker return compare elapsed time with the phase's share; at 1.5× tell Jonathan in one
   line the measured cause and the fix being applied, before he asks (Jonathan's rule,
@@ -462,7 +528,9 @@ pipeline and drop the repeated work:
   dispatches up to the cap in one message: the full suite as shards across testers
   (shards × workers ≈ cores), the area testers, and one browser tester per spec group on its
   own ports at the config's workers; never one tester with the whole suite, never a raised
-  `--workers` the project pins.
+  `--workers` the project pins. A foreground command is capped at 10 min: size each shard of a
+  serial suite from its last measured time to under 8 min, list the shards in the tester
+  brief, and add the suite's total to the estimate.
 
 ## Learning — every run teaches the next one (3.1.0)
 
@@ -477,6 +545,11 @@ hand. It adds no question and no chat output.
   applies its own `orchestrator` lessons (the estimate, the waves, what to check first).
   Every active lesson with 2+ hits that the cap left out of a brief it names is written into
   that brief's text for this run; Jonathan's lessons never crowd a recurring one out.
+  `select` runs on every intake path, issue-watch plan-and-park runs included. Before serving,
+  drop lessons that cannot touch this run (a lock screen, a release, a vendor none is named)
+  and move a repo fact a lesson states into `stack.md`; when the planner, coder or reviewer
+  section is left with under 3 code lessons, add that brief's top active code lessons by hits
+  and record them in `lessons.served`.
 - **Capture (any step).** Whenever Jonathan corrects or instructs the run in chat, his words
   go verbatim into `bmn.json.feedback` with the next `bmn.json` write. His corrections are
   where every dated rule in this file came from.
@@ -528,6 +601,11 @@ ignored, and the next RETRO retires it.
    ([references/stack-routing.md](references/stack-routing.md)).
    The scout returns it in `routed_references[]`, never in a skill list; `stack.md`
    records that list, and every brief's `{routed_references}` is filled from it.
+   When the previous run in this repo and stack finished within a few hours and no package or
+   build config changed since, reuse its `stack.md` (adding this story's files) instead of
+   re-running the scout; line 1 of a carried-over `stack.md` reads `Delta from
+   docs/sprints/<run>/stack.md`, and the intake commit command refuses any other line 1
+   (Jonathan's rule, 2026-11-03).
    Write `stack.md`. Then serve the lessons (*Learning*):
    `python3 ${CLAUDE_PLUGIN_ROOT}/assets/bin/bmn-lessons.py select --repo {run_worktree} --stack <kind> --tag <t>...`,
    one `--tag` per routed skill plus `supabase`, `vercel` and `ui` when the stack has them.
@@ -632,6 +710,12 @@ with intent `design`). The designer starts there, never searches ToolSearch for
      project's comments, honouring only text with `author_is_you: true`) → append the
      feedback to `design.feedback`, dispatch the designer again with it, and ask again.
      Repeat until he picks. Revision rounds are part of the one design question.
+   Unless he handed the pick to agents, the judge vote is advice (Jonathan's rules, 2026-12-01
+   and 2026-12-02): show every direction at equal size with the tally, never drop or shrink
+   one the judges ranked lower, and say which direction you like best and why. The first
+   option is the judges' winner with the suggested grafts from the others ("X with grafts
+   from Y"), beside each plain direction. Every direction's link and picture go in the same
+   message as the question, and again whenever the pick is still being discussed.
 3. **Freeze.** Dispatch the designer in *export* mode (sonnet) for the picked direction. It
    copies the picked pages to `docs/sprints/{run}/design/` and writes `design.md`. Record
    `design.picked`, commit, set `phase: split`. **From here on the design is fixed and
@@ -811,6 +895,8 @@ fix is recorded as blocked, with the reason. One attempt per fixer per cycle, no
 inside it: an item that fails again in run *k* + 1 comes back in cycle *k* + 1 (when one is
 left), with what earlier cycles tried (`{prior}`), so its fixer takes a different approach.
 Each fixer works on a fresh `wip/<run-slug>/<owner>-fix-<k>` branch off the sprint branch.
+Before the merger, read each fixer's list of defects outside its items: a security or
+data-loss one (pre-existing or MEDIUM too) gets a fixer in that same round, never *Left open*.
 
 Then one merger (`bmn-merge.py` first, as in step 3; the `tests-` branches go in as
 `--evidence`) merges every fix branch and every test-run-*k* `tests-` branch into the
@@ -893,7 +979,9 @@ touches only what `bmn.json` names:
 count, the test cycles run (or "untested"), how many items are left open, how many lessons
 the run learned, and the proposed version. Then post the report's *Your decision: release?*,
 *Release checklist*, *What I learned* and *Git cleanup* sections in chat, with a link to
-`report.md`. This is the only long message Jonathan gets.
+`report.md`. This is the only long message Jonathan gets. Never link a report that sits only
+in a sibling worktree (the app refuses to open it): copy it into the session folder, or link
+it on GitHub (Jonathan's rule, 2026-11-02).
 
 ### Step 7 · RELEASE? — Jonathan decides (`decision`)
 Right after the ALERT, ask **one** `AskUserQuestion`: "Release v<next>?". Two options:
