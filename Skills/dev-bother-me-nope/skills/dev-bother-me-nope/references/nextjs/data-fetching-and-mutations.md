@@ -174,6 +174,7 @@ are in [proxy-auth-and-security.md](proxy-auth-and-security.md). Public HTTP API
 28. **DF-28** Treat "Failed to find Server Action" after a deploy as a retry path in the UI, not a hard
     failure, and prefer rolling deployments, because action IDs change between builds.
     ([Server Actions](https://nextjs.org/docs/app/guides/server-actions))
+29. **DF-29** Await a Server Action from client code only inside `try`/`catch` (or the app's shared action-runner helper) and return its failure state; a bare `await` of an action in a client file is a defect, pre-existing or not (convention).
 
 ## Patterns
 

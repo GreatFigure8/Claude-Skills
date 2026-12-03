@@ -10,7 +10,7 @@
     {
       "name": "dev-bother-me-nope",
       "description": "Seven-step build pipeline: one long story in, then sprint (research fan-out and design pick), plan, code, test cycles, report and an optional release. Asks only the design pick, the test cycles and the release.",
-      "version": "3.4.0",
+      "version": "3.4.1",
       "source": "./Skills/dev-bother-me-nope",
       "category": "dev-workflow"
     },
@@ -513,6 +513,20 @@
       },
       "category": "eplus",
       "source": "./Skills/sage-skill/bailiwick-sage500",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "eplus-great-plains-source",
+      "description": "Query and profile ePlus's Microsoft Dynamics GP (Great Plains) databases through the ePlus SQL Server MCP for the GP-to-Oracle Fusion conversion: routes finance concepts (COA, trial balance, journals, AP, AR, bank, multicurrency, tax, SOP/POP/inventory) to verified tables, keys and codes, with tested T-SQL and ePlus data-quality traps.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "eplus",
+      "source": "./Skills/eplus-great-plains-source",
       "strict": false,
       "skills": [
         "./"
