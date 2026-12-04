@@ -404,7 +404,7 @@ Commit nothing: the orchestrator commits every plan in one commit. Return: plan 
 interfaces[{consumer, contract, plannable}].
 ```
 
-## coder (fable, one per story, isolation: worktree)
+## coder (sonnet, one per story, isolation: worktree)
 
 ```
 Implement docs/sprints/{run}/{slug}/{slug}-plan.md. In your isolated worktree, branch
@@ -533,7 +533,7 @@ Read-only on code. Return JSON: {area, critical:n, high:n, medium:n, low:n,
 findings:[{id, sev, file, line, owner, summary}]}.
 ```
 
-## fixer (step 5 FIX rounds; fable, opus when the root cause is unclear; one per owning story)
+## fixer (step 5 FIX rounds; sonnet, opus when the root cause is unclear; one per owning story)
 
 ```
 FIX {cycle} of {cycles}. Fix these for {owner} (a story slug, or "run"): {findings} (the
@@ -570,7 +570,7 @@ id → fixed (test name) / test fixed (why) / not-reproducible (evidence) / bloc
 Return that list plus the names of your reproducing tests (the next test run re-runs them).
 ```
 
-## tester (fable, one per surface)
+## tester (sonnet, one per surface)
 
 ```
 Surface: {surface}, test run {run_n} of step 5 (Jonathan asked for {cycles} test → fix →
