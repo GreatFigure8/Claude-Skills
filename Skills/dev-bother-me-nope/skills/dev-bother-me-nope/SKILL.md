@@ -296,8 +296,9 @@ prefix is used).
 - Every spawn is announced with the model table (Item | Branch | Model), one row per agent,
   and the model named explicitly: the RESEARCH researchers' rostered model (`haiku`, `sonnet`,
   `opus` or `fable`, at least one of each) and `model: "opus"` for the RESEARCH synthesizer, DESIGN, SPLIT, PLAN, the reviewer,
-  RETRO and any FIX item whose root cause is unclear; `model: "sonnet"` for CODE, TEST, merges,
-  mechanical fixes, DB-SYNC, CLEANUP and release-prep.
+  RETRO and any FIX item whose root cause is unclear; `model: "fable"` for CODE, TEST and
+  mechanical fixes (a trial, to see whether Fable 5.2 makes the run more efficient);
+  `model: "sonnet"` for merges, DB-SYNC, CLEANUP and release-prep.
 - Independent agents run in one message, all at once. A story is ready when every one of its
   `deps` is merged or has a planned, stated interface (*Speed rules*); ready stories build in
   parallel, each in `isolation: "worktree"`. Record every harness worktree path and branch
@@ -747,7 +748,7 @@ provides to dependent stories, migrations if any, and risks. UI work follows `de
 `design/*.html`: same tokens, layout, components and copy. Planners commit nothing: the
 orchestrator commits every plan in one commit. Set `phase: code`.
 
-### Step 3 · CODE (`code`; one coder per ready story, parallel waves, sonnet, worktree; then one merger)
+### Step 3 · CODE (`code`; one coder per ready story, parallel waves, fable, worktree; then one merger)
 Coder brief. **Code only:** implement the plan, then run `{code_gates}` (lint + type-check).
 A coder lints only the files it changed and runs the full type-check; the wave's merge lints
 the whole repo once (3.4.0), so N parallel coders never lint the repo N times.
@@ -833,7 +834,7 @@ files. Run 1's message also dispatches the `dev_base` baseline: the full unit su
 testers' exact shards and env, plus the touched e2e specs, saved to the run folder as
 `baseline-failures.txt`, which every tester diffs against.
 
-**Testers** (1 per test surface, parallel, sonnet, each in `isolation: "worktree"`; record
+**Testers** (1 per test surface, parallel, fable, each in `isolation: "worktree"`; record
 each worktree and branch in `temp_refs`). Tester brief, run against that sha, `{run_n}` = k:
 - **Run 1 writes the tests first.** The coders wrote none, so each tester writes every test
   its surface owns from every story's test plan (`<slug>-plan.md`), one or more per
@@ -886,7 +887,7 @@ Record each worktree and branch in `temp_refs`.
 Test run *k*'s `tests-` branches are merged into the sprint branch once, before the fixers
 fork, so every fixer starts with the tests in place. Fixer brief. Input: every failure of test run *k*, plus, in cycle 1 only, every review
 finding, every severity, grouped by owning story. Findings no story owns go to one `run`
-fixer. Sonnet for mechanical fixes, opus when the root cause is unclear. Each fixer first
+fixer. Fable for mechanical fixes, opus when the root cause is unclear. Each fixer first
 reproduces each item as a failing test — that reproduction **is** the verification — then
 fixes it and runs the scoped gates. The tests came from test run 1, not from the coder, so a
 fixer that finds the test itself wrong fixes the test and records it as such. An item it
