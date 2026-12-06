@@ -73,7 +73,13 @@ before the approval pass-through and is never lifted by it.
   wins).
 - `gh pr merge --squash` and `-s`, alone or in a cluster (`-sd`, `-ds`), and `--squash=true`.
 - Any `gh pr merge` without `--delete-branch` / `-d`, or with `--delete-branch=false`:
-  `gh pr merge 12`, `--merge`, `-m`, `--rebase`, `--auto --merge`.
+  `gh pr merge 12`, `--merge`, `-m`, `--rebase`, `--auto --merge`. The exception is a release
+  PR whose head is a protected branch (below).
+- `gh pr merge … --delete-branch` on a release PR whose head is a protected branch (`dev`,
+  `develop`, `staging`, `main`…): it would delete that branch. The head is the branch-name
+  selector itself, the current branch when there is no selector, or for a number or URL what
+  `gh pr view <n> --json headRefName` answers; when that lookup fails the PR is treated as a
+  feature PR and must delete its branch.
 - `gh api` with a field `merge_method=squash` (`-f`, `-F`, `--field`, `--raw-field`, any case)
   and a GraphQL `mergeMethod: SQUASH`.
 - The GitHub MCP tool `merge_pull_request` (any server name) with `merge_method` or
@@ -107,6 +113,8 @@ before the approval pass-through and is never lifted by it.
 **Allowed**
 - `git merge --no-ff <branch>`, and for a PR `gh pr merge <n> --merge --delete-branch`.
   `gh pr merge <n> --rebase --delete-branch` is not a squash and is allowed.
+- For a release PR whose head is a protected branch, as when `dev` merges into `main`:
+  `gh pr merge <n> --merge`, without `--delete-branch`.
 - `gh pr merge --disable-auto` and `gh pr merge --help` (they merge nothing), `gh pr view`,
   `gh pr create`, `gh pr list`, and `gh api` calls that do not squash, such as
   `gh api -X PATCH repos/o/r -F allow_squash_merge=false -F delete_branch_on_merge=true`.
