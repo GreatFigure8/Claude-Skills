@@ -532,8 +532,9 @@ MUTATING_CALLS = frozenset({"append", "extend", "insert", "pop", "remove", "sort
                             "update"})
 
 
-def test_guard_stays_under_800_lines():
-    assert len(GUARD.read_text().splitlines()) < 800
+def test_guard_stays_under_850_lines():
+    # 800 until the release-PR head lookup (pr_head) needed the room.
+    assert len(GUARD.read_text().splitlines()) < 850
 
 
 def test_every_guard_function_is_under_50_lines():
@@ -753,3 +754,80 @@ def test_guard_docstring_says_the_prefix_never_lifts_protected_deletes():
     for text in ("branch guard", "never lifts", "merged-branch-cleanup.py",
                  "test_protected_branch_parity.py", "xargs --replace", "fish --command"):
         assert text in docstring, text
+
+
+# ---- release PRs: a protected head branch (dev into main) is never deleted ----
+
+ALLOWED_RELEASE_MERGES = [
+    "gh pr merge dev --merge",
+    "gh pr merge dev -m --repo o/r",
+    "gh pr merge develop --merge --body 'Release 1.2'",
+    "gh pr merge main -m",
+]
+
+BLOCKED_RELEASE_DELETES = [
+    "gh pr merge dev --merge --delete-branch",
+    "gh pr merge dev -md",
+    "gh pr merge staging -m -d",
+]
+
+
+@pytest.mark.parametrize("command", ALLOWED_RELEASE_MERGES)
+def test_release_pr_with_a_protected_head_merges_without_delete_branch(command):
+    assert bash(command).returncode == 0
+
+
+@pytest.mark.parametrize("command", BLOCKED_RELEASE_DELETES)
+def test_release_pr_with_delete_branch_is_blocked(command):
+    result = bash(command)
+    assert result.returncode == 2
+    assert result.stderr.startswith(f"{MERGE_PREFIX} `gh pr merge --delete-branch` would delete "
+                                    "the protected branch")
+    assert "gh pr merge <n> --merge`" in result.stderr
+
+
+def test_a_feature_branch_selector_still_needs_delete_branch():
+    assert bash("gh pr merge feat/12-x --merge").returncode == 2
+    assert bash("gh pr merge feat/12-x --merge --delete-branch").returncode == 0
+
+
+def test_no_selector_reads_the_current_branch():
+    root = new_repo()
+    subprocess.run(["git", "-C", str(root), "checkout", "-q", "-b", "dev"], check=True)
+    assert guard_in(root, "gh pr merge --merge").returncode == 0
+    assert guard_in(root, "gh pr merge --merge --delete-branch").returncode == 2
+
+
+def load_guard():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("deploy_guard_release", GUARD)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize(("head", "delete", "blocked"), [
+    ("dev\n", False, False), ("dev\n", True, True),
+    ("feat/1-x\n", False, True), ("feat/1-x\n", True, False),
+])
+def test_a_pr_number_is_looked_up(monkeypatch, head, delete, blocked):
+    guard = load_guard()
+    calls = []
+
+    def fake_run(cmd, **_kwargs):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout=head, stderr="")
+
+    monkeypatch.setattr(guard.subprocess, "run", fake_run)
+    args = ("pr", "merge", "544", "--merge", "-R", "o/r", *(["-d"] if delete else []))
+    assert bool(guard.check_gh_pr_merge(args, "")) is blocked
+    assert calls == [["gh", "pr", "view", "544", "--json", "headRefName", "-q", ".headRefName",
+                      "--repo", "o/r"]]
+
+
+def test_a_failed_lookup_keeps_the_delete_branch_rule(monkeypatch):
+    guard = load_guard()
+    monkeypatch.setattr(guard.subprocess, "run",
+                        lambda cmd, **_k: subprocess.CompletedProcess(cmd, 1, stdout="", stderr="x"))
+    assert guard.check_gh_pr_merge(("pr", "merge", "12", "--merge"), "")
+    assert guard.check_gh_pr_merge(("pr", "merge", "12", "--merge", "-d"), "") is None
