@@ -12,7 +12,8 @@ Two more rule families are checked before that approval pass-through, so the pre
 deploy-only pass-through that never lifts either of them. The merge guard keeps history: it
 blocks every squash merge (`git merge|pull --squash`, `gh pr merge --squash`/`-s`, `gh api` with
 merge_method=squash, the GitHub MCP `merge_pull_request` with merge_method=squash) and every
-`gh pr merge` that omits --delete-branch (a merged PR's source branch is deleted). Merge commits
+`gh pr merge` that omits --delete-branch (a merged PR's source branch is deleted), except a
+release PR whose head is a protected branch, as when dev merges into main: it must omit it. Merge commits
 only: `git merge --no-ff`, `gh pr merge <n> --merge --delete-branch`. The branch guard keeps the
 integration branches: `git push --delete`/`:ref` never removes a protected branch (main master
 prod production release dev develop staging, or the remote's default branch; `heads/dev` is
@@ -134,6 +135,9 @@ GH_PR_MERGE_SHORTS = MappingProxyType({
     "r": "rebase", "s": "squash", "t": "subject", "R": "repo", "h": "help"})
 GH_PR_MERGE_VALUES = frozenset({"author-email", "body", "body-file", "match-head-commit",
                                 "subject", "repo"})
+GH_MERGE_VALUE_WORDS = frozenset({"-A", "-b", "-F", "-t", "-R", *(f"--{name}" for name in
+                                                                   GH_PR_MERGE_VALUES)})
+PR_NUMBER_OR_URL = re.compile(r"#?\d+|https?://\S+")
 GH_API_SHORTS = MappingProxyType({
     "F": "field", "f": "raw-field", "H": "header", "i": "include", "q": "jq", "X": "method",
     "p": "preview", "t": "template", "h": "help"})
@@ -144,7 +148,8 @@ PFLAG_TRUE = frozenset({"1", "t", "T", "TRUE", "true", "True"})
 SQUASH_FIELD_KEYS = frozenset({"merge_method", "mergemethod"})
 GRAPHQL_SQUASH = re.compile(r'mergeMethod\s*:\s*"?squash\b', re.IGNORECASE)
 ALLOWED_MERGE_FORMS = ("`git merge --no-ff <branch>`, and for a PR "
-                       "`gh pr merge <n> --merge --delete-branch`")
+                       "`gh pr merge <n> --merge --delete-branch` (for a release PR whose head "
+                       "is a protected branch such as dev: `gh pr merge <n> --merge`)")
 MERGE_ADVICE = ("Merge commits only: squash merges flatten history and are never run inside "
                 "a bmn run, and a merged PR's source branch is deleted. Allowed: "
                 f"{ALLOWED_MERGE_FORMS}.")
@@ -629,7 +634,29 @@ def pflag_items(args, shorts, value_names):
     return items
 
 
-def check_gh_pr_merge(args):
+def pr_head(args, cwd):
+    """The head branch of the PR a `gh pr merge` names, else '': a branch-name selector is its
+    own answer, a number or URL is asked of gh, and no selector means the current branch."""
+    words = positional(args, GH_MERGE_VALUE_WORDS)
+    selector = words[2] if len(words) > 2 else ""
+    if not selector:
+        return current_branch(cwd)
+    if not PR_NUMBER_OR_URL.fullmatch(selector):
+        return selector
+    repo = flag_value(args, "--repo") or flag_value(args, "-R")
+    try:
+        out = subprocess.run(["gh", "pr", "view", selector, "--json", "headRefName", "-q",
+                              ".headRefName", *(["--repo", repo] if repo else [])],
+                             cwd=cwd or None, capture_output=True, text=True, timeout=15,
+                             check=False)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return out.stdout.strip() if out.returncode == 0 else ""
+
+
+def check_gh_pr_merge(args, cwd):
+    """A release PR (its head a protected branch such as dev) merges without --delete-branch,
+    which would delete that branch; every other PR merge must delete its source branch."""
     flags = dict(pflag_items(args, GH_PR_MERGE_SHORTS, GH_PR_MERGE_VALUES))
     if is_true(flags.get("help")):
         return None
@@ -637,7 +664,11 @@ def check_gh_pr_merge(args):
         return "`gh pr merge --squash` folds the PR's commits into one"
     if is_true(flags.get("disable-auto")):
         return None
-    if not is_true(flags.get("delete-branch")):
+    deletes, head = is_true(flags.get("delete-branch")), pr_head(args, cwd)
+    if head.casefold() in DELETE_PROTECTED:
+        return (f"`gh pr merge --delete-branch` would delete the protected branch `{head}`"
+                if deletes else None)
+    if not deletes:
         return "`gh pr merge` without `--delete-branch` leaves the merged source branch on origin"
     return None
 
@@ -659,20 +690,20 @@ def check_gh_api(args):
     return None
 
 
-def check_gh(args):
+def check_gh(args, cwd):
     words = tuple(positional(args, GH_REPO_FLAGS)[:2])
     if words == ("pr", "merge"):
-        return check_gh_pr_merge(args)
+        return check_gh_pr_merge(args, cwd)
     if words[:1] == ("api",):
         return check_gh_api(args)
     return None
 
 
-def merge_reason(prog, args):
+def merge_reason(prog, args, cwd):
     if prog == "git":
         return check_git_merge(args)
     if prog == "gh":
-        return check_gh(args)
+        return check_gh(args, cwd)
     return None
 
 
@@ -680,7 +711,7 @@ def unliftable_block(prog, args, push, ctx):
     """The merge-guard or branch-guard Block for this command (`push`: its parsed `git push`, if
     it is one), else None. The approval prefix never lifts either, so `check_segment` asks
     before it looks at approval."""
-    merge = merge_reason(prog, args)
+    merge = merge_reason(prog, args, ctx["cwd"])
     if merge:
         return Block(MERGE_GUARD, merge)
     branch = branch_reason(push, ctx["cwd"])
