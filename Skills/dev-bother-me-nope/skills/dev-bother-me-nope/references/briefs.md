@@ -250,6 +250,9 @@ export: project {project_id}, picked page {picked_path}. read_file it (and any s
   docs/sprints/{run}/design.md: picked direction + Claude Design open_url; tokens (colour,
   type, spacing, radius, shadow); per-screen layout, components and copy; empty / loading /
   error states; responsive behaviour; anything the design leaves open, as assumptions.
+  A changed colour token: grep its utilities first, then check every role it plays in both
+  themes (a fill under its foreground, text-<token> on each surface, opacity where it backs
+  an overlay) and record each contrast in design.md.
   Commit on {integration}.
 Return JSON: {project_id, project_url, options:[{key, name, summary, path, open_url}]}
 (directions/revise) or {design_md, files[]} (export).
@@ -261,7 +264,9 @@ Return JSON: {project_id, project_url, options:[{key, name, summary, path, open_
 Read docs/sprints/{run}/input.md, stack.md, research.md and design.md if it exists. Follow
 research.md's recommended approach; log any deviation under Assumptions. Break the story into
 user stories. Every screen in design.md is owned by exactly one story, and that story's
-[browser] criteria name the design screen they check.
+[browser] criteria name the design screen they check. Split only once design.md is final:
+ACs cite design.md for design-owned values (limits, alt text, copy), never restate them, and a
+split written earlier is re-checked against design.md before planning.
 - Fix/error → usually 1 story (reproduce-as-test, fix, guard).
 - Feature → 1–N vertical slices, each independently testable.
 - Entire system → story 1 is the walking skeleton (scaffold, config, health route, test
@@ -279,7 +284,8 @@ user stories. Every screen in design.md is owned by exactly one story, and that 
   included) in each story's Deps, and give a story that holds the object open (a UI panel)
   an AC for every transition another story makes under it.
 - Pin every cross-story export by exact name and signature (functions, DTO fields, props,
-  constants) and every new shared helper or response schema, each with one owner story and
+  constants) and every new shared helper, label map, status set, component or response schema
+  two stories need, each with one owner story and
   path; planners copy the pins verbatim, and a change to one is made here, never by a rename
   in a plan.
 - A versioned object others read: pin create+activate inside the consumer's transaction, the
@@ -413,7 +419,11 @@ CODE ONLY. Write no tests and run no tests: no TDD, no unit, related or full sui
 browser, no build, no local database. The plan's test plan is not yours: step 5's first test
 run writes and runs it, and only when Jonathan asks for tests.
 Implement the plan's files. UI matches docs/sprints/{run}/design.md and design/*.html; tick
-each item of the plan's per-screen checklist in docs/sprints/{run}/{slug}/validation.md.
+each item of the plan's per-screen checklist in docs/sprints/{run}/{slug}/validation.md, each
+design.md value you show cited as `design.md:<line> -> file:line`, even for one row of an
+existing screen; the merger refuses a UI story without them.
+Removing or renaming an export: `git grep -n <name>` and update or delete every importer, test
+files included, in the same commit.
 Update the type-only fixtures and vi.mock factories/stubs the plan lists in this slice, so
 the type-check stays green; that is not writing a test.
 Immutable data patterns; small functions; validate input at boundaries; explicit error
@@ -424,7 +434,7 @@ Deps not merged into {integration} yet: build against the contract in the dep's 
 (Interfaces provided); never write the dep's code yourself. The merger merges deps first.
 Run the code gates: {code_gates} (lint + type-check, nothing else). Both clean before you
 finish. Lint only the files you changed (pass them to the lint command in place of its path)
-and run the full type-check; the wave's merge lints the whole repo once.
+and run the full type-check; the wave's merge lints only the changed files, once.
 Record each gate in validation.md as `<command> -> exit=N`, one line per gate; prose such as
 "lint clean" never counts.
 Supabase: migration files only; never run them, locally or remotely.
@@ -454,6 +464,9 @@ Load python-library-quality:keeping-git-repos-clean.
 Work in {run_worktree}, which has {integration} checked out (verify with
 `git branch --show-current` in the same command as every merge and push). Never check out dev
 anywhere, never touch {repo_path}'s working tree, never touch main.
+Refuse, until fixed by its owner: a tests-*/*-fix-* branch whose diff touches a
+<story>/validation.md (its text belongs in <story>/validation/<branch>.md), and a UI story
+whose validation.md lacks its design.md -> file:line citations.
 Merge commits only: `git merge --no-ff`, never squash (no `git merge --squash`, no gh
 `--squash`/`-s`, never `merge_method=squash`). If your brief names a pull request, merge it with
 `gh pr merge <n> --merge --delete-branch --repo <owner>/<repo>`. Don't delete {integration}:
@@ -564,8 +577,11 @@ Say "fixed" only when your reproducing test and every test covering each source 
 "fixed pending <file:line>". Never rename or remove an export another fixer's files import:
 leave that item to the fixer owning every importer, or name the new name in both returns.
 List each defect you saw outside your items in your return, with severity and file.
-Push {fix_branch} only — the merger merges it. Append a "FIX {cycle}" section
-to docs/sprints/{run}/{owner}/validation.md (owner "run" → docs/sprints/{run}/validation.md):
+An item that adds a key to a stored or returned shape still breaks exact-match asserts: grep
+the tests for the shape's keys and run every matching file in full (in chunks if slow).
+Push {fix_branch} only — the merger merges it. Write a "FIX {cycle}" section to
+docs/sprints/{run}/{owner}/validation/{owner}-fix-{cycle}.md (owner "run" →
+docs/sprints/{run}/validation/run-fix-{cycle}.md; never the shared validation.md):
 id → fixed (test name) / test fixed (why) / not-reproducible (evidence) / blocked (reason).
 Return that list plus the names of your reproducing tests (the next test run re-runs them).
 ```
@@ -614,6 +630,10 @@ ${CLAUDE_PLUGIN_ROOT}/skills/dev-bother-me-nope/references/nextjs/testing-and-ob
 From run 2 on, also re-run every failure of the previous run ({prev_failures}) and every
 fixer's reproducing test ({repro_tests}), and report each as PASS/FAIL. From run 2 on, a test
 run adds no tests. No test run fixes anything.
+A test with a dated fixture ('future', 'expired', 'in force') pins the clock the code reads
+(deps.now, vi.setSystemTime, a patched utc_now); never a hard-coded calendar date compared
+against the real clock. When you split your shard, run the sub-shards in parallel, never one
+after another.
 Write only inside your own worktree: absolute paths for every redirect, log and scratch file,
 never a relative path after a cd, never anything under {repo_path} or its .claude/worktrees.
 A command stopped by its own timeout is written "cut at <N>s, not a result", never a hang,
@@ -625,9 +645,10 @@ each drawn wrapper, nesting, gap, string and aria with the app both ways: anythi
 adds that the canvas does not draw is a FAIL too, unless design.md records it. Before
 committing, run eslint on every test file you wrote and the full type-check (`next typegen &&
 tsc --noEmit` for Next.js) over your tip, recorded as `-> exit=0`.
-Stop every server you started. Write/append docs/sprints/{run}/{slug}/validation.md per story:
-command, result, evidence paths, each criterion PASS/FAIL, under a "Test run {run_n}"
-heading. Every time, commit validation.md and evidence/ (plus, in run 1, the tests you wrote)
+Stop every server you started. Write
+docs/sprints/{run}/{slug}/validation/tests-<surface>-{run_n}.md per story (your
+branch's own file, never the shared validation.md): command, result, evidence paths, each
+criterion PASS/FAIL, under a "Test run {run_n}" heading. Every time, commit that file and evidence/ (plus, in run 1, the tests you wrote)
 on `wip/{run_slug}/tests-<surface>-{run_n}`, push it, and report that branch: the next FIX
 round's merger merges it, or the cleaner when no fix round follows. Leave the worktree clean.
 Return JSON: {surface, pass:n, fail:n, failures:[{slug, criterion, error, repro}] , coverage,
@@ -659,8 +680,8 @@ Work in {work_tree} (run: the run worktree on {integration}; backfill: LEARN's w
 worktree). Read-only on code: you write only docs/bmn/lessons/{run}.jsonl, and in run mode
 docs/sprints/{run}/retro.md and the "What I learned" section of docs/sprints/{run}/report.md.
 Evidence, all in docs/sprints/{run}/: bmn.json (assumptions, feedback, estimate vs the commit
-times, tests.runs, merges, blocker, speed, lessons.served), review.md, every validation.md (test
-runs, FIX rounds), report.md (Left open), lessons.md. Run `status --repo {work_tree}` for the
+times, tests.runs, merges, blocker, speed, lessons.served), review.md, every validation.md and
+validation/*.md (test runs, FIX rounds), report.md (Left open), lessons.md. Run `status --repo {work_tree}` for the
 ledger as it stands.
 1. Served lessons ({served}; backfill: none). For each: did its mistake happen again (a review
    finding, a test failure, a FIX item, a reverted merge)? Yes → a `hit` with the evidence and
@@ -696,7 +717,7 @@ Ref and worktree commands run as `git -C {repo_path} …` (changes no file or br
 Never --force anything; a dirty worktree or an unmerged branch is left and reported with the
 reason.
 0. Land the report. In {run_worktree}: `git pull --rebase=merges origin {integration}`, merge
-   each evidence branch with `git merge --no-ff origin/<branch>` (they carry validation.md
+   each evidence branch with `git merge --no-ff origin/<branch>` (they carry validation/*.md
    and screenshots, plus the tests run 1 wrote when no fix round followed it, which passed in
    that run, so no gates run), push {integration}. Unless
    stack.dev_push_deploys is true, in ONE command:

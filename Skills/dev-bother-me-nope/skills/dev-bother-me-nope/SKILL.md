@@ -188,9 +188,10 @@ Everything lives in `docs/sprints/bmn-<run-slug>/` on the sprint branch, in the 
 | `design/*.html` | DESIGN | local copy of the picked Claude Design pages (coders and testers read these, not the MCP) |
 | `<story-slug>/story.md` | SPLIT | the story, acceptance criteria, deps and the interfaces it consumes, assumptions |
 | `<story-slug>/<story-slug>-plan.md` | PLAN | implementation plan + test plan + interfaces provided |
-| `<story-slug>/validation.md` | step 5's test runs and fixers | test commands, results, browser evidence per test run; what each FIX did with each item |
+| `<story-slug>/validation.md` | CODE (the coder's gates and design checklist) | the coder's gate lines and per-screen checklist |
+| `<story-slug>/validation/<branch>.md` | step 5's test runs and fixers, one file per branch (its name after `wip/<run-slug>/`) | test commands, results, browser evidence per test run; what each FIX did with each item |
 | `review.md` | the reviewer, beside test run 1 | severity-ranked findings (id, file:line, scenario, owning story) |
-| `validation.md` | FIX | what FIX did with findings no single story owns |
+| `validation/run-fix-<k>.md` | FIX | what FIX did with findings no single story owns |
 | `handoff.md` | MOVE-OUT | machine-move handoff; renamed `handoff-<ts>.md` once picked up |
 | `report.md` | REPORT | the summary Jonathan reads, with the release checklist |
 | `retro.md` | RETRO | what this run taught, each lesson with its evidence |
@@ -255,9 +256,11 @@ origin), it finishes the remaining RELEASE steps, because Jonathan already said 
 otherwise it asks the release question again. A run resumed at `design` with `design.picked:
 null` re-asks the design question from the options already in `bmn.json` — it doesn't
 redesign. A run resumed at `research` dispatches only the lenses without a file in
-`research/`, then the synthesizer. When Jonathan says the machine restarted or died mid-run
-(Jonathan's rule, 2026-10-17), resume without asking: keep the pushed branches and recorded
-returns, and re-dispatch only the workers whose branch or return is missing.
+`research/`, then the synthesizer. When Jonathan says the machine restarted or died mid-run, or a usage limit stopped it
+(Jonathan's rules, 2026-10-17 and 2026-12-05), resume without asking: keep the pushed branches
+and recorded returns, rebuild `temp_refs` from `git worktree list`, and re-dispatch only the
+unfinished workers, each into its existing worktree to finish its uncommitted work; never
+redo a done step or a merged slice.
 
 A run from before 3.0.0 (its `bmn.json` has `test_shas` and no `tests`) maps its old phase
 first: `build` and `merge1` → `code`; `review1` and `test1` → `testask` (its code was built
@@ -323,7 +326,9 @@ prefix is used).
   words; a dispatch never stands in for an answer. An answer given before its question counts:
   "do all the work, then N test sessions" is step 4's answer (N cycles); "do not test at all,
   just code" is `tests.wanted: false` (lint and type-check only, the run reported untested);
-  "deploy when you're done" is step 7's yes for this run's tested sprint. When the run starts
+  "deploy when you're done" or "release when you're done" is step 7's yes for this run's tested
+  sprint, released once the run is green without asking "release?"; said as he leaves (to bed),
+  it also answers step 4 with one cycle and nothing more is asked (2026-12-06). When the run starts
   from a conversation rather than a go-ahead ("go", "execute", a `/goal`), stop after INTAKE
   until he gives one. "Slow down and help me understand", or a question about where something
   lives: stop dispatching, answer in plain words (screen, role, file path) and wait for his
@@ -334,7 +339,9 @@ prefix is used).
   before today" are that day's issues, each older open issue closed as not planned with a
   comment naming the run. Other older open issues are in progress elsewhere: leave them. An
   issue he adds mid-intake to run "after" another joins this run ("after" sets merge order,
-  not a later wave). Record which issues in `assumptions`. "Pause": dispatch nothing new, let
+  not a later wave). "Execute <n> through bmn", "start it now" on a filed issue, or "start both
+  issues now": the scope is exactly those issues as filed, and intake starts at once with no
+  question (2026-12-06 to 2026-12-07). Record which issues in `assumptions`. "Pause": dispatch nothing new, let
   running workers finish, record the phase, and recount the cores on resume. "Push to the
   open PR": `gh pr list --base dev --state open` first; when none is open, open this sprint's
   PR into `dev`, leave it unmerged, and say so in one line. "Fix all the issues": done means
@@ -353,6 +360,9 @@ prefix is used).
   stay quiet, say nothing unless it is critical or he asks, and a story that extends a
   direction he already picked takes it with no pick question. When he rejects a dialog and
   types his answer, take his words as the answer and put later choices as plain text.
+  "Fix what run N finds and then stop": run that FIX round, skip every later test run and
+  report the last FIX as not re-tested; "no more after that": the named step is the last, with
+  no extra fix round, follow-up wave or re-test, straight to the report (2026-12-05).
 - **More scope phrases (Jonathan's rules, 2026-11-01 to 2026-12-02).** Every change he asks
   for goes through bmn end to end (intake files the issue, then the run), never a hand-rolled
   fix outside the pipeline. "Fix dev's tests first": greening them is the run's first story,
@@ -369,6 +379,8 @@ prefix is used).
   Work another repo needs for this run is filed there as stories under one epic, in parallel,
   without pausing the run or editing that repo's code. A parallelism fix he approves mid-run
   (e.g. pytest-xdist) is filed as its own issue for after the run; this run's test pins stay.
+  A design-system or restyle story pending beside new screens lands as the first wave, and the
+  new screens are designed and built on it, even when that redoes a picked design (2026-12-05).
 - **Merge when green (Jonathan's rules, 2026-12-01).** "Merge <PR> when it's green" and step
   7's "Merge into dev" answer the closing decision: once the last test run is green, merge the
   pull request with `gh pr merge <n> --merge --delete-branch --repo <owner>/<repo>`, clean up
@@ -389,7 +401,7 @@ prefix is used).
   turn. Never propose or start child sessions (`start_session`) from the loop or a run. When a
   loop or background step acts, say in one plain line what it is doing; never present a side
   task as the main workflow.
-- **Open-issues loop (Jonathan's rules, 2026-11-30 to 2026-12-02).** The loop lists every open
+- **Open-issues loop (Jonathan's rules, 2026-11-30 to 2026-12-05).** The loop lists every open
   issue (`gh issue list --state open`, no label filter), then drops only those on hold or
   already built. Any claim about which issues are open comes from a `gh issue list` run in
   that same turn and says when it ran, re-checked at each run phase. When his loop
@@ -398,14 +410,24 @@ prefix is used).
   over an hour), claim it with a comment, plan and code straight on. A run the loop starts has
   step 4 answered: one test → fix → test cycle with a test case for each issue. A tick that
   finds nothing new posts nothing, and an instruction in the loop's first prompt holds for
-  every tick. When he says to stop the loop when done, cancel its next wake-up once the run is
-  merged and deployed, and start no further issue.
+  every tick. A pass runs on his interval (e.g. every 10 minutes) or when he asks, only when no
+  pass or bmn run in that repo is still in flight (one that has not reported yet); a new run
+  never starts on top of an unfinished one. It takes as many unheld issues as fit one run,
+  silently, filling the agent cap with test shards per core while leaving CPU headroom so the
+  machine stays usable. An issue waiting on a design decision is takeable: run the design round
+  and put the directions to him; never park it as waiting on design. "Complete the open issues"
+  is one pass over the issues open now: a recurring loop starts only when he says loop or names
+  an interval, and one he did not ask for ends once the current issue is done. When he says to
+  stop the loop when done, cancel the recurring trigger at once so no new pass starts, finish
+  the run in flight through its report, and start nothing after.
 - **Keep the task list live (Jonathan's rule, 2026-10-15).** The app's task list holds one
   item per phase or wave, exactly one in progress, updated at every phase change and worker
   return. When he asks where things are, answer with the phase and counts and refresh the list
   in the same message.
 - **Keep every slot busy (Jonathan's rules, 2026-10-16 to 2026-10-20).** No phase runs one
-  agent alone or drains while work is ready. The splitter commits each `story.md` as it lands
+  agent alone or drains while work is ready: every worker return refills to the agent cap at
+  once (stories whose deps merged, file-level slices of a lone long story, test shards, the
+  next FIX round's early work), and a wave never waits on one coder (2026-12-03 to 2026-12-05). The splitter commits each `story.md` as it lands
   and that story's planner starts at once (foundation first); coders get file-disjoint slices;
   merges go in batches. When the reviewer or any tester returns findings (before run N + 1),
   their fixers start that turn; a slower tester's branch rides with the FIX merger. Idle cores
@@ -506,7 +528,10 @@ pipeline and drop the repeated work:
   Record the estimate in `bmn.json.estimate`; the report shows estimate vs actual. At every
   worker return compare elapsed time with the phase's share; at 1.5× tell Jonathan in one
   line the measured cause and the fix being applied, before he asks (Jonathan's rule,
-  2026-10-13), and restate the per-cycle time when he answers step 4.
+  2026-10-13), and restate the per-cycle time when he answers step 4. The fix shrinks what
+  remains (fewer test cycles, batched merges, every core busy), never adds rounds, and the line
+  gives the new clock finish time; "how much longer" gets the same one line: the remaining
+  steps and a clock finish time (2026-12-05 to 2026-12-07).
 - **Speed on request.** When Jonathan asks in chat for speed mid-run, the orchestrator
   acknowledges it in one line and sends every in-flight agent a message (load `SendMessage`
   with ToolSearch) to skip non-essential gates: coverage, lint or related tests on files the
@@ -516,10 +541,12 @@ pipeline and drop the repeated work:
   brief. The report lists what was skipped. Also cut at once (Jonathan's rule, 2026-10-18):
   extra review lenses beyond security, a second build in a test run and any improvised
   stubbed pass; the acknowledgement says what still runs and when it ends. When he says the
-  run is taking too long or is urgent (2026-10-28), testing shrinks to the critical tests (the
+  run is taking too long, is urgent or to "hurry it along" (2026-10-28, 2026-12-07), design
+  boards go lean, no lint runs over the full tree, testing shrinks to the critical tests (the
   reported failure path, data safety, regressions on shared paths): one test run, one FIX
-  round whose reproducing tests are the re-check (no further test run), review findings
-  CRITICAL/HIGH only, and the report lists what was skipped.
+  round whose reproducing tests are the re-check (no further test run; its related tests and
+  the type-check are the merge gate), review findings CRITICAL/HIGH only, and
+  `bmn.json.speed` and the report list each skipped gate.
 - **Size workers to the cores (Jonathan's rules, 2026-10-16 to 2026-10-20).** Every CPU-heavy
   command carries an explicit worker count sized to the machine's cores (vitest `--maxWorkers`
   and `--shard`, eslint `--concurrency`). The counts come from `bmn-cores.py` (`{cores}`: its
@@ -702,8 +729,9 @@ with intent `design`). The designer starts there, never searches ToolSearch for
    - **A direction** → that's the pick.
    - **A direction plus additions** ("A + chat hand-off") → that's the pick; the additions go
      into `design.md` and become stories of this run, never dropped or deferred.
-   - **"X + grafts"** → freeze direction X with the named grafts from the other directions
-     folded in; `design.md` records each graft and its source.
+   - **"X + grafts"** → freeze direction X whole with the named grafts from the other
+     directions folded in ("X with grafts from Y": the grafts the judges' notes name, nothing
+     else of Y), with no follow-up question; `design.md` records each graft and its source.
    - **A question** → not a pick: answer it in chat (how each direction handles it), then put
      the pick again. No UI planner starts until he picks.
    - **Changes** (free text via "Other", or "see my comments" — then the designer reads that
@@ -750,7 +778,10 @@ orchestrator commits every plan in one commit. Set `phase: code`.
 ### Step 3 · CODE (`code`; one coder per ready story, parallel waves, sonnet, worktree; then one merger)
 Coder brief. **Code only:** implement the plan, then run `{code_gates}` (lint + type-check).
 A coder lints only the files it changed and runs the full type-check; the wave's merge lints
-the whole repo once (3.4.0), so N parallel coders never lint the repo N times.
+once, only the files the wave's branches changed, batched (`xargs -n 100`), so N parallel
+coders never lint the repo N times. A lint error in an untouched file or one already failing
+at `dev_base`, or a gate that errors before linting, is never a branch failure and reverts
+nothing.
 No test is written or run — no TDD, no unit, related or full suite, no browser, no build.
 Load the routed python skills **before** writing code. UI is built to `design.md`. Branch
 `wip/<run-slug>/<slug>` off the sprint branch. Commit and push the **story branch only** —
@@ -829,7 +860,9 @@ Before dispatching, check for another bmn run on this machine (other run worktre
 ports listening): give each tester a port checked free, never a fixed block, and sequence or
 cap the test phases, quoting the wait. Each tester brief lists every test path it will add; a
 shared path (a hoisted helper's test) gets one owner, the others add cases in their own
-files. Run 1's message also dispatches the `dev_base` baseline: the full unit suite with the
+files. Existing tests the run made stale also get one owner (the last wave's tester or a
+dedicated one), named in every tester brief; the others leave those files and list what they
+found stale. Run 1's message also dispatches the `dev_base` baseline: the full unit suite with the
 testers' exact shards and env, plus the touched e2e specs, saved to the run folder as
 `baseline-failures.txt`, which every tester diffs against.
 
@@ -844,7 +877,7 @@ each worktree and branch in `temp_refs`). Tester brief, run against that sha, `{
   and start local Supabase if it's used. Drive every story's user-facing acceptance
   criterion in headless Playwright. Screenshot every screen in `design.md` and compare it
   with its `design/*.html` reference; a structural mismatch is a failure. Collect
-  screenshots in `validation.md` as file paths, and console errors plus failed network
+  screenshots in the tester's `validation/<branch>.md` as file paths, and console errors plus failed network
   requests as findings.
 - **API / MCP surfaces**: black-box calls against the running server (httpx for APIs, or
   Playwright's `request` fixture for a TypeScript / Next.js repo; an MCP
@@ -855,7 +888,7 @@ each worktree and branch in `temp_refs`). Tester brief, run against that sha, `{
 A TypeScript / Next.js repo takes all of this tooling from the TypeScript row of
 [references/stack-routing.md](references/stack-routing.md)'s Test surfaces table: Vitest or
 Jest, `@playwright/test` and the `request` fixture, never pytest-playwright or httpx.
-Failures go into each story's `validation.md`. Record each run's pass and fail counts and
+Failures go into each story's `validation/<branch>.md`, never the shared `validation.md`. Record each run's pass and fail counts and
 its branches in `tests.runs[k-1]`.
 
 **Reviewer** (run 1 only; 1, opus; a large run may split by area across parallel reviewers
@@ -990,7 +1023,10 @@ Right after the ALERT, ask **one** `AskUserQuestion`: "Release v<next>?". Two op
   ("2 cycles; 1 HIGH and 2 test failures left open", or "untested: you chose no test cycles").
 - **Not now** — description: "Nothing is released. The run ends; you decide what's next."
 
-Never mark either option as recommended. A blocked run (`phase: blocked`) is not asked: it
+Never mark either option as recommended. Before offering or running a release, read what is
+already released (`main`, tags, GitHub releases, package versions) and say exactly what this
+release carries beyond it; never push a run straight into a release (Jonathan's rule,
+2026-12-04). A blocked run (`phase: blocked`) is not asked: it
 reports and stops. When the repo has never been deployed, or Jonathan says there is nothing
 to release, there is no release question either: the run ends with the sprint's PR into
 `dev` as the only decision (Jonathan's rule, 2026-10-28).
@@ -1000,6 +1036,8 @@ to release, there is no release question either: the run ends with the sprint's 
   `release.status: "declined"` and `phase: done`, commit `chore(bmn): <run-slug> not
   released`, push `HEAD:dev`, remove the worktree. Say one line: the run is done and nothing
   was released. Then **stop**: dispatch nothing, start nothing.
+- "Leave it for now" counts as **Not now**. "Merge to dev (only)" ends the run on `dev`: no
+  `main` merge, tag, version bump or deploy, and nothing more is asked (2026-12-04).
 - **Anything else** (free text via "Other") → it's Jonathan deciding what's next. Treat it
   as "Not now" for this run, with his words added to `feedback` in that same `bmn.json`
   commit (the next RETRO in this repo learns from them), then do what he said as a new

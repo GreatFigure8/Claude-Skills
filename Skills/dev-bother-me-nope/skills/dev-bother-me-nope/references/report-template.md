@@ -105,4 +105,4 @@ worktree that had the branch checked out, including ones bmn didn't create
 merged, …); "nothing" when clean}
 
 ## Evidence
-Run-level `review.md`, per-story `validation.md` (every test run and FIX round), screenshots under `docs/sprints/{run}/<slug>/evidence/`.
+Run-level `review.md`, per-story `validation.md` and `validation/*.md` (every test run and FIX round), screenshots under `docs/sprints/{run}/<slug>/evidence/`.
