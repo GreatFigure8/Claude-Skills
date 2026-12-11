@@ -281,7 +281,7 @@ def test_inactive_repo_is_not_guarded():
     assert run_guard({"tool_name": "mcp__supabase__apply_migration", "cwd": str(idle)}).returncode == 0
 
 
-@pytest.mark.parametrize("phase", ["done", "blocked", "decision"])
+@pytest.mark.parametrize("phase", ["done", "blocked"])
 def test_finished_run_is_not_guarded(phase):
     root = new_repo(active=False)
     start_run(root, phase)
@@ -348,6 +348,60 @@ def test_state_naming_its_own_worktree_still_guards():
     root = new_repo(active=False)
     run_tree = add_worktree(root)
     start_run(run_tree, "build", worktree=run_tree)
+    assert guard_in(root, "vercel --prod").returncode == 2
+
+
+# ---- a run at `decision` stays guarded through the release (Jonathan's rule, 2026-12-11) ----
+
+@pytest.mark.parametrize("command", ["vercel --prod", "supabase db push --linked",
+                                     "git push origin --delete dev", "git push origin :dev",
+                                     "git merge --squash feature",
+                                     "BMN_USER_APPROVED_DEPLOY=1 git push origin --delete dev"])
+def test_decision_phase_is_guarded(command):
+    root = new_repo(active=False)
+    start_run(root, "decision")
+    assert guard_in(root, command).returncode == 2
+
+
+def test_decision_phase_lets_approved_deploys_through():
+    root = new_repo(active=False)
+    start_run(root, "decision")
+    assert guard_in(root, "BMN_USER_APPROVED_DEPLOY=1 supabase db push --linked").returncode == 0
+
+
+def test_decision_run_whose_run_worktree_was_removed_still_guards(tmp_path):
+    root = new_repo(active=False)
+    gone = tmp_path / "removed-run-worktree"
+    start_run(root, "decision", worktree=gone)  # the record CLEANUP left on dev
+    assert guard_in(root, "supabase db push --linked").returncode == 2
+    assert guard_in(add_worktree(root), "git push origin --delete dev").returncode == 2
+
+
+def test_other_phases_with_a_removed_run_worktree_stay_ignored(tmp_path):
+    root = new_repo(active=False)
+    start_run(root, "build", worktree=tmp_path / "removed-run-worktree")
+    assert guard_in(root, "vercel --prod").returncode == 0
+
+
+def release_lock(root):
+    return Path(root) / ".git" / "bmn-release.json"
+
+
+def test_release_lock_guards_after_the_release_commit_marks_the_run_done():
+    root = new_repo(active=False)
+    start_run(root, "done")
+    tree = add_worktree(root)
+    release_lock(root).write_text('{"run": "bmn-demo", "version": "v1.0.0"}')
+    assert guard_in(root, "supabase db push --linked").returncode == 2
+    assert guard_in(tree, "git push origin --delete dev").returncode == 2
+    assert guard_in(tree, "BMN_USER_APPROVED_DEPLOY=1 git push origin HEAD:main v1.0.0").returncode == 0
+    release_lock(root).unlink()
+    assert guard_in(root, "supabase db push --linked").returncode == 0
+
+
+def test_release_lock_without_a_run_record_still_guards():
+    root = new_repo(active=False)
+    release_lock(root).write_text("{}")
     assert guard_in(root, "vercel --prod").returncode == 2
 
 

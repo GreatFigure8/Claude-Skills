@@ -64,7 +64,12 @@ further work is a **new goal, and only Jonathan decides whether there is one**.
 These rules are enforced twice. First, the plugin's `deploy-guard.py` PreToolUse hook
 covers the main session and every subagent. It only acts in a repo with a run in progress,
 meaning a `docs/sprints/bmn-*/bmn.json` in the run worktree it names whose phase isn't
-`done`, `blocked` or `decision`. That's why INTAKE writes `bmn.json` before anything else.
+`done` or `blocked`. That's why INTAKE writes `bmn.json` before anything else. It stays on
+through step 7 and the release: a run at `decision` counts even after CLEANUP removed its run
+worktree, and RELEASE holds a lock file (`bmn-release.json` in the repo's git common dir) from
+its first step to its last, because the release commit marks the run `done` before `main`
+moves. Deleting `dev` or pushing a database never happens without Jonathan's approval
+(Jonathan's rule, 2026-12-11).
 Second, the rules are pasted into every brief. A block from the harness is final, so never
 try to route around one.
 
@@ -251,8 +256,8 @@ its `phase` and `tests.cycle`. A fix round never runs for a cycle above `tests.c
 run resumed at its last test run never fixes again. A run resumed at `testask` asks the
 test-cycle questions again. `report` covers REPORT, RETRO and CLEANUP: re-run whichever of
 the three hasn't committed (RETRO has when `lessons.retro` is set). A run resumed at
-`decision` reads `bmn.json` from `origin/dev`: if the release already started (a `release: v<version>` commit on `origin/dev`, or its tag on
-origin), it finishes the remaining RELEASE steps, because Jonathan already said yes;
+`decision` reads `bmn.json` from `origin/dev`: if the release already started (a `release: v<version>` commit on `origin/dev`, its tag on
+origin, or the release lock in the git common dir), it finishes the remaining RELEASE steps, because Jonathan already said yes;
 otherwise it asks the release question again. A run resumed at `design` with `design.picked:
 null` re-asks the design question from the options already in `bmn.json` — it doesn't
 redesign. A run resumed at `research` dispatches only the lenses without a file in

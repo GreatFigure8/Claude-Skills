@@ -137,8 +137,14 @@ inside `bash -c`. "No more squash merging" has no in-run exception, and neither 
 `dev`. If Jonathan ever wants a squash or a protected branch gone, he runs it himself.
 
 **Outside a run, and the repo setting.** The hook acts only while a run is unfinished (phase
-not `done`, `blocked` or `decision`; a run waiting for the release decision has nothing in
-flight, so it doesn't block deploys Jonathan makes elsewhere in the meantime). Merges made outside a run, in the GitHub UI or in other sessions, are
+not `done` or `blocked`). A run at `decision` is unfinished: while it waits for the release
+answer and while the release runs, deleting a protected branch, a Supabase or database push
+and every deploy need Jonathan's approval (the prefix lifts deploys only). Its record counts
+even after CLEANUP removed the run worktree, and RELEASE writes `bmn-release.json` into the
+repo's git common dir (`git rev-parse --git-common-dir`) before its first step and removes it
+after its last, because the release commit marks the run `done` before `main` moves. A lock
+left by an interrupted release keeps the guard on until the release is finished or Jonathan
+removes it (Jonathan's rule, 2026-12-11). Merges made outside a run, in the GitHub UI or in other sessions, are
 covered by the repo settings INTAKE sets: `allow_squash_merge=false` and
 `delete_branch_on_merge=true` (old and new values are recorded in `bmn.json` and the report).
 

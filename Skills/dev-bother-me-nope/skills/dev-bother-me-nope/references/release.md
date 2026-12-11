@@ -19,6 +19,13 @@ makes this run the release owner for other sessions, ship them together: confirm
 session's work is in `dev`, run every migration and one deploy of the combined tip, then
 close all their issues (Jonathan's rules, 2026-10-28).
 
+**Release lock** (orchestrator), before step 1: `printf '{"run":"<run-slug>","version":"v<next>"}' > "$(git rev-parse --git-common-dir)/bmn-release.json"`
+in the main checkout. While the lock exists the deploy guard stays on in every worktree of the
+repo, even after step 3 marks the run `done`, so every deploy below needs its prefix and
+deleting `dev` or squashing stays blocked. Every way the release ends (done at step 9, a
+failure that stops it, Jonathan stopping it) removes it last:
+`rm -f "$(git rev-parse --git-common-dir)/bmn-release.json"` (Jonathan's rule, 2026-12-11).
+
 1. **Preflight (release-prep worker, sonnet, read-only).** Release-prep brief, mode
    `preflight`. In a detached worktree of `origin/dev` it checks: `git log --oneline
    origin/dev..origin/main` is empty (if not, the worker merges `origin/main` into `dev`
@@ -69,7 +76,7 @@ close all their issues (Jonathan's rules, 2026-10-28).
    route or home page (HTTP 200, no server error in `vercel logs` for the deployment), the
    main database lists every released migration, and the tag points at `origin/main`. It
    returns `{ok, checks[]}`.
-9. **Done.** Send one `PushNotification` line ("v<next> released" or what failed), and post
+9. **Done.** Remove the release lock. Send one `PushNotification` line ("v<next> released" or what failed), and post
    the release result in chat: the version, the main sha, the deploy URL, each step's
    result. A failure after step 4 is reported, never rolled back or retried on its own:
    `main` already has the release, and whether to roll back or fix forward is Jonathan's
