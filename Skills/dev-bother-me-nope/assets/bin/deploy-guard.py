@@ -26,9 +26,10 @@ shell command strings (`sh -ec '…'`, `fish --command '…'`, `fish -C '…'`) 
 matching.
 
 Shipped as a plugin hook, so it fires in every session; it only acts inside a git repo with a
-dev-bother-me-nope run in progress (docs/sprints/bmn-*/bmn.json whose phase isn't done,
-blocked or decision), checked in every worktree of the repo — the run's state lives in its sibling run
-worktree, not in the human's main checkout.
+dev-bother-me-nope run in progress (docs/sprints/bmn-*/bmn.json whose phase isn't done or
+blocked), checked in every worktree of the repo — the run's state lives in its sibling run
+worktree, not in the human's main checkout. A `decision` run stays guarded through the release,
+even once CLEANUP removed its run worktree, and so does a repo holding RELEASE's lock file.
 Rules and rationale: ../../references/deploy-guards.md
 """
 import json
@@ -100,8 +101,10 @@ SUPABASE_BLOCKED_WHEN_REMOTE = {("db", "reset"), ("migration", "up")}
 SUPABASE_DEV_ALLOWED = {("db", "push"), ("migration", "up")}
 CONFIG_PATH = (".claude", "bmn.config.json")
 RUN_STATE_GLOB = "docs/sprints/bmn-*/bmn.json"
-# `decision`: the run is waiting for Jonathan's release answer and has nothing in flight.
-FINISHED_PHASES = frozenset({"done", "blocked", "decision"})
+# `decision` stays guarded through the release; RELEASE also holds RELEASE_LOCK in the git common
+# dir, since its release commit marks the run `done` before `main` moves (2026-12-11).
+FINISHED_PHASES = frozenset({"done", "blocked"})
+RELEASE_LOCK = "bmn-release.json"
 LINKED_REF_PATH = ("supabase", ".temp", "project-ref")
 
 REMOTE_DB_HOST = re.compile(r"supabase\.(co|com)\b")
@@ -492,18 +495,35 @@ def git_roots(cwd):
                               for line in out.stdout.splitlines() if line.startswith("worktree ")))
 
 
-def owns_state(root, named):
+def owns_state(root, named, phase=None):
     """A state file counts only in the worktree it names; copies inherited by harness, scratch
-    or human worktrees are ignored. Runs before 1.4.0 name no worktree and always count."""
+    or human worktrees are ignored. Runs before 1.4.0 name no worktree and always count. A run
+    at `decision` whose run worktree CLEANUP removed counts wherever its record is (on `dev`)."""
     if not named or not isinstance(named, str):
         return True
     try:
-        return Path(named).resolve() == Path(root).resolve()
+        if Path(named).resolve() == Path(root).resolve():
+            return True
+        return phase == "decision" and not Path(named).exists()
     except (OSError, RuntimeError):
         return False
 
 
+def release_locked(cwd):
+    """True while RELEASE holds its lock in the repo's git common dir (shared by every worktree)."""
+    try:
+        out = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=cwd or None,
+                             capture_output=True, text=True, timeout=5, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    common = out.stdout.strip()
+    return bool(out.returncode == 0 and common
+                and (Path(cwd or ".") / common / RELEASE_LOCK).exists())
+
+
 def run_in_progress(cwd):
+    if release_locked(cwd):
+        return True
     for root in git_roots(cwd):
         for state in root.glob(RUN_STATE_GLOB):
             try:
@@ -512,7 +532,7 @@ def run_in_progress(cwd):
                 named = data.get("worktree")
             except (OSError, ValueError, AttributeError):
                 phase, named = None, None
-            if not owns_state(root, named):
+            if not owns_state(root, named, phase):
                 continue
             if phase not in FINISHED_PHASES:
                 return True
