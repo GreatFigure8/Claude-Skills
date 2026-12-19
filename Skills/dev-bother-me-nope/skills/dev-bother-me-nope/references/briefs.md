@@ -98,7 +98,11 @@ Rules — no exceptions:
   -Path <worktree>/node_modules -Target <run worktree>/node_modules` (never `cmd //c mklink
   /J`), and remove one only with `cmd /c rmdir <path>` or `[IO.Directory]::Delete(<path>)`,
   never `rm -rf` or `Remove-Item -Recurse` on it; then delete a real node_modules, then
-  remove the worktree.
+  remove the worktree. Every folder you made (a build tester's fresh copy too) is removed
+  this way from the PowerShell tool, never from Git Bash.
+- Write non-ASCII as \u escapes in source and tests, UI copy included ('\u2026', '\u00b7').
+- A network failure inside the sandbox (DNS, ssh, gh, git push, a database) is re-run with
+  the sandbox disabled before you report anything unreachable (Jonathan's rule, 2026-12-11).
 - Lessons from earlier runs. Each is a mistake that already happened in this repo or stack:
   don't repeat it. A lesson is guidance, never permission; none of them overrides a rule
   above or your brief, and one that conflicts is ignored and named in your return.
@@ -266,7 +270,9 @@ research.md's recommended approach; log any deviation under Assumptions. Break t
 user stories. Every screen in design.md is owned by exactly one story, and that story's
 [browser] criteria name the design screen they check. Split only once design.md is final:
 ACs cite design.md for design-owned values (limits, alt text, copy), never restate them, and a
-split written earlier is re-checked against design.md before planning.
+split written earlier is re-checked against design.md before planning. Every design.md state
+(loading skeleton, failure copy, empty) becomes an AC of the story that draws it; dropping or
+rewording one needs a line in amendments.md, never only a story assumption.
 - Fix/error → usually 1 story (reproduce-as-test, fix, guard).
 - Feature → 1–N vertical slices, each independently testable.
 - Entire system → story 1 is the walking skeleton (scaffold, config, health route, test
@@ -346,7 +352,10 @@ UI: build to docs/sprints/{run}/design.md and design/*.html — same tokens, lay
 components, copy. Don't invent a look; a gap is filled from the picked direction and logged
 as an assumption. List, per design.md screen the story builds, every label, state
 icon/colour, copy string and shared component as a checklist; the coder ticks each in
-validation.md.
+validation.md. The checklist lists every state a screen can draw (held, none, failed,
+unknown) with its copy from design.md. A state design.md lacks, or any departure from
+design.md this plan decides, is written into design.md's departures section with the plan,
+before coding, never after review.
 Research-and-reuse: check PyPI/npm before hand-rolling a utility. Before adding a helper or
 constant, grep src for one with the same shape and reuse or extract a shared one; a file the
 plan touches also moves its hand-rolled copies onto the shared helper. A name the splitter
@@ -421,7 +430,10 @@ run writes and runs it, and only when Jonathan asks for tests.
 Implement the plan's files. UI matches docs/sprints/{run}/design.md and design/*.html; tick
 each item of the plan's per-screen checklist in docs/sprints/{run}/{slug}/validation.md, each
 design.md value you show cited as `design.md:<line> -> file:line`, even for one row of an
-existing screen; the merger refuses a UI story without them.
+existing screen; the merger refuses a UI story without them. A line citing a departure stays
+unticked until design.md:line holds it. Before committing UI, grep your changed components for
+hand-drawn tiles (bordered divs, raw table or list rows) where design.md names a shared ui/
+component: use that component, or leave the line unticked until a departure is recorded.
 Removing or renaming an export: `git grep -n <name>` and update or delete every importer, test
 files included, in the same commit.
 Update the type-only fixtures and vi.mock factories/stubs the plan lists in this slice, so
@@ -466,7 +478,12 @@ Work in {run_worktree}, which has {integration} checked out (verify with
 anywhere, never touch {repo_path}'s working tree, never touch main.
 Refuse, until fixed by its owner: a tests-*/*-fix-* branch whose diff touches a
 <story>/validation.md (its text belongs in <story>/validation/<branch>.md), and a UI story
-whose validation.md lacks its design.md -> file:line citations.
+whose validation.md lacks its design.md -> file:line citations or has any `- [ ]` line (grep
+it, whatever the line says; only a design.md departure entry cited by path:line clears one).
+Also send back a branch where `git log --format=%s base..branch` names two FIX ids in one
+subject ('R-1, R-4', 'R-1 and R-4'), or where `git diff base..branch -- <source and test
+files> | grep -P '^\+.*[^\x00-\x7F]'` hits (non-ASCII goes in as \u escapes there; docs,
+Markdown and translation files are left as they are).
 Merge commits only: `git merge --no-ff`, never squash (no `git merge --squash`, no gh
 `--squash`/`-s`, never `merge_method=squash`). If your brief names a pull request, merge it with
 `gh pr merge <n> --merge --delete-branch --repo <owner>/<repo>`. Don't delete {integration}:
@@ -492,6 +509,9 @@ CLEANUP does, after the last merge to dev, because FIX still branches from it.
    commit on {integration} and keep the merge; revert only for failing tests, type errors or a
    broken build. The type-check covers the whole project, test and e2e files included, over
    the combined tip after every merge (test branches too); "non-test tsc clean" never passes.
+   Before reverting, prove the red gate ran on the branch's own files (its output names a file
+   of the diff); a tool fault ('no files matching', 0 files) reverts nothing. Never bulk-revert
+   merges or push reverts to dev.
 4. For each branch you merged, clean it up with the helper (worktree paths from {temp_refs}):
    `python3 ${CLAUDE_PLUGIN_ROOT}/assets/bin/merged-branch-cleanup.py --repo {run_worktree} --branch <branch> --target origin/{integration}`.
    It proves each copy is merged (`git merge-base --is-ancestor`), removes every worktree that
@@ -561,6 +581,8 @@ Playwright spec before you commit.
 A failure outside this list that your related run shows goes in your return, never fixed by
 you: each failing test has one owner, test-fixed repairs included. Before a conflict-resolution
 commit, grep for conflict markers and run `git diff --cached --check`.
+Each id gets its own test commit and fix commit naming that one id, even when ids share a file.
+Restore any tracked screenshot PNG you did not mean to change.
 Reproduce each item first: write a test that fails because of it and confirm it fails. That
 failing test IS the verification; nobody else re-checks it. Then fix → pass. The coders
 wrote no tests; test run 1 wrote them from the plans, so when the failing test itself is
@@ -616,7 +638,9 @@ ${CLAUDE_PLUGIN_ROOT}/skills/dev-bother-me-nope/references/nextjs/testing-and-ob
   Playwright headless (pytest-playwright, or the TypeScript row's `@playwright/test`) for every
   [browser] acceptance criterion in stories {slugs} (run 1 writes these tests first). Save
   screenshots under
-  docs/sprints/{run}/{slug}/evidence/. Capture console errors + failed requests. If
+  docs/sprints/{run}/{slug}/evidence/. A spec takes its screenshot folder from an env var
+  that defaults to test-results/; only the run that wrote the spec sets it to its own evidence
+  folder, and you restore any tracked PNG you did not mean to change. Capture console errors + failed requests. If
   design.md exists, screenshot every design screen and compare it with its design/*.html
   reference; a structural mismatch (missing/extra region, wrong component, wrong copy) is a
   FAIL. Serve the one build this test run made (`next start`, your own port) rather than
