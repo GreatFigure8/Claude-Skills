@@ -78,7 +78,8 @@ Vercel doesn't document whether a commit's own vercel.json governs its push."
 {every failure of the last test run, HIGH first, with the criterion, error and repro; review
 findings no fix closed; skipped surfaces (e.g. no Docker → DB not validated); "everything:
 untested" when you chose no test cycles; blocker if any. Fixing any of it is a new goal you
-start.}
+start. Never "someone should": Jonathan is the only developer, tester and operator, so each
+manual item is addressed to him with the exact step (his rule, 2026-12-10).}
 
 ## What I learned
 {RETRO fills this in; "nothing new" when the run taught nothing.}
