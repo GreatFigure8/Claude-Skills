@@ -337,7 +337,9 @@ prefix is used).
   from a conversation rather than a go-ahead ("go", "execute", a `/goal`), stop after INTAKE
   until he gives one. "Slow down and help me understand", or a question about where something
   lives: stop dispatching, answer in plain words (screen, role, file path) and wait for his
-  go-ahead (2026-10-28).
+  go-ahead (2026-10-28). A question about why a live bug happens is not that: answer it in a
+  few lines from the run's research (cause, evidence, the story that fixes it), keep the run
+  going and record no assumption (2026-12-09).
 - **Scope phrases (Jonathan's rules, 2026-10-14 to 2026-10-18).** "The issue(s) I just
   opened/created" are the open issues he filed just before intake, and "execute" is the
   go-ahead; "open issues from #N forward" are issues N and up; "issues from today, close all
@@ -346,22 +348,34 @@ prefix is used).
   issue he adds mid-intake to run "after" another joins this run ("after" sets merge order,
   not a later wave). "Execute <n> through bmn", "start it now" on a filed issue, or "start both
   issues now": the scope is exactly those issues as filed, and intake starts at once with no
-  question (2026-12-06 to 2026-12-07). Record which issues in `assumptions`. "Pause": dispatch nothing new, let
+  question (2026-12-06 to 2026-12-07). The same holds for "Run #<n>", "run bmn on #<n>" (or
+  "bnm"), "start #<n> now", "run bmn on <a>, <b> and <c>", "start the bmn run on #<a> and
+  #<b>" and "run the loop on <n> and <m>": one story set per issue in one sprint, and the
+  open-issues loop's standing answers hold (one test → fix → test cycle) (2026-12-07 to
+  2026-12-18). Record which issues in `assumptions`. "Pause": dispatch nothing new, let
   running workers finish, record the phase, and recount the cores on resume. "Push to the
   open PR": `gh pr list --base dev --state open` first; when none is open, open this sprint's
   PR into `dev`, leave it unmerged, and say so in one line. "Fix all the issues": done means
   the report's *Left open* is empty, so every cheap leftover (stale specs, races, scope gaps,
   leftover data) is fixed in the run and only what is beyond its reach goes to him, once, at
   step 7. "File and run all" on an earlier run's left-open findings: file one story issue per
-  finding group and run them all in one run, without asking which (2026-10-28).
+  finding group and run them all in one run, without asking which (2026-10-28). "Fix them"
+  answering a report's *Left open* list: file one bmn issue covering those items and run it at
+  once with the standing answers, asking nothing (2026-12-18).
 - **Answers ahead (Jonathan's rules, 2026-11-02 to 2026-12-01).** Tests and a cycle count he
   states at any step, even while planners or coders run, go into `bmn.json.tests` at once and
   step 4 is never asked. A goal that hands the design pick to agents and asks for no
   questions makes the judge vote the pick ("always choose A": A, no vote) and asks nothing at
-  steps 1, 4 or 7, taking the test sessions it names as step 4's answer. "Yes, start them" on
+  steps 1, 4 or 7, taking the test sessions it names as step 4's answer. "Pick the one you
+  vote on" or "the most voted designs": the winner and its voted grafts are final, frozen in
+  `design.md` as the agents' pick; with a cycle count, said as he leaves, the run goes on to
+  REPORT asking nothing (2026-12-13). "Yes, start them" on
   a proposed issue list, or yes with "bother me nope" to the remaining issues, runs exactly
   those issues as one run in the order listed, asking nothing more at intake. When he says a
-  profile, network or account can reach a system, take his word and proceed. Once he says to
+  profile, network or account can reach a system, take his word and proceed. Never report DNS,
+  the network or a server as unreachable from a failure inside the sandbox: re-run that command
+  (ssh, gh, git push, a database) with the sandbox disabled first, and only a failure there is
+  a blocker (2026-12-11). Once he says to
   stay quiet, say nothing unless it is critical or he asks, and a story that extends a
   direction he already picked takes it with no pick question. When he rejects a dialog and
   types his answer, take his words as the answer and put later choices as plain text.
@@ -386,6 +400,13 @@ prefix is used).
   (e.g. pytest-xdist) is filed as its own issue for after the run; this run's test pins stay.
   A design-system or restyle story pending beside new screens lands as the first wave, and the
   new screens are designed and built on it, even when that redoes a picked design (2026-12-05).
+  "Create the issues, file them as bmn issues and execute them": file each as a bmn issue
+  first, then run them all in one run at the full agent cap. A requirement he adds mid-run is
+  filed as a bmn issue, joins the run's scope and is folded into the synthesis from the
+  research already done, with no lens re-run. "Build them" after hearing a proof they depend
+  on is unproven: build the issues as filed, every external write off behind a switch, each
+  unproven shape marked unverified, and the proof listed in *Left open* (2026-12-09 to
+  2026-12-18).
 - **Merge when green (Jonathan's rules, 2026-12-01).** "Merge <PR> when it's green" and step
   7's "Merge into dev" answer the closing decision: once the last test run is green, merge the
   pull request with `gh pr merge <n> --merge --delete-branch --repo <owner>/<repo>`, clean up
@@ -423,8 +444,9 @@ prefix is used).
   and put the directions to him; never park it as waiting on design. "Complete the open issues"
   is one pass over the issues open now: a recurring loop starts only when he says loop or names
   an interval, and one he did not ask for ends once the current issue is done. When he says to
-  stop the loop when done, cancel the recurring trigger at once so no new pass starts, finish
-  the run in flight through its report, and start nothing after.
+  stop the loop (when done or not), cancel the recurring trigger at once so no new pass starts, finish
+  the run in flight through its report, and start nothing after. The same goal sent again
+  while a run is in flight starts nothing new (2026-12-09 to 2026-12-18).
 - **Keep the task list live (Jonathan's rule, 2026-10-15).** The app's task list holds one
   item per phase or wave, exactly one in progress, updated at every phase change and worker
   return. When he asks where things are, answer with the phase and counts and refresh the list
@@ -551,7 +573,8 @@ pipeline and drop the repeated work:
   reported failure path, data safety, regressions on shared paths): one test run, one FIX
   round whose reproducing tests are the re-check (no further test run; its related tests and
   the type-check are the merge gate), review findings CRITICAL/HIGH only, and
-  `bmn.json.speed` and the report list each skipped gate.
+  `bmn.json.speed` and the report list each skipped gate. "No rush" is the opposite: normal
+  mode, every gate and the full test scope, never a cut to finish sooner (2026-12-18).
 - **Size workers to the cores (Jonathan's rules, 2026-10-16 to 2026-10-20).** Every CPU-heavy
   command carries an explicit worker count sized to the machine's cores (vitest `--maxWorkers`
   and `--shard`, eslint `--concurrency`). The counts come from `bmn-cores.py` (`{cores}`: its
@@ -637,7 +660,9 @@ ignored, and the next RETRO retires it.
    build config changed since, reuse its `stack.md` (adding this story's files) instead of
    re-running the scout; line 1 of a carried-over `stack.md` reads `Delta from
    docs/sprints/<run>/stack.md`, and the intake commit command refuses any other line 1
-   (Jonathan's rule, 2026-11-03).
+   (Jonathan's rule, 2026-11-03). Before the splitter, `stack.md` holds `- base <dev_base>:`
+   lines (lint, types, unit, browser) for this run's `dev_base`; a carried-over `stack.md`
+   whose base lines name another sha is re-baselined first (2026-12-03).
    Write `stack.md`. Then serve the lessons (*Learning*):
    `python3 ${CLAUDE_PLUGIN_ROOT}/assets/bin/bmn-lessons.py select --repo {run_worktree} --stack <kind> --tag <t>...`,
    one `--tag` per routed skill plus `supabase`, `vercel` and `ui` when the stack has them.
@@ -731,12 +756,17 @@ with intent `design`). The designer starts there, never searches ToolSearch for
    labelled with its name, the description holding its one-line summary and its Claude
    Design link. Post the links in chat in the same turn so he can open them. This is the
    sanctioned design question. Whatever he answers:
-   - **A direction** → that's the pick.
+   - **A direction** → that's the pick. A letter and name alone ("C · Signature", "B: Choice
+     cards") freezes that direction whole: the judges' suggested grafts are dropped, and
+     `design.md` records that none were taken (2026-12-09).
    - **A direction plus additions** ("A + chat hand-off") → that's the pick; the additions go
      into `design.md` and become stories of this run, never dropped or deferred.
    - **"X + grafts"** → freeze direction X whole with the named grafts from the other
      directions folded in ("X with grafts from Y": the grafts the judges' notes name, nothing
      else of Y), with no follow-up question; `design.md` records each graft and its source.
+     "X with grafts" naming no source takes every graft the judges' vote notes list; "X with
+     grafts from Y, Z" takes only those named for Y and Z, and grafts from a direction he did
+     not name are dropped and listed as such (2026-12-09 to 2026-12-13).
    - **A question** → not a pick: answer it in chat (how each direction handles it), then put
      the pick again. No UI planner starts until he picks.
    - **Changes** (free text via "Other", or "see my comments" — then the designer reads that
@@ -839,8 +869,12 @@ Never per wave, never earlier. A blocked run is not asked: it reports and stops.
      untested, then you get the release question."
 
    Never mark either option as recommended. **No tests** → set `tests.wanted: false`,
-   `phase: report`. A whole number typed through "Other" counts as **Test** with that many
-   cycles (0 counts as **No tests**).
+   `phase: report`. No test, review or fix runs, and *Left open* lists each existing test the
+   run made stale (file:line) and each planned test left unwritten (2026-12-09). A whole
+   number typed through "Other" counts as **Test** with that many cycles (0 counts as **No
+   tests**), and so does "Yes, <n> cycle(s)" or "Test" with a cycle count after any separator
+   ("Test, 1 cycle", "Test; 1 cycle"): run exactly that many cycles and ask nothing more
+   (2026-12-09 to 2026-12-12).
 2. **How many.** On **Test**, ask a second `AskUserQuestion`: "How many test → fix → test
    cycles?". Options `1`, `2` and `3`, each described in one line (`1` — "test, fix what
    fails, test again; whatever still fails is reported"), and Jonathan can enter any other
@@ -867,7 +901,9 @@ cap the test phases, quoting the wait. Each tester brief lists every test path i
 shared path (a hoisted helper's test) gets one owner, the others add cases in their own
 files. Existing tests the run made stale also get one owner (the last wave's tester or a
 dedicated one), named in every tester brief; the others leave those files and list what they
-found stale. Run 1's message also dispatches the `dev_base` baseline: the full unit suite with the
+found stale. Run 1 first runs the related tests of every file the run changed at the sprint
+tip, gives each failing stale test file one owner story, lands those edits on the sprint
+branch, and only then starts the full suite. Run 1's message also dispatches the `dev_base` baseline: the full unit suite with the
 testers' exact shards and env, plus the touched e2e specs, saved to the run folder as
 `baseline-failures.txt`, which every tester diffs against.
 
@@ -923,8 +959,11 @@ When every tester (and in run 1 the reviewer) has returned:
 Record each worktree and branch in `temp_refs`.
 Test run *k*'s `tests-` branches are merged into the sprint branch once, before the fixers
 fork, so every fixer starts with the tests in place. Fixer brief. Input: every failure of test run *k*, plus, in cycle 1 only, every review
-finding, every severity, grouped by owning story. Findings no story owns go to one `run`
-fixer. Sonnet for mechanical fixes, opus when the root cause is unclear. Each fixer first
+finding, every severity, grouped by owning story. Findings no story owns (`Owner: run` in
+`review.md`) go whole to one `run` fixer; a story fixer's brief lists only its own ids and
+files and never carries a run-owned finding, even in part. Right before dispatch, each test
+failure's repro command is re-run at the merged sprint tip and every item already green is
+struck; a stale-test item a tester left is re-run, never forwarded as is. Sonnet for mechanical fixes, opus when the root cause is unclear. Each fixer first
 reproduces each item as a failing test — that reproduction **is** the verification — then
 fixes it and runs the scoped gates. The tests came from test run 1, not from the coder, so a
 fixer that finds the test itself wrong fixes the test and records it as such. An item it
@@ -1036,7 +1075,10 @@ reports and stops. When the repo has never been deployed, or Jonathan says there
 to release, there is no release question either: the run ends with the sprint's PR into
 `dev` as the only decision (Jonathan's rule, 2026-10-28).
 
-- **Release** → run RELEASE below.
+- **Release** → run RELEASE below. "Release", "release it" or any other plain yes runs the
+  whole checklist at once as one unit and asks nothing further. A yes that quotes a *Left
+  open* item as needing a fix first: fix that item test-first on the sprint branch, merge to
+  `dev`, then release at once with no further question (2026-12-08 to 2026-12-18).
 - **Not now** → in a throwaway detached worktree of `origin/dev`, set `bmn.json`
   `release.status: "declined"` and `phase: done`, commit `chore(bmn): <run-slug> not
   released`, push `HEAD:dev`, remove the worktree. Say one line: the run is done and nothing
