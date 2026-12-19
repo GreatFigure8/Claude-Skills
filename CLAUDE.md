@@ -14,7 +14,7 @@
 2. **Every sprint gets its own branch**, `sprint/<sprint>`, cut from `origin/dev` and merged back
    to `dev` when the sprint completes. Parallel sprints may use worktrees but never have to.
 3. **Skills install from this repo's marketplace, not `~/.claude/skills` symlinks.** Every skill
-   is a plugin in `.claude-plugin/marketplace.json` (repo root), a local-directory marketplace
+   is a plugin in `.claude-plugin/marketplace.json` (repo root), a marketplace
    named `claude-skills`, installed and updated through the Claude Code plugin manager (UI or
    `claude plugin install <skill>@claude-skills`). Only dev-bother-me-nope ships
    its own `Skills/dev-bother-me-nope/.claude-plugin/`; every other entry has no `plugin.json` — the
@@ -22,11 +22,15 @@
    plus a `category` for its type). A new skill folder needs its own entry there, or it won't
    appear. Do not add symlinks into `~/.claude/skills` for skills in this repo — that loads
    them twice.
-   A local-path marketplace reads this checkout, so whatever branch is checked out here (and
-   any uncommitted edit) is what `claude plugin marketplace update claude-skills` and a plugin
-   update pick up. Land work on `dev`/`main` before updating plugins, and run the update
-   (`claude plugin marketplace update claude-skills`, then update the changed plugins) after a
-   release so installed copies pick it up. See "The checkout is shared" below.
+   The marketplace is registered from GitHub (`claude plugin marketplace list` shows
+   `Source: Git (https://github.com/GreatFigure8/Claude-Skills.git)`) and follows `main`, so
+   `claude plugin marketplace update claude-skills` and a plugin update pick up only what is
+   released to `main`: never this checkout, `dev` or an uncommitted edit. A plugin update also
+   needs a new `version` in the marketplace entry (and in `plugin.json`, for a plugin that has
+   one). So installing a change means: land it on `dev`, bump the version, release `dev` to
+   `main`, then run the update (`claude plugin marketplace update claude-skills`, then update
+   the changed plugins). A machine that registered the marketplace from a local path reads its
+   checkout instead: check the source with `claude plugin marketplace list` first.
    A plugin install only loads the skill; anything a skill's `assets/install.sh` does beyond
    that (e.g. a settings.json merge, commands or hooks) still has to be run separately.
 
