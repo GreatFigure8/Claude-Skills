@@ -8,9 +8,9 @@ description: Jonathan's seven-step build pipeline — one long free-form story i
 One long story in. Seven steps:
 
 ```
-1 SPRINT    intake → RESEARCH (≥5 opus/sonnet/fable → opus) → DESIGN (UI only: Jonathan picks) → split into stories     [manual: design pick]
-2 PLAN      one plan per story, its test plan included
-3 CODE      code only, no tests → merge into the sprint branch → merge to dev
+1 SPRINT    intake → RESEARCH (2 researchers, 5 for an entire system; none for a small change) → DESIGN (UI only: Jonathan picks) → split into stories     [manual: design pick]
+2 PLAN      one builder per story writes its plan, test plan included
+3 CODE      the same builder, code only, no tests → merge into the sprint branch → merge to dev
 4 TEST?     Jonathan: test cycles? no → 6 · yes → how many (N)                  [manual: test cycles]
 5 TEST × N  each cycle: test run (the first one: + one code review) → fix → test run
 6 REPORT    report.md + retro (lessons for the next run) + git cleanup + alert
@@ -211,6 +211,7 @@ events in the repo's lessons ledger (*Learning*).
 {
   "run": "bmn-<run-slug>", "estimate": "<first step line's estimate, e.g. ~2 h>",
   "phase": "intake|research|design|split|plan|code|testask|test|fix|report|decision|done|blocked",
+  "scope": "small|normal|system", "scope_why": "<the scout's reason>",
   "integration": "sprint/<run-slug>", "worktree": "<abs path of ../<repo-name>-<run-slug>>", "live": "dev", "dev_base": "<sha of origin/dev when the run started>",
   "tests": {"wanted": null, "cycles": 0, "cycle": 0, "runs": [{"n": 1, "sha": "<sha the test run tested>", "pass": 0, "fail": 0, "branches": []}]},
   "stack": {"kind": "web-app|api|mcp-server|library|cli|mixed", "ui": true, "supabase": false, "vercel": false, "vercel_json": [], "dev_push_deploys": false, "supabase_dev_ref": null, "supabase_main_ref": null},
@@ -302,11 +303,16 @@ prefix is used).
   each dispatch and never stores that path in `bmn.json`, `stack.md` or `lessons.md`: the
   root moves on a plugin update or a resume.
 - Every spawn is announced with the model table (Item | Branch | Model), one row per agent,
-  and the model named explicitly: `model: "opus"` (Opus 5.6) for every agent that does the work.
-  `"sonnet"` (Sonnet 5.6) and `"fable"` (Fable 5.2) run only where models check each other
-  (Jonathan's rule, 2026-12-24): the RESEARCH researchers (their rostered model) and the
-  DESIGN judge vote (one judge each on opus, sonnet and fable). The code review runs on opus.
-  No agent runs on haiku.
+  and the model named explicitly (Jonathan's rule, 2026-12-24, replacing opus for every working
+  agent). `model: "opus"` (Opus 5.6) for judgement: stack-scout, synthesizer, designer,
+  splitter, builder (planner + coder), reviewer, fixer and retro. `model: "sonnet"`
+  (Sonnet 5.6) for testing, merging and docs: tester, merger, db-sync, cleaner, release-prep,
+  and the builder of a story that changes only docs. Models also check each other in RESEARCH
+  (each researcher on its rostered model) and in the DESIGN judge vote (one judge each on
+  opus, sonnet and fable), the only places `"fable"` (Fable 5.2) runs. No agent runs on haiku.
+- **Workers never start agents (Jonathan's rule, 2026-12-24).** Only the orchestrator
+  dispatches. `bmn-worker` has no Agent or Workflow tool, and a skill that suggests helper
+  agents (`/code-review` included) is worked through by the worker itself.
 - Independent agents run in one message, all at once. A story is ready when every one of its
   `deps` is merged or has a planned, stated interface (*Speed rules*); ready stories build in
   parallel, each in `isolation: "worktree"`. Record every harness worktree path and branch
@@ -321,7 +327,7 @@ prefix is used).
 - On Windows every command line that runs a bmn helper sets `PYTHONUTF8=1` and
   `PYTHONIOENCODING=utf-8` on that same line, the merge helper first; after a helper crash,
   read `git log` and the remote before running it again.
-- CODE, FIX, TEST and DB-SYNC agents always run in `isolation: "worktree"`; every other
+- PLAN, CODE, FIX, TEST and DB-SYNC agents always run in `isolation: "worktree"`; every other
   agent works in the run worktree (`{run_worktree}` in the briefs). Each isolated brief opens
   with its own worktree path and "cd there"; the run worktree is read-only to it (no new
   branch, checkout, reset or detach there), and the orchestrator runs `git reflog -3` in the
@@ -428,6 +434,17 @@ prefix is used).
   turn. Never propose or start child sessions (`start_session`) from the loop or a run. When a
   loop or background step acts, say in one plain line what it is doing; never present a side
   task as the main workflow.
+- **Watch with a script, not with Claude (Jonathan's rule, 2026-12-24).** Every tick that wakes
+  Claude re-reads the whole conversation, so no issue watch or open-issues loop runs on a timer
+  (`/loop`, `ScheduleWakeup`, a cron). When a pass ends and the watch goes on, start
+  `python3 ${CLAUDE_PLUGIN_ROOT}/assets/bin/bmn-issue-watch.py --repo <owner>/<repo> --known <n,…> [--held <n,…>] --interval <minutes>`
+  with `run_in_background` and end the turn. `--known` is every open issue already handled,
+  parked, on hold or in a run; `--held` is each one another process holds, looked at again
+  after an hour. It polls GitHub at no model cost and exits only when there is something to
+  take, and that exit wakes the session: exit 0 prints `{"new": [...], "recheck": [...]}`, which
+  starts the pass; exit 1 means GitHub failed three times in a row, which is reported in one
+  line before the script is started again. A recurring trigger that already exists is cancelled
+  once the script is running. Never two watchers on one repo; "stop the loop" stops the script.
 - **Open-issues loop (Jonathan's rules, 2026-11-30 to 2026-12-05).** The loop lists every open
   issue (`gh issue list --state open`, no label filter), then drops only those on hold or
   already built. Any claim about which issues are open comes from a `gh issue list` run in
@@ -437,7 +454,8 @@ prefix is used).
   over an hour), claim it with a comment, plan and code straight on. A run the loop starts has
   step 4 answered: one test → fix → test cycle with a test case for each issue. A tick that
   finds nothing new posts nothing, and an instruction in the loop's first prompt holds for
-  every tick. A pass runs on his interval (e.g. every 10 minutes) or when he asks, only when no
+  every pass. The watch script checks on his interval (e.g. every 10 minutes); a pass runs when it
+  finds something or when he asks, only when no
   pass or bmn run in that repo is still in flight (one that has not reported yet); a new run
   never starts on top of an unfinished one. It takes as many unheld issues as fit one run,
   silently, filling the agent cap with test shards per core while leaving CPU headroom so the
@@ -445,7 +463,7 @@ prefix is used).
   and put the directions to him; never park it as waiting on design. "Complete the open issues"
   is one pass over the issues open now: a recurring loop starts only when he says loop or names
   an interval, and one he did not ask for ends once the current issue is done. When he says to
-  stop the loop (when done or not), cancel the recurring trigger at once so no new pass starts, finish
+  stop the loop (when done or not), cancel the recurring trigger or watch script at once so no new pass starts, finish
   the run in flight through its report, and start nothing after. The same goal sent again
   while a run is in flight starts nothing new (2026-12-09 to 2026-12-18).
 - **Keep the task list live (Jonathan's rule, 2026-10-15).** The app's task list holds one
@@ -456,7 +474,8 @@ prefix is used).
   agent alone or drains while work is ready: every worker return refills to the agent cap at
   once (stories whose deps merged, file-level slices of a lone long story, test shards, the
   next FIX round's early work), and a wave never waits on one coder (2026-12-03 to 2026-12-05). The splitter commits each `story.md` as it lands
-  and that story's planner starts at once (foundation first); coders get file-disjoint slices;
+  and that story's builder starts at once (foundation first); a long story is planned first,
+  then coded by several coders in file-disjoint slices;
   merges go in batches. When the reviewer or any tester returns findings (before run N + 1),
   their fixers start that turn; a slower tester's branch rides with the FIX merger. Idle cores
   during FIX take the next step's CPU work (the build pre-check, re-checks of earlier
@@ -529,7 +548,7 @@ pipeline and drop the repeated work:
   itself, in the background, with the branches deps first, one `--gate` per gate command
   and `--to-dev` only on the step's last merge when `stack.dev_push_deploys` is false. Exit 0:
   record its JSON (`merged`, `reverted`, `dev_merge`, `deleted`, `left`) in `bmn.json` exactly
-  as a merger agent's return. Exit 3: dispatch ONE merger agent (opus) with the merger
+  as a merger agent's return. Exit 3: dispatch ONE merger agent (sonnet) with the merger
   brief, the helper's `needs_agent` (why, the branch, the branches still to merge, the output)
   and what it already merged; the agent finishes the step from there. Exit 2 (refused: the
   run worktree is dirty or on another branch): dispatch the merger agent with the whole step,
@@ -537,7 +556,7 @@ pipeline and drop the repeated work:
   gate.
 - **Up-front time estimate.** The orchestrator's first step line states the story count,
   the waves and a rough wall-clock estimate up to step 4, e.g. "4 stories, 1 wave, ~1.5 h to
-  code". Rough guide: about 20 min each for SPRINT (plus ~15 min for RESEARCH and however
+  code". Rough guide: about 20 min each for SPRINT (plus ~15 min for RESEARCH, none for a small change, and however
   long the design pick takes),
   PLAN, a merge and REPORT; 20–40 min per CODE wave; and, when Jonathan asks for tests,
   30–45 min per test → fix → test cycle (the first a little longer: it writes the plans'
@@ -584,9 +603,14 @@ pipeline and drop the repeated work:
   dispatches up to the cap in one message: the full suite as shards across testers
   (shards × workers ≈ cores), the area testers, and one browser tester per spec group on its
   own ports at the config's workers; never one tester with the whole suite, never a raised
-  `--workers` the project pins. A foreground command is capped at 10 min: size each shard of a
-  serial suite from its last measured time to under 8 min, list the shards in the tester
-  brief, and add the suite's total to the estimate.
+  `--workers` the project pins. List the shards in the tester brief and add the suite's total to
+  the estimate.
+- **No command over 5 minutes (Jonathan's rule, 2026-12-24).** A worker's prompt cache expires
+  after 5 minutes without a model call, and the worker then pays to reload its whole context.
+  Size every shard from its last measured time to under 4 min, and split any longer test run
+  into parts that each finish in under 4 min, still at the pinned worker count. Splitting never
+  drops a test: the parts together cover the full suite. A command that can't be split (a
+  build) runs once, as early as the worker can run it, while its context is small.
 
 ## Learning — every run teaches the next one (3.1.0)
 
@@ -696,22 +720,38 @@ ignored, and the next RETRO retires it.
    still never squashes (*Merge commits only*). The report's *Repo merge settings* section
    shows each old → new value.
 6. Set `design.needed` from the scout: true when `ui_screens` is non-empty (the story adds
-   or changes something a person looks at). Then `phase: research`.
+   or changes something a person looks at). Record the scout's `scope` and `scope_why`. Then `phase: research`, or
+   the small-change path below when `scope` is `small`.
 
-**1b · RESEARCH (fan-out / fan-in; researchers on three different models, synthesizer opus) — Jonathan's rule,
-2026-10-20.** Every run researches the best way to approach the story before anything is
-designed or split, and it adds no question for Jonathan.
-1. **Lenses.** At least 5, never fewer. The defaults: `reuse` (what the repo already has,
+**Small-change path (Jonathan's rule, 2026-12-24).** `scope: small` means all of these hold: one
+story, about 100 changed source lines or fewer in at most 5 files, the place to change is
+already known, no screen to design, no migration or stored-data change, no new dependency or
+vendor, nothing touching sign-in, permissions or secrets, and no public contract broken. Any
+doubt is `normal`. There is no RESEARCH, DESIGN or SPLIT: record one story in `bmn.json` with a
+slug from its intent, state the estimate, set `phase: plan` and dispatch its builder, which
+writes `story.md` itself before the plan. Everything from the merge on is unchanged: the gates,
+the test-cycle question, the review, the report and the release question. A builder that
+finds the change isn't small stops before coding and returns `not_small` with the reason; set
+`scope: normal` and go to `phase: research` (the one time a phase moves back), and its notes
+go to the researchers.
+
+**1b · RESEARCH (fan-out / fan-in; researchers on different models, synthesizer opus) — Jonathan's rules,
+2026-10-20 and 2026-12-24.** Every run except a small change researches the best way to approach
+the story before anything is designed or split, and it adds no question for Jonathan.
+1. **Lenses.** Two researchers for `scope: normal`: `reuse`, which also covers `prior-art`, and
+   `simplest`, which also covers `primary-docs` and `risk`. For `scope: system` (an ENTIRE
+   system) at least 5, one lens each. The lenses: `reuse` (what the repo already has,
    then npm / PyPI before hand-rolling), `prior-art` (GitHub code search for proven
    implementations), `primary-docs` (vendor docs and version-specific behaviour, Context7 when
    available), `simplest` (KISS / YAGNI: the smallest change that fully meets the story) and
    `risk` (security, failure modes, data and migrations, ops: what could go wrong with each
-   approach). For an entire system the orchestrator adds lenses (performance / scale, UX,
+   approach). For an entire system the orchestrator may add lenses (performance / scale, UX,
    maintainability). Record them in `bmn.json.research.lenses`. When Jonathan asks to vet a
    redesign, there is one lens per section or workflow, and the winner is adopted even when
    it means redesigning from scratch (Jonathan's rule, 2026-10-28).
-2. **Roster.** Each lens gets a model, and every one of `opus`, `sonnet` and `fable`
-   runs at least one researcher. Default for the five lenses: `reuse` opus, `prior-art`
+2. **Roster.** Each researcher gets a model, and no roster runs on one model alone. Two
+   researchers: `reuse` opus, `simplest` sonnet. With five or more, every one of `opus`,
+   `sonnet` and `fable` runs at least one researcher. Default for the five lenses: `reuse` opus, `prior-art`
    sonnet, `primary-docs` opus, `simplest` fable, `risk` opus; an added lens runs on opus. Record it in
    `research.roster` (`[{lens, model}]`). Each researcher is an independent stochastic sample:
    same input, no sight of the others, its own lens and its own model.
@@ -737,8 +777,8 @@ designed or split, and it adds no question for Jonathan.
    is false.
 5. **Resume.** A run resumed at `research` dispatches only the lenses without a file in
    `research/`, then the synthesizer; it never redoes a lens that has one.
-6. **Downstream.** The splitter and every planner read `research.md` and follow its
-   recommended approach; a plan that departs from it logs the deviation as an assumption.
+6. **Downstream.** The splitter and every planner read `research.md` (a small change has none)
+   and follow its recommended approach; a plan that departs from it logs the deviation as an assumption.
 
 **1c · DESIGN (UI only; designer agent, opus) — Jonathan's first decision.** Runs before
 SPLIT, so no story, plan or line of code exists yet that a design would have to bend around.
@@ -802,18 +842,33 @@ first (scaffold, config, health route, test harness config, CI gates), then vert
 It returns the story list plus deps and interfaces as JSON. Record it in `bmn.json`, state
 the estimate (*Speed rules*), set `phase: plan`.
 
-### Step 2 · PLAN (`plan`; one agent per story, parallel, opus)
-Planner brief. Each planner follows `research.md`'s recommended approach (a deviation is
+### Step 2 · PLAN (`plan`; one builder per story, parallel, opus, worktree)
+**One agent plans and codes each story (Jonathan's rule, 2026-12-24),** so the code is read
+once. Push the sprint branch first, because builders branch from origin and need the run folder
+there. Then dispatch one **builder** per ready story: the Common preamble once, then the planner
+brief, then the coder brief, in one prompt, with both briefs' lessons. It commits and pushes
+the plan on the story branch, then goes straight on to step 3 without returning. Set
+`phase: code` once the builders are dispatched; a story is `planned` when its plan is on
+`origin/wip/<run-slug>/<slug>`, and a run resumed at `code` re-dispatches only stories not yet
+built, with the coder brief alone when the plan is there.
+
+A builder stops after the plan, pushes it and returns when a pinned interface has to change, a
+dep is `plannable: false` and unmerged, or the plan edits a file an unmerged story creates.
+Relay an interface change to its consumers, and when the story is ready continue that **same**
+builder with `SendMessage` (a fresh coder only if it is gone). Work parked for
+approval (*Issue watch*) and a story sliced across several coders are dispatched with the
+planner brief alone; once ready, the coder brief goes to the same agent, or one per slice.
+
+Planner brief. The builder follows `research.md`'s recommended approach (a deviation is
 logged as an assumption) and writes `<slug>-plan.md` covering files to touch, the
 skill-routed standards it will follow, a **test plan** (unit, integration, and browser checks
 mapped 1:1 to acceptance criteria, with test names and paths: nobody writes or runs these
 until step 5's first test run, and only when Jonathan asks for tests), the interfaces it
 provides to dependent stories, migrations if any, and risks. UI work follows `design.md` and
-`design/*.html`: same tokens, layout, components and copy. Planners commit nothing: the
-orchestrator commits every plan in one commit. Set `phase: code`.
+`design/*.html`: same tokens, layout, components and copy.
 
-### Step 3 · CODE (`code`; one coder per ready story, parallel waves, opus, worktree; then one merger)
-Coder brief. **Code only:** implement the plan, then run `{code_gates}` (lint + type-check).
+### Step 3 · CODE (`code`; the same builder per story, parallel waves, opus, worktree; then one merger)
+Coder brief, in the builder that wrote the plan. **Code only:** implement the plan, then run `{code_gates}` (lint + type-check).
 A coder lints only the files it changed and runs the full type-check; the wave's merge lints
 once, only the files the wave's branches changed, batched (`xargs -n 100`), so N parallel
 coders never lint the repo N times. A lint error in an untouched file or one already failing
@@ -826,7 +881,7 @@ coders never push the sprint branch. Supabase: migration files only, never run a
 database here (not even a local `supabase start`). Every new migration is added to
 `deploy_pending.supabase_migrations`.
 
-When a wave finishes, one **merger** (`bmn-merge.py`, run by the orchestrator; an opus
+When a wave finishes, one **merger** (`bmn-merge.py`, run by the orchestrator; a sonnet
 merger agent only when the helper exits 3 or 2) merges that wave's story branches into the
 sprint branch in the run worktree (*One merge per step*), runs `{code_gates}` once, and
 cleans each one up with
@@ -843,7 +898,7 @@ origin/dev`, there `git merge --no-ff sprint/<run-slug> && git push origin HEAD:
 `stack.dev_push_deploys`, it skips the `dev` merge and step 5 tests the sprint branch.
 Then DB-SYNC, then `phase: testask`.
 
-**DB-SYNC (1 agent, opus, `isolation: "worktree"`; after every merge to `dev` that brought new migrations).**
+**DB-SYNC (1 agent, sonnet, `isolation: "worktree"`; after every merge to `dev` that brought new migrations).**
 Record its worktree and branch in `temp_refs`.
 This runs only when `.claude/bmn.config.json` exists and the merged `dev` has migrations that
 aren't in `supabase_dev_applied`. Run
@@ -909,7 +964,7 @@ branch, and only then starts the full suite. Run 1's message also dispatches the
 testers' exact shards and env, plus the touched e2e specs, saved to the run folder as
 `baseline-failures.txt`, which every tester diffs against.
 
-**Testers** (1 per test surface, parallel, opus, each in `isolation: "worktree"`; record
+**Testers** (1 per test surface, parallel, sonnet, each in `isolation: "worktree"`; record
 each worktree and branch in `temp_refs`). Tester brief, run against that sha, `{run_n}` = k:
 - **Run 1 writes the tests first.** The coders wrote none, so each tester writes every test
   its surface owns from every story's test plan (`<slug>-plan.md`), one or more per
@@ -935,7 +990,7 @@ Failures go into each story's `validation/<branch>.md`, never the shared `valida
 its branches in `tests.runs[k-1]`.
 
 **Reviewer** (run 1 only; 1, opus; a large run may split by area across parallel reviewers
-in the same message). Reviewer brief. Run `/code-review` at `high` on the whole run's diff,
+in the same message). Reviewer brief. It works alone and starts no helper agents. Run `/code-review` at `high` on the whole run's diff,
 `git diff {dev_base}...{test_sha}` (run 1's sha), plus the routed python-library-quality
 lenses (security, API design, untrusted content, destructive operations, external behavior,
 heavy dependencies) that match it, and for TypeScript `nextjs-fullstack-standards` (when the
@@ -1013,7 +1068,7 @@ learned* section, and commits all three on the sprint branch, so CLEANUP lands t
 with the report. Record its commit sha in `lessons.retro`. A RETRO that fails is recorded as
 an assumption and the step goes on: learning never holds up the report.
 
-**CLEANUP (still `report`; 1 agent, opus) — mandatory, never skipped.** Cleaner brief. It
+**CLEANUP (still `report`; 1 agent, sonnet) — mandatory, never skipped.** Cleaner brief. It
 first merges the sprint branch (the report, plus the last test run's branches: evidence, and
 the tests run 1 wrote when no fix round followed it) into `dev` without re-running gates,
 then sweeps. It runs the helper (*Cleanup is a step*) with `--repo <main checkout>`, which

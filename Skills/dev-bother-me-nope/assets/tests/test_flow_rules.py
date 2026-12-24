@@ -894,20 +894,76 @@ def test_research_runs_three_models_and_scores_cross_model_agreement():
 
 def test_researcher_and_synthesizer_briefs_exist_with_model_heading():
     titles = h.headings(h.read(BRIEFS), 2)
-    assert "researcher (opus/sonnet/fable, ≥5 per run, parallel)" in titles
+    assert "researcher (opus/sonnet/fable, 2 per run, ≥5 for an entire system, parallel)" in titles
     assert "synthesizer (opus, one per run)" in titles
 
 
-def test_opus_does_the_work_and_other_models_only_cross_check():
-    """Jonathan's rule, 2026-12-24: sonnet and fable run only where models check each other."""
-    assert "\nmodel: claude-opus-5-6\n" in h.read(WORKER).split("---")[1]
-    for title in h.headings(h.read(BRIEFS), 2):
-        if "(" in title and not title.startswith("researcher"):
-            assert "sonnet" not in title and "fable" not in title, title
-    assert any(t.startswith("reviewer (opus") for t in h.headings(h.read(BRIEFS), 2))
-    skill = " ".join(h.read(SKILL).split())
+SONNET_BRIEFS = ("tester", "merger", "db-sync", "cleaner", "release-prep")
+
+
+def test_opus_judges_and_sonnet_tests_merges_and_does_docs():
+    """Jonathan's rule, 2026-12-24: sonnet for testing, merging and docs; opus for the rest."""
+    front = h.read(WORKER).split("---")[1]
+    assert "\nmodel: claude-opus-5-6\n" in front
+    titles = {t.split(" (")[0]: t for t in h.headings(h.read(BRIEFS), 2) if "(" in t}
+    for name in BRIEF_NAMES:
+        if name != "researcher":
+            model = "sonnet" if name in SONNET_BRIEFS else "opus"
+            assert titles[name].startswith(f"{name} ({model}"), titles[name]
+    skill = _flat(_skill())
     assert "one judge each on opus, sonnet and fable" in skill
     assert "No agent runs on haiku" in skill
+
+
+def test_workers_and_reviewers_start_no_agents():
+    assert "\ndisallowedTools: Agent, Workflow\n" in h.read(WORKER).split("---")[1]
+    _assert_has(_brief("reviewer"), "Work alone: start no helper, finder or verifier agents.")
+    _assert_has(_skill_section("Orchestrator discipline"), "**Workers never start agents")
+
+
+def test_one_builder_plans_and_codes_each_story():
+    _assert_has(
+        _skill_section("Step 2 · PLAN"),
+        "**One agent plans and codes each story",
+        "goes straight on to step 3 without returning",
+        "continue that **same** builder with `SendMessage`",
+    )
+    _assert_has(_brief("planner"), "Commit the plan on {story_branch} and push it before any code.")
+    assert "Commit nothing" not in _brief("planner")
+    _assert_has(_brief("coder"), "if you wrote the plan there")
+
+
+def test_small_change_skips_research_but_not_the_checks():
+    _assert_has(
+        _skill_section("Step 1 · SPRINT"),
+        "**Small-change path",
+        "Any doubt is `normal`.",
+        "There is no RESEARCH, DESIGN or SPLIT",
+        "the test-cycle question, the review, the report and the release question",
+        "returns `not_small`",
+    )
+    assert _bmn_json_schema()["scope"] == "small|normal|system"
+    _assert_has(_brief("stack-scout"), "{kind, scope, scope_why, ui,")
+
+
+def test_no_command_outlives_the_prompt_cache():
+    _assert_has(
+        _skill_section("Speed rules"),
+        "**No command over 5 minutes",
+        "Splitting never drops a test",
+    )
+    preamble = h.code_blocks(h.section(h.read(BRIEFS), "Common preamble"))[0][1]
+    _assert_has(preamble, "No command runs over 4 minutes", "together cover every test")
+    assert "under 8 min" not in _skill()
+
+
+def test_issue_watch_waits_in_a_script():
+    _assert_has(
+        _skill_section("Orchestrator discipline"),
+        "**Watch with a script, not with Claude",
+        "assets/bin/bmn-issue-watch.py --repo <owner>/<repo>",
+        "Never two watchers on one repo",
+    )
 
 
 def test_bmn_json_schema_has_research_and_phase():
