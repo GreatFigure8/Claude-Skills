@@ -849,22 +849,23 @@ def test_speed_on_request_messages_in_flight_agents():
 # --- plugin.json ---------------------------------------------------------------------------
 
 
-def test_plugin_description_names_the_seven_steps_and_the_release():
-    description = json.loads(h.read(PLUGIN_JSON))["description"]
-    _assert_has(
-        description,
-        "Seven-step build pipeline",
-        "3 code only",
-        "no test is written or run while coding, only lint and the type-check",
-        "4 once all coding is done ask Jonathan whether to run a test cycle and, on yes, how "
-        "many test, fix, test cycles he wants (he enters a number)",
-        "5 run exactly that many cycles",
-        "whatever the last test run still finds is reported, never fixed",
-        "7 Jonathan decides: release?",
-        "dev fast-forwarded so dev and main are the same commit",
-        "The design pick, the test cycles and the release decision are the only questions.",
-        "the full suite and the build run only in the test runs",
-    )
+def test_plugin_description_is_a_short_summary_then_release_notes_newest_first():
+    plugin = json.loads(h.read(PLUGIN_JSON))
+    summary, heading, notes = plugin["description"].split("\n\n")
+    assert len(summary) <= 300
+    assert heading == "Release notes"
+    lines = [
+        re.fullmatch(r"(\d+)\.(\d+)\.(\d+) \(\d{4}-\d\d-\d\d\): \S.*", line)
+        for line in notes.splitlines()
+    ]
+    assert all(lines)
+    versions = [tuple(map(int, line.groups())) for line in lines]
+    assert versions == sorted(set(versions), reverse=True)
+    assert ".".join(map(str, versions[0])) == plugin["version"]
+    marketplace = json.loads(h.read(h.PLUGIN.parents[1] / ".claude-plugin" / "marketplace.json"))
+    entry = next(p for p in marketplace["plugins"] if p["name"] == plugin["name"])
+    assert entry["description"] == plugin["description"]
+    assert entry["version"] == plugin["version"]
 
 
 # --- RESEARCH step (3.3.0): multi-model fan-out / fan-in -------------------------------------
