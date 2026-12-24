@@ -20,7 +20,10 @@
    its own `Skills/dev-bother-me-nope/.claude-plugin/`; every other entry has no `plugin.json` — the
    marketplace entry is the manifest (`source: <skill dir>`, `strict: false`, `skills: ["./"]`,
    plus a `category` for its type). A new skill folder needs its own entry there, or it won't
-   appear. Do not add symlinks into `~/.claude/skills` for skills in this repo — that loads
+   appear. `bmn-nextjs` is the exception in layout: its source is dev-bother-me-nope's
+   `skills/dev-bother-me-nope/references/` folder, so both plugins share one copy of the Next.js
+   standard. A change to `nextjs.md` or `nextjs/*.md` there needs a version bump in both entries.
+   Do not add symlinks into `~/.claude/skills` for skills in this repo — that loads
    them twice.
    The marketplace is registered from GitHub (`claude plugin marketplace list` shows
    `Source: Git (https://github.com/GreatFigure8/Claude-Skills.git)`) and follows `main`, so

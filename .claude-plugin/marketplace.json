@@ -15,6 +15,29 @@
       "category": "dev-workflow"
     },
     {
+      "name": "bmn-nextjs",
+      "description": "The Next.js + TypeScript standard dev-bother-me-nope builds with, for any session without a bmn run: /bmn-nextjs for the whole standard, or one topic with bmn-nextjs-typescript, -routing, -caching, -data, -api, -streaming, -security, -performance or -testing.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "dev-workflow",
+      "source": "./Skills/dev-bother-me-nope/skills/dev-bother-me-nope/references",
+      "strict": false,
+      "skills": [
+        "./bmn-nextjs",
+        "./bmn-nextjs-typescript",
+        "./bmn-nextjs-routing",
+        "./bmn-nextjs-caching",
+        "./bmn-nextjs-data",
+        "./bmn-nextjs-api",
+        "./bmn-nextjs-streaming",
+        "./bmn-nextjs-security",
+        "./bmn-nextjs-performance",
+        "./bmn-nextjs-testing"
+      ]
+    },
+    {
       "name": "groom-issues",
       "description": "Groom every open AIX-GreenLight GitHub issue one at a time — Include / Not now / Close — then hand the included ones to one dev-bother-me-nope run and close them when it ships.",
       "version": "1.0.0",
