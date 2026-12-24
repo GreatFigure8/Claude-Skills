@@ -555,7 +555,7 @@ def test_report_template_has_what_i_learned():
 
 def test_plugin_json_version():
     data = json.loads(h.read(PLUGIN_JSON))
-    assert data["version"] == "3.5.1"
+    assert data["version"] == "3.6.0"
 
 
 # --- TEACH: the second skill ------------------------------------------------------------

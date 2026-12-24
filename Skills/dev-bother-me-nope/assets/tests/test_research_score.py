@@ -156,9 +156,22 @@ def good():
     return clusters(approach("a1", vote("reuse", 5)))
 
 
-def test_fewer_than_five_researchers_is_refused(tmp_path):
-    data = clusters(approach("a1", vote("reuse", 5)), researchers=ROSTER[:4])
-    fails(tmp_path, data, "at least 5 researchers")
+def test_fewer_than_two_researchers_is_refused(tmp_path):
+    data = clusters(approach("a1", vote("reuse", 5)), researchers=ROSTER[:1])
+    fails(tmp_path, data, "at least 2 researchers")
+
+
+def test_two_researchers_on_two_models_are_scored(tmp_path):
+    pair = [{"name": "reuse", "model": "opus"}, {"name": "simplest", "model": "sonnet"}]
+    shared = approach("a1", vote("reuse", 6), vote("simplest", 6))
+    out = ok(tmp_path, clusters(shared, approach("a2", vote("reuse", 8)), researchers=pair))
+    assert out["winner"] == "a1"
+    assert out["ranked"][0]["model_agreement"] == 1.0
+
+
+def test_two_researchers_on_one_model_are_refused(tmp_path):
+    pair = [{"name": "reuse", "model": "opus"}, {"name": "simplest", "model": "opus"}]
+    fails(tmp_path, clusters(approach("a1", vote("reuse", 5)), researchers=pair), "two different models")
 
 
 def test_a_roster_missing_a_model_is_refused(tmp_path):

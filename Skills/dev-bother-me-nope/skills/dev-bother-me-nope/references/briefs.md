@@ -4,7 +4,7 @@ Fill every `{placeholder}`; paste the **Common preamble** at the top of every br
 From `bmn.json`: `{integration}` = the sprint branch `sprint/<run-slug>` (or a pre-2.0.0
 run's `<type>/<run-slug>`), `{run_worktree}` = `worktree`, `{dev_base}` = `dev_base`,
 `{run_slug}` = `run` without `bmn-`, `{dev_worktree}` = `../<repo-name>-<run-slug>-dev`,
-`{repo_path}` = the main checkout. RESEARCH: `{lens}` / `{model}` = the researcher's lens and rostered model, `{lenses}` =
+`{repo_path}` = the main checkout. RESEARCH: `{lens}` / `{model}` = the researcher's lens and rostered model, `{lens_scope}` = the lens descriptions it covers, `{lenses}` =
 `research.roster`. Step 5: `{run_n}` = the test run's number, `{cycle}` /
 `{cycles}` = `tests.cycle` / `tests.cycles`, `{test_sha}` = that test run's
 `tests.runs[].sha` (for the reviewer, run 1's; for the release preflight, the last run's, or
@@ -33,13 +33,15 @@ conclusions, not file dumps.
 
 | Step | Briefs |
 | --- | --- |
-| 1 SPRINT | stack-scout, researcher (≥5, three models, one message), synthesizer, designer, splitter |
+| 1 SPRINT | stack-scout, researcher (2; ≥5 for an entire system; one message), synthesizer, designer, splitter (small change: stack-scout only) |
 | 2 PLAN | planner |
 | 3 CODE | coder, merger, db-sync |
 | 4 TEST? | none: Jonathan answers |
 | 5 TEST × N | tester, reviewer (run 1, same message), fixer, merger, db-sync |
 | 6 REPORT | retro, cleaner |
 | 7 RELEASE | release-prep (preflight, commit, verify) |
+
+The planner and coder briefs go to one **builder** per story, in one prompt (SKILL.md, *Step 2*).
 
 ## Common preamble
 
@@ -51,6 +53,7 @@ Run folder: docs/sprints/{run}/. Stack: see docs/sprints/{run}/stack.md.
 Rules — no exceptions:
 - Do not talk. Silent between tool calls — no narration, no progress updates, never
   address Jonathan. Your only output is the return the brief asks for.
+- Never start an agent or a workflow, even when a skill says to: do that part yourself.
 - Never ask a question. Decide, record the decision under "Assumptions" in the file you own,
   continue.
 - NEVER deploy to Vercel (dev included): no vercel deploy/--prod/--target/promote, no push to
@@ -90,6 +93,10 @@ Rules — no exceptions:
 - Run every test, build and server command in the foreground with a timeout, never in the
   background; browser specs run once plus one re-run of the failures; stop every process you
   started.
+- No command runs over 4 minutes: your prompt cache expires after 5 idle minutes and your whole
+  context is paid for again. Split a longer test run into parts (by shard or by file) that each
+  finish in under 4 minutes and together cover every test; never drop one. A build that can't
+  be split runs once, as early as you can run it.
 - Before you return, delete what you made beyond your commits (scratch copies, coverage/,
   test-results/, .next/) and unstage every path that isn't yours.
 - Windows: run test commands from Git Bash with bash and grep on PATH (`command -v bash grep`
@@ -125,6 +132,11 @@ Supabase refs: find the dev and main project refs (supabase/.temp/project-ref, .
 .env.development / .env.production SUPABASE_URL = https://<ref>.supabase.co, README/docs).
 Report supabase_dev_ref / supabase_main_ref only when the evidence labels each one
 unambiguously; else null. Cite evidence. Never print keys or passwords.
+Scope: "small" only when ALL hold: one story; about 100 changed source lines or fewer in at
+most 5 files; you can name the place to change (file:line); ui_screens is []; no migration or
+stored-data change; no new dependency or vendor; nothing touching sign-in, permissions or
+secrets; no public contract broken. "system" when the story asks for an entire system. Else, and
+on any doubt, "normal". Give the reason in scope_why.
 UI screens: list every screen, page or view the story adds or changes that a person looks at
 (name + one line on what it shows); [] if the story touches no UI. Note the repo's existing
 UI conventions (component library, Tailwind theme / CSS tokens, fonts) with file paths.
@@ -149,7 +161,7 @@ pinned_workers and use that. For a Next.js 16 repo gates.types starts with `npx 
 brief that type-checks a fresh worktree runs it. Before writing a --coverage gate, run `require.resolve('@vitest/coverage-v8')`
 (or the runner's coverage provider) in the run worktree; if it fails, gates.test has no
 --coverage and says "coverage unmeasured, no scratch install".
-Write nothing. Return JSON: {kind, ui, ui_screens[{name, purpose}], ui_conventions, supabase, vercel, llm, dev_push_deploys,
+Write nothing. Return JSON: {kind, scope, scope_why, ui, ui_screens[{name, purpose}], ui_conventions, supabase, vercel, llm, dev_push_deploys,
 dev_push_deploys_evidence, vercel_json[], supabase_dev_ref, supabase_main_ref, ref_evidence,
 routed_build_skills[],
 routed_review_lenses[], routed_references[], test_surfaces[], gates{lint,types,related,test,build}, pinned_workers, has_dev_branch,
@@ -161,10 +173,12 @@ is the full suite and gates.build the build, which run only in step 5's test run
 and gates.types are all a coder runs.
 ```
 
-## researcher (opus/sonnet/fable, ≥5 per run, parallel)
+## researcher (opus/sonnet/fable, 2 per run, ≥5 for an entire system, parallel)
 
-One per lens, all dispatched in ONE message, each on the model the roster gives it
-(`{model}`; every one of opus, sonnet and fable runs at least once). `{lens}` is one of: `reuse` (what the repo
+All dispatched in ONE message, each on the model the roster gives it (`{model}`). Normal work
+has two: `{lens}` = `reuse` (its brief says "reuse and prior-art") on opus and `simplest`
+("simplest, primary-docs and risk") on sonnet. An entire system has one per lens, at least 5,
+and every one of opus, sonnet and fable runs at least once. A small change has none. The lenses: `reuse` (what the repo
 already has, then npm / PyPI before hand-rolling), `prior-art` (GitHub code search,
 `gh search code` / `gh search repos`, for proven implementations), `primary-docs` (vendor and
 primary docs, version-specific behaviour; Context7 when the session has it), `simplest`
@@ -174,7 +188,7 @@ orchestrator added for an entire system (performance / scale, UX, maintainabilit
 
 ```
 Lens: {lens}. Model: {model}. Read docs/sprints/{run}/input.md and stack.md. Research the best way to approach
-the story through this lens only, and think it through alone: you never see another
+the story through this lens only (what it covers: {lens_scope}), and think it through alone: you never see another
 researcher's work. Code is read-only; web search and `gh` are allowed. Propose up to 3
 approaches. Each: {name, summary, how (≤5 lines), merit 0–10, confidence 0–1,
 evidence[] (links or file:line), risks[]}. Merit is how well it meets the story; confidence is
@@ -324,9 +338,18 @@ Return JSON: [{slug, title, deps[], interfaces[{dep, contract, plannable}], brea
 assumptions[].
 ```
 
-## planner (opus, one per story)
+## planner (opus, one per story; the first half of the builder)
+
+The planner and coder briefs go to ONE agent in one prompt (SKILL.md, *Step 2*), planner first,
+in `isolation: "worktree"`. Sent alone, the planner brief ends at the pushed plan. For a small
+change add: `Scope is small: first write docs/sprints/{run}/{slug}/story.md from input.md
+(Title, Context, numbered testable acceptance criteria tagged [unit]/[integration]/[api]/[mcp],
+Out of scope, Assumptions). There is no research.md. If the change turns out not to be small
+({scope_why}), stop before coding and return not_small with the reason.`
 
 ```
+Work in your isolated worktree on {story_branch} (wip/{run_slug}/{slug}), cut from
+origin/{integration} (fetch first).
 Story: docs/sprints/{run}/{slug}/story.md. Load {routed_skills} first and follow them.
 TypeScript/Next.js story: also read
 ${CLAUDE_PLUGIN_ROOT}/skills/dev-bother-me-nope/references/nextjs.md and the topic files its
@@ -406,24 +429,29 @@ faults are transient).
 Before writing a list of ids, a setting key, a role list or a default, grep for the module
 CLAUDE.md names as its single list and build every enum and schema from it
 (`LIST.map(t => t.id)`), never a second literal.
-A plan that edits a file another story creates says so, and the story goes in a later wave.
+A plan that edits a file another story creates says so, and the story goes in a later wave: stop
+after the plan.
 When a slice makes code call a new export of a module, or adds a bind, field or reply that
 existing tests assert, grep the tests (vi.mock('<module>') factories, allow-lists, old
 messages) and list each test edit in the test plan, so test run 1 makes it. A changed
 signature, payload type, removed export or return shape also breaks type-only fixtures and
 vi.mock factories or stubs: list those files under Files, because the coder updates them in
 the same slice so the type-check gate stays green.
-If you change an interface the splitter pinned, write the change into the consumer's
-story.md Deps and return it as a deviation.
-Commit nothing: the orchestrator commits every plan in one commit. Return: plan path, file count, test count, deploy_pending[],
+If an interface the splitter pinned has to change, write the change into the consumer's
+story.md Deps, stop after the plan and return it as a deviation, so the consumers hear first.
+Commit the plan on {story_branch} and push it before any code. Then go straight on to the coder
+brief when your prompt has it, reusing what you read here instead of reading it again. When you
+stop after the plan (no coder brief, a pinned interface changed, a dep that is
+`plannable: false` and unmerged, a file an unmerged story creates), say why. Return: plan path, file count, test count, deploy_pending[],
 interfaces[{consumer, contract, plannable}].
 ```
 
-## coder (opus, one per story, isolation: worktree)
+## coder (opus, one per story, isolation: worktree; the second half of the builder)
 
 ```
-Implement docs/sprints/{run}/{slug}/{slug}-plan.md. In your isolated worktree, branch
-{story_branch} (wip/{run_slug}/{slug}) from origin/{integration} (fetch first).
+Implement docs/sprints/{run}/{slug}/{slug}-plan.md. In your isolated worktree, stay on
+{story_branch} (wip/{run_slug}/{slug}) if you wrote the plan there; else check it out from origin,
+or branch it from origin/{integration} when it doesn't exist (fetch first).
 CODE ONLY. Write no tests and run no tests: no TDD, no unit, related or full suite, no
 browser, no build, no local database. The plan's test plan is not yours: step 5's first test
 run writes and runs it, and only when Jonathan asks for tests.
@@ -443,7 +471,8 @@ handling.
 TypeScript/Next.js story: follow the rule ids the plan lists from
 ${CLAUDE_PLUGIN_ROOT}/skills/dev-bother-me-nope/references/nextjs.md and its topic files.
 Deps not merged into {integration} yet: build against the contract in the dep's plan
-(Interfaces provided); never write the dep's code yourself. The merger merges deps first.
+(Interfaces provided; `git show origin/wip/{run_slug}/<dep>:docs/sprints/{run}/<dep>/<dep>-plan.md`,
+or the pin in your story.md Deps until it is pushed); never write the dep's code yourself. The merger merges deps first.
 Run the code gates: {code_gates} (lint + type-check, nothing else). Both clean before you
 finish. Lint only the files you changed (pass them to the lint command in place of its path)
 and run the full type-check; the wave's merge lints only the changed files, once.
@@ -458,7 +487,7 @@ merger merges it. Return: commits, files changed, gate results, new migrations/e
 anything skipped and why.
 ```
 
-## merger (opus; one per step — the end of each CODE wave and of each step-5 FIX)
+## merger (sonnet; one per step — the end of each CODE wave and of each step-5 FIX)
 
 The orchestrator runs `bmn-merge.py` first (SKILL.md, *One merge per step*). This agent is
 dispatched only when that helper exits 3 (a conflict, a gate that stays red, a file that
@@ -543,6 +572,8 @@ Review the code the run implemented: `git diff {dev_base}...{test_sha}` (read it
 first) and every docs/sprints/{run}/*/story.md. Test run 1 is running beside you and is
 writing the plans' tests now (the coders wrote none); don't wait for it.
 Run /code-review at high effort, never max or ultra, whatever the session's effort setting.
+Work alone: start no helper, finder or verifier agents. Where the skill would hand an angle to
+an agent, work through that angle yourself, so nothing is left unreviewed.
 Then apply these lenses via the Skill tool: {review_lenses} (add nextjs-fullstack-standards
 for any TypeScript in the diff, when the session has it). For TypeScript/Next.js code also read
 ${CLAUDE_PLUGIN_ROOT}/skills/dev-bother-me-nope/references/nextjs.md and the topic files it
@@ -566,7 +597,7 @@ Read-only on code. Return JSON: {area, critical:n, high:n, medium:n, low:n,
 findings:[{id, sev, file, line, owner, summary}]}.
 ```
 
-## fixer (step 5 FIX rounds; opus; one per owning story)
+## fixer (opus; step 5 FIX rounds; one per owning story)
 
 ```
 FIX {cycle} of {cycles}. Fix these for {owner} (a story slug, or "run"): {findings} (the
@@ -608,7 +639,7 @@ id → fixed (test name) / test fixed (why) / not-reproducible (evidence) / bloc
 Return that list plus the names of your reproducing tests (the next test run re-runs them).
 ```
 
-## tester (opus, one per surface)
+## tester (sonnet, one per surface)
 
 ```
 Surface: {surface}, test run {run_n} of step 5 (Jonathan asked for {cycles} test → fix →
@@ -657,7 +688,8 @@ run adds no tests. No test run fixes anything.
 A test with a dated fixture ('future', 'expired', 'in force') pins the clock the code reads
 (deps.now, vi.setSystemTime, a patched utc_now); never a hard-coded calendar date compared
 against the real clock. When you split your shard, run the sub-shards in parallel, never one
-after another.
+after another, within stack.md's worker count; when they don't all fit, run them as separate
+commands, each under 4 minutes.
 Write only inside your own worktree: absolute paths for every redirect, log and scratch file,
 never a relative path after a cd, never anything under {repo_path} or its .claude/worktrees.
 A command stopped by its own timeout is written "cut at <N>s, not a result", never a hang,
@@ -679,7 +711,7 @@ Return JSON: {surface, pass:n, fail:n, failures:[{slug, criterion, error, repro}
 branch}.
 ```
 
-## db-sync (opus)
+## db-sync (sonnet)
 
 ```
 Apply dev's new Supabase migrations to the DEV project ONLY (ref {dev_ref}; main is
@@ -732,7 +764,7 @@ Return JSON: {new[{id, rule}], hits[ids], revised[ids], retired[ids], feedback_l
 check, exported, commit_sha|null}.
 ```
 
-## cleaner (opus, one per run — step 6 CLEANUP)
+## cleaner (sonnet, one per run — step 6 CLEANUP)
 
 ```
 Clean up run {run}. Touch ONLY these, recorded in bmn.json: sprint branch {integration}, run
@@ -786,7 +818,7 @@ Commit title: `chore(bmn): record git cleanup for {run_slug}`.
 Return JSON: {deleted[], left[{ref, why}], commit_sha, pushed_to}.
 ```
 
-## release-prep (opus; step 7 RELEASE only, after Jonathan said yes)
+## release-prep (sonnet; step 7 RELEASE only, after Jonathan said yes)
 
 ```
 Release v{version} of run {run}. Mode: {mode} (preflight | commit | verify). Release profile:

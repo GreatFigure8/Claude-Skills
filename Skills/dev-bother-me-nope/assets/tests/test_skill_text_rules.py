@@ -207,7 +207,7 @@ def _bmn_json_schema():
 
 def test_plugin_json_is_version_3_3_4():
     data = json.loads(_read(PLUGIN_JSON))
-    assert data["version"] == "3.5.1"
+    assert data["version"] == "3.6.0"
 
 
 # --- AC2, AC3: the never-squash section -------------------------------------------

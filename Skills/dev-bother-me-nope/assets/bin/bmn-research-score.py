@@ -2,8 +2,9 @@
 """bmn-research-score.py — scores the approaches the RESEARCH step's researchers voted for.
 
 Purpose:
-  The RESEARCH step fans out N >= 5 independent researchers, each on its own lens and its own
-  model (opus, sonnet, fable; every model runs at least once). The synthesizer clusters
+  The RESEARCH step fans out N independent researchers (2 on normal work, 5 or more for an
+  entire system), each on its own lens and its own model (opus, sonnet, fable; at least two
+  models, and all three when N >= 5). The synthesizer clusters
   their equivalent approaches into canonical ids and writes research/clusters.json. This helper
   turns that file into a ranking in which consensus adds weight, and agreement reached by
   DIFFERENT models adds more than agreement within one model, so the winner is a formula.
@@ -20,9 +21,9 @@ Contract:
   model_agreement, then merit, then id.
   stdout {"ranked": [{id, name, supporters, models, merit, consensus, model_agreement, score}],
           "winner": "<id>"}.
-  Exit 2 with one message on stderr (stdout empty) for: unreadable or invalid JSON, fewer than 5
+  Exit 2 with one message on stderr (stdout empty) for: unreadable or invalid JSON, fewer than 2
   researchers, a researcher without a name, duplicate names, a model that is not one of the
-  three, a roster missing one of the three models, no approaches, an approach with no votes, a
+  three, a roster on one model only, a roster of 5 or more missing one of the three models, no approaches, an approach with no votes, a
   vote from an unknown researcher, a researcher voting twice on one approach, merit outside
   0-10, confidence outside 0-1, weights that are not three numbers in 0-1 summing to 1.
 
@@ -38,7 +39,8 @@ import json
 import sys
 from pathlib import Path
 
-MIN_RESEARCHERS = 5
+MIN_RESEARCHERS = 2
+ALL_MODELS_FROM = 5  # from this many researchers on, every model runs at least once
 MODELS = ("opus", "sonnet", "fable")
 W_MERIT = 0.5
 W_CONSENSUS = 0.3
@@ -86,8 +88,10 @@ def check_researchers(data: dict) -> dict:
         models[name] = model
     if len(models) < MIN_RESEARCHERS:
         raise ScoreError(f"need at least {MIN_RESEARCHERS} researchers, got {len(models)}")
+    if len(set(models.values())) < 2:
+        raise ScoreError("roster must run at least two different models")
     missing = [m for m in MODELS if m not in models.values()]
-    if missing:
+    if missing and len(models) >= ALL_MODELS_FROM:
         raise ScoreError(f"roster must run every model at least once; missing {missing}")
     return models
 
