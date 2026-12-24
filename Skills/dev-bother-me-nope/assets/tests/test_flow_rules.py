@@ -883,9 +883,9 @@ def test_research_step_sits_between_intake_and_design_and_is_numbered():
     assert "Then `phase: research`" in sprint.split("**1b · RESEARCH")[0]
 
 
-def test_research_runs_four_models_and_scores_cross_model_agreement():
+def test_research_runs_three_models_and_scores_cross_model_agreement():
     text = " ".join(_research().split())
-    for needle in ("every one of `haiku`, `sonnet`, `opus` and `fable`", "ONE message",
+    for needle in ("every one of `opus`, `sonnet` and `fable`", "ONE message",
                    "bmn-research-score.py", "model agreement",
                    "stronger evidence than agreement within one model", "research.roster"):
         assert needle in text, needle
@@ -893,8 +893,20 @@ def test_research_runs_four_models_and_scores_cross_model_agreement():
 
 def test_researcher_and_synthesizer_briefs_exist_with_model_heading():
     titles = h.headings(h.read(BRIEFS), 2)
-    assert "researcher (haiku/sonnet/opus/fable, ≥5 per run, parallel)" in titles
+    assert "researcher (opus/sonnet/fable, ≥5 per run, parallel)" in titles
     assert "synthesizer (opus, one per run)" in titles
+
+
+def test_opus_does_the_work_and_other_models_only_cross_check():
+    """Jonathan's rule, 2026-12-24: sonnet and fable run only where models check each other."""
+    assert "\nmodel: claude-opus-5-6\n" in h.read(WORKER).split("---")[1]
+    for title in h.headings(h.read(BRIEFS), 2):
+        if "(" in title and not title.startswith("researcher"):
+            assert "sonnet" not in title and "fable" not in title, title
+    assert any(t.startswith("reviewer (opus") for t in h.headings(h.read(BRIEFS), 2))
+    skill = " ".join(h.read(SKILL).split())
+    assert "one judge each on opus, sonnet and fable" in skill
+    assert "No agent runs on haiku" in skill
 
 
 def test_bmn_json_schema_has_research_and_phase():

@@ -8,7 +8,7 @@ description: Jonathan's seven-step build pipeline — one long free-form story i
 One long story in. Seven steps:
 
 ```
-1 SPRINT    intake → RESEARCH (≥5 haiku/sonnet/opus/fable → opus) → DESIGN (UI only: Jonathan picks) → split into stories     [manual: design pick]
+1 SPRINT    intake → RESEARCH (≥5 opus/sonnet/fable → opus) → DESIGN (UI only: Jonathan picks) → split into stories     [manual: design pick]
 2 PLAN      one plan per story, its test plan included
 3 CODE      code only, no tests → merge into the sprint branch → merge to dev
 4 TEST?     Jonathan: test cycles? no → 6 · yes → how many (N)                  [manual: test cycles]
@@ -302,10 +302,11 @@ prefix is used).
   each dispatch and never stores that path in `bmn.json`, `stack.md` or `lessons.md`: the
   root moves on a plugin update or a resume.
 - Every spawn is announced with the model table (Item | Branch | Model), one row per agent,
-  and the model named explicitly: the RESEARCH researchers' rostered model (`haiku`, `sonnet`,
-  `opus` or `fable`, at least one of each) and `model: "opus"` for the RESEARCH synthesizer, DESIGN, SPLIT, PLAN, the reviewer,
-  RETRO and any FIX item whose root cause is unclear; `model: "sonnet"` for CODE, TEST, merges,
-  mechanical fixes, DB-SYNC, CLEANUP and release-prep.
+  and the model named explicitly: `model: "opus"` (Opus 5.6) for every agent that does the work.
+  `"sonnet"` (Sonnet 5.6) and `"fable"` (Fable 5.2) run only where models check each other
+  (Jonathan's rule, 2026-12-24): the RESEARCH researchers (their rostered model) and the
+  DESIGN judge vote (one judge each on opus, sonnet and fable). The code review runs on opus.
+  No agent runs on haiku.
 - Independent agents run in one message, all at once. A story is ready when every one of its
   `deps` is merged or has a planned, stated interface (*Speed rules*); ready stories build in
   parallel, each in `isolation: "worktree"`. Record every harness worktree path and branch
@@ -528,7 +529,7 @@ pipeline and drop the repeated work:
   itself, in the background, with the branches deps first, one `--gate` per gate command
   and `--to-dev` only on the step's last merge when `stack.dev_push_deploys` is false. Exit 0:
   record its JSON (`merged`, `reverted`, `dev_merge`, `deleted`, `left`) in `bmn.json` exactly
-  as a merger agent's return. Exit 3: dispatch ONE merger agent (sonnet) with the merger
+  as a merger agent's return. Exit 3: dispatch ONE merger agent (opus) with the merger
   brief, the helper's `needs_agent` (why, the branch, the branches still to merge, the output)
   and what it already merged; the agent finishes the step from there. Exit 2 (refused: the
   run worktree is dirty or on another branch): dispatch the merger agent with the whole step,
@@ -648,7 +649,7 @@ ignored, and the next RETRO retires it.
    file exists.
 3. Run `python3 ${CLAUDE_PLUGIN_ROOT}/assets/bin/bmn-cores.py` and keep its JSON for
    `{cores}` (*Use every processor*).
-   Dispatch one **stack-scout** (sonnet) with the brief in briefs.md. It returns the stack
+   Dispatch one **stack-scout** (opus) with the brief in briefs.md. It returns the stack
    classification, the routing and the **release profile** (how this repo ships a new
    version). For a TypeScript / Next.js repo the routing also names
    [references/nextjs.md](references/nextjs.md), the plugin's dated Next.js + TypeScript
@@ -697,7 +698,7 @@ ignored, and the next RETRO retires it.
 6. Set `design.needed` from the scout: true when `ui_screens` is non-empty (the story adds
    or changes something a person looks at). Then `phase: research`.
 
-**1b · RESEARCH (fan-out / fan-in; researchers on four different models, synthesizer opus) — Jonathan's rule,
+**1b · RESEARCH (fan-out / fan-in; researchers on three different models, synthesizer opus) — Jonathan's rule,
 2026-10-20.** Every run researches the best way to approach the story before anything is
 designed or split, and it adds no question for Jonathan.
 1. **Lenses.** At least 5, never fewer. The defaults: `reuse` (what the repo already has,
@@ -709,13 +710,13 @@ designed or split, and it adds no question for Jonathan.
    maintainability). Record them in `bmn.json.research.lenses`. When Jonathan asks to vet a
    redesign, there is one lens per section or workflow, and the winner is adopted even when
    it means redesigning from scratch (Jonathan's rule, 2026-10-28).
-2. **Roster.** Each lens gets a model, and every one of `haiku`, `sonnet`, `opus` and `fable`
-   runs at least one researcher. Default for the five lenses: `reuse` haiku, `prior-art`
-   sonnet, `primary-docs` sonnet, `simplest` fable, `risk` opus. Record it in
+2. **Roster.** Each lens gets a model, and every one of `opus`, `sonnet` and `fable`
+   runs at least one researcher. Default for the five lenses: `reuse` opus, `prior-art`
+   sonnet, `primary-docs` opus, `simplest` fable, `risk` opus; an added lens runs on opus. Record it in
    `research.roster` (`[{lens, model}]`). Each researcher is an independent stochastic sample:
    same input, no sight of the others, its own lens and its own model.
 3. **Fan-out.** Dispatch one **researcher** per lens on its rostered model
-   (`model: "haiku"|"sonnet"|"opus"|"fable"`, named in the model table), all in ONE message so
+   (`model: "opus"|"sonnet"|"fable"`, named in the model table), all in ONE message so
    they run in parallel. Each researches and contemplates on its own and never sees another's
    work. It writes `research/<lens>.json` (with its `model`) and returns the same JSON. The orchestrator commits the
    files, appends them to `research.files` and does not read them.
@@ -748,7 +749,8 @@ with intent `design`). The designer starts there, never searches ToolSearch for
    only in Claude Design: one project for the run, three distinct directions, each covering
    every screen in `ui_screens` with its key states. It returns the project link and one
    `open_url` per direction. Record them in `bmn.json` (`design.round: 1`). Before the pick
-   is shown, dispatch the judge vote over the directions and write its tally line into
+   is shown, dispatch the judge vote over the directions (three judges in one message, one each on
+   opus, sonnet and fable) and write its tally line into
    `design.md`; a pick with no tally line is not ready to show Jonathan.
 2. **The pick.** Open with one plain sentence on the problem the screens solve and what
    each option changes for the user, before naming or linking the options. Then ask Jonathan
@@ -779,7 +781,7 @@ with intent `design`). The designer starts there, never searches ToolSearch for
    option is the judges' winner with the suggested grafts from the others ("X with grafts
    from Y"), beside each plain direction. Every direction's link and picture go in the same
    message as the question, and again whenever the pick is still being discussed.
-3. **Freeze.** Dispatch the designer in *export* mode (sonnet) for the picked direction. It
+3. **Freeze.** Dispatch the designer in *export* mode (opus) for the picked direction. It
    copies the picked pages to `docs/sprints/{run}/design/` and writes `design.md`. Record
    `design.picked`, commit, set `phase: split`. **From here on the design is fixed and
    Jonathan is not asked anything until all coding is done (step 4).** A gap the design
@@ -810,7 +812,7 @@ provides to dependent stories, migrations if any, and risks. UI work follows `de
 `design/*.html`: same tokens, layout, components and copy. Planners commit nothing: the
 orchestrator commits every plan in one commit. Set `phase: code`.
 
-### Step 3 · CODE (`code`; one coder per ready story, parallel waves, sonnet, worktree; then one merger)
+### Step 3 · CODE (`code`; one coder per ready story, parallel waves, opus, worktree; then one merger)
 Coder brief. **Code only:** implement the plan, then run `{code_gates}` (lint + type-check).
 A coder lints only the files it changed and runs the full type-check; the wave's merge lints
 once, only the files the wave's branches changed, batched (`xargs -n 100`), so N parallel
@@ -824,7 +826,7 @@ coders never push the sprint branch. Supabase: migration files only, never run a
 database here (not even a local `supabase start`). Every new migration is added to
 `deploy_pending.supabase_migrations`.
 
-When a wave finishes, one **merger** (`bmn-merge.py`, run by the orchestrator; a sonnet
+When a wave finishes, one **merger** (`bmn-merge.py`, run by the orchestrator; an opus
 merger agent only when the helper exits 3 or 2) merges that wave's story branches into the
 sprint branch in the run worktree (*One merge per step*), runs `{code_gates}` once, and
 cleans each one up with
@@ -841,7 +843,7 @@ origin/dev`, there `git merge --no-ff sprint/<run-slug> && git push origin HEAD:
 `stack.dev_push_deploys`, it skips the `dev` merge and step 5 tests the sprint branch.
 Then DB-SYNC, then `phase: testask`.
 
-**DB-SYNC (1 agent, sonnet, `isolation: "worktree"`; after every merge to `dev` that brought new migrations).**
+**DB-SYNC (1 agent, opus, `isolation: "worktree"`; after every merge to `dev` that brought new migrations).**
 Record its worktree and branch in `temp_refs`.
 This runs only when `.claude/bmn.config.json` exists and the merged `dev` has migrations that
 aren't in `supabase_dev_applied`. Run
@@ -907,7 +909,7 @@ branch, and only then starts the full suite. Run 1's message also dispatches the
 testers' exact shards and env, plus the touched e2e specs, saved to the run folder as
 `baseline-failures.txt`, which every tester diffs against.
 
-**Testers** (1 per test surface, parallel, sonnet, each in `isolation: "worktree"`; record
+**Testers** (1 per test surface, parallel, opus, each in `isolation: "worktree"`; record
 each worktree and branch in `temp_refs`). Tester brief, run against that sha, `{run_n}` = k:
 - **Run 1 writes the tests first.** The coders wrote none, so each tester writes every test
   its surface owns from every story's test plan (`<slug>-plan.md`), one or more per
@@ -963,7 +965,7 @@ finding, every severity, grouped by owning story. Findings no story owns (`Owner
 `review.md`) go whole to one `run` fixer; a story fixer's brief lists only its own ids and
 files and never carries a run-owned finding, even in part. Right before dispatch, each test
 failure's repro command is re-run at the merged sprint tip and every item already green is
-struck; a stale-test item a tester left is re-run, never forwarded as is. Sonnet for mechanical fixes, opus when the root cause is unclear. Each fixer first
+struck; a stale-test item a tester left is re-run, never forwarded as is. Every fixer runs on opus. Each fixer first
 reproduces each item as a failing test — that reproduction **is** the verification — then
 fixes it and runs the scoped gates. The tests came from test run 1, not from the coder, so a
 fixer that finds the test itself wrong fixes the test and records it as such. An item it
@@ -1011,7 +1013,7 @@ learned* section, and commits all three on the sprint branch, so CLEANUP lands t
 with the report. Record its commit sha in `lessons.retro`. A RETRO that fails is recorded as
 an assumption and the step goes on: learning never holds up the report.
 
-**CLEANUP (still `report`; 1 agent, sonnet) — mandatory, never skipped.** Cleaner brief. It
+**CLEANUP (still `report`; 1 agent, opus) — mandatory, never skipped.** Cleaner brief. It
 first merges the sprint branch (the report, plus the last test run's branches: evidence, and
 the tests run 1 wrote when no fix round followed it) into `dev` without re-running gates,
 then sweeps. It runs the helper (*Cleanup is a step*) with `--repo <main checkout>`, which

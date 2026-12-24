@@ -26,7 +26,7 @@ deleting `dev` or squashing stays blocked. Every way the release ends (done at s
 failure that stops it, Jonathan stopping it) removes it last:
 `rm -f "$(git rev-parse --git-common-dir)/bmn-release.json"` (Jonathan's rule, 2026-12-11).
 
-1. **Preflight (release-prep worker, sonnet, read-only).** Release-prep brief, mode
+1. **Preflight (release-prep worker, opus, read-only).** Release-prep brief, mode
    `preflight`. In a detached worktree of `origin/dev` it checks: `git log --oneline
    origin/dev..origin/main` is empty (if not, the worker merges `origin/main` into `dev`
    with `--no-ff`, runs the scoped gates and pushes `dev`); `dev`'s code is what the last

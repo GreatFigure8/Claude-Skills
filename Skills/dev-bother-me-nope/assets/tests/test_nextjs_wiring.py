@@ -23,7 +23,7 @@ PLUGIN_JSON = h.PLUGIN / ".claude-plugin" / "plugin.json"
 
 NEXTJS_PATH = "${CLAUDE_PLUGIN_ROOT}/skills/dev-bother-me-nope/references/nextjs.md"
 SKILL_DESCRIPTION_SHA256 = "4345591e806e391b68454de3110bb7555c41449ef876e2c87a27763c86035436"
-PLUGIN_DESCRIPTION_SHA256 = "0b6845fe2f56625a9afa592a7a9cedb3f76eccf8f049c1cead4f860d4565cc73"
+PLUGIN_DESCRIPTION_SHA256 = "d0470e609395c923958ee3b5f97c456605f6de319fe0e27e8735a192275aca95"
 EDITED_BRIEFS = ("planner", "coder", "reviewer", "fixer")
 OTHER_BRIEFS = (
     "stack-scout",
