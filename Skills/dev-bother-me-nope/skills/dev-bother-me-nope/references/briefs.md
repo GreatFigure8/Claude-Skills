@@ -33,7 +33,7 @@ conclusions, not file dumps.
 
 | Step | Briefs |
 | --- | --- |
-| 1 SPRINT | stack-scout, researcher (≥5, four models, one message), synthesizer, designer, splitter |
+| 1 SPRINT | stack-scout, researcher (≥5, three models, one message), synthesizer, designer, splitter |
 | 2 PLAN | planner |
 | 3 CODE | coder, merger, db-sync |
 | 4 TEST? | none: Jonathan answers |
@@ -109,7 +109,7 @@ Rules — no exceptions:
 {lessons}
 ```
 
-## stack-scout (sonnet)
+## stack-scout (opus)
 
 ```
 Classify the stack per {skill_dir}/references/stack-routing.md.
@@ -161,10 +161,10 @@ is the full suite and gates.build the build, which run only in step 5's test run
 and gates.types are all a coder runs.
 ```
 
-## researcher (haiku/sonnet/opus/fable, ≥5 per run, parallel)
+## researcher (opus/sonnet/fable, ≥5 per run, parallel)
 
 One per lens, all dispatched in ONE message, each on the model the roster gives it
-(`{model}`; every one of haiku, sonnet, opus and fable runs at least once). `{lens}` is one of: `reuse` (what the repo
+(`{model}`; every one of opus, sonnet and fable runs at least once). `{lens}` is one of: `reuse` (what the repo
 already has, then npm / PyPI before hand-rolling), `prior-art` (GitHub code search,
 `gh search code` / `gh search repos`, for proven implementations), `primary-docs` (vendor and
 primary docs, version-specific behaviour; Context7 when the session has it), `simplest`
@@ -212,7 +212,7 @@ Commit on {integration}. Return JSON {winner, runner_up, scores[], overridden,
 assumptions[]}.
 ```
 
-## designer (opus for directions and revisions; sonnet for export)
+## designer (opus)
 
 ```
 Design the UI for run {run} in Claude Design — and only there. Story:
@@ -419,7 +419,7 @@ Commit nothing: the orchestrator commits every plan in one commit. Return: plan 
 interfaces[{consumer, contract, plannable}].
 ```
 
-## coder (sonnet, one per story, isolation: worktree)
+## coder (opus, one per story, isolation: worktree)
 
 ```
 Implement docs/sprints/{run}/{slug}/{slug}-plan.md. In your isolated worktree, branch
@@ -458,7 +458,7 @@ merger merges it. Return: commits, files changed, gate results, new migrations/e
 anything skipped and why.
 ```
 
-## merger (sonnet; one per step — the end of each CODE wave and of each step-5 FIX)
+## merger (opus; one per step — the end of each CODE wave and of each step-5 FIX)
 
 The orchestrator runs `bmn-merge.py` first (SKILL.md, *One merge per step*). This agent is
 dispatched only when that helper exits 3 (a conflict, a gate that stays red, a file that
@@ -566,7 +566,7 @@ Read-only on code. Return JSON: {area, critical:n, high:n, medium:n, low:n,
 findings:[{id, sev, file, line, owner, summary}]}.
 ```
 
-## fixer (step 5 FIX rounds; sonnet, opus when the root cause is unclear; one per owning story)
+## fixer (step 5 FIX rounds; opus; one per owning story)
 
 ```
 FIX {cycle} of {cycles}. Fix these for {owner} (a story slug, or "run"): {findings} (the
@@ -608,7 +608,7 @@ id → fixed (test name) / test fixed (why) / not-reproducible (evidence) / bloc
 Return that list plus the names of your reproducing tests (the next test run re-runs them).
 ```
 
-## tester (sonnet, one per surface)
+## tester (opus, one per surface)
 
 ```
 Surface: {surface}, test run {run_n} of step 5 (Jonathan asked for {cycles} test → fix →
@@ -679,7 +679,7 @@ Return JSON: {surface, pass:n, fail:n, failures:[{slug, criterion, error, repro}
 branch}.
 ```
 
-## db-sync (sonnet)
+## db-sync (opus)
 
 ```
 Apply dev's new Supabase migrations to the DEV project ONLY (ref {dev_ref}; main is
@@ -732,7 +732,7 @@ Return JSON: {new[{id, rule}], hits[ids], revised[ids], retired[ids], feedback_l
 check, exported, commit_sha|null}.
 ```
 
-## cleaner (sonnet, one per run — step 6 CLEANUP)
+## cleaner (opus, one per run — step 6 CLEANUP)
 
 ```
 Clean up run {run}. Touch ONLY these, recorded in bmn.json: sprint branch {integration}, run
@@ -786,7 +786,7 @@ Commit title: `chore(bmn): record git cleanup for {run_slug}`.
 Return JSON: {deleted[], left[{ref, why}], commit_sha, pushed_to}.
 ```
 
-## release-prep (sonnet; step 7 RELEASE only, after Jonathan said yes)
+## release-prep (opus; step 7 RELEASE only, after Jonathan said yes)
 
 ```
 Release v{version} of run {run}. Mode: {mode} (preflight | commit | verify). Release profile:

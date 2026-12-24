@@ -3,14 +3,14 @@
 
 Purpose:
   The RESEARCH step fans out N >= 5 independent researchers, each on its own lens and its own
-  model (haiku, sonnet, opus, fable; every model runs at least once). The synthesizer clusters
+  model (opus, sonnet, fable; every model runs at least once). The synthesizer clusters
   their equivalent approaches into canonical ids and writes research/clusters.json. This helper
   turns that file into a ranking in which consensus adds weight, and agreement reached by
   DIFFERENT models adds more than agreement within one model, so the winner is a formula.
 
 Contract:
   bmn-research-score.py --clusters <path> [--weights 0.5,0.3,0.2]
-  Input: {"researchers": [{"name": "reuse", "model": "haiku"}, ...], "approaches": [{"id": "a1",
+  Input: {"researchers": [{"name": "reuse", "model": "opus"}, ...], "approaches": [{"id": "a1",
           "name": "...", "votes": [{"researcher": "reuse", "merit": 8, "confidence": 0.7}]}]}
   Per approach: merit = sum(confidence * merit) / sum(confidence) over its votes (the plain mean
   of merit when every confidence is 0); consensus = supporters / N, N = len(researchers);
@@ -22,7 +22,7 @@ Contract:
           "winner": "<id>"}.
   Exit 2 with one message on stderr (stdout empty) for: unreadable or invalid JSON, fewer than 5
   researchers, a researcher without a name, duplicate names, a model that is not one of the
-  four, a roster missing one of the four models, no approaches, an approach with no votes, a
+  three, a roster missing one of the three models, no approaches, an approach with no votes, a
   vote from an unknown researcher, a researcher voting twice on one approach, merit outside
   0-10, confidence outside 0-1, weights that are not three numbers in 0-1 summing to 1.
 
@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 MIN_RESEARCHERS = 5
-MODELS = ("haiku", "sonnet", "opus", "fable")
+MODELS = ("opus", "sonnet", "fable")
 W_MERIT = 0.5
 W_CONSENSUS = 0.3
 W_MODELS = 0.2

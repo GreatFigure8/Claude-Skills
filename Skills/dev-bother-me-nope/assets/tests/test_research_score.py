@@ -13,8 +13,8 @@ import pytest
 
 SCRIPT = h.PLUGIN / "assets" / "bin" / "bmn-research-score.py"
 ROSTER = [
-    {"name": "reuse", "model": "haiku"}, {"name": "prior-art", "model": "sonnet"},
-    {"name": "primary-docs", "model": "sonnet"}, {"name": "simplest", "model": "fable"},
+    {"name": "reuse", "model": "opus"}, {"name": "prior-art", "model": "sonnet"},
+    {"name": "primary-docs", "model": "opus"}, {"name": "simplest", "model": "fable"},
     {"name": "risk", "model": "opus"},
 ]
 LENSES = [r["name"] for r in ROSTER]
@@ -83,20 +83,20 @@ def test_model_agreement_is_distinct_supporter_models_over_roster_models(tmp_pat
                              vote("risk", 5)))
     row = ok(tmp_path, data)["ranked"][0]
     assert row["models"] == ["opus", "sonnet"]
-    assert row["model_agreement"] == 0.5
+    assert row["model_agreement"] == 0.67
 
 
 def test_score_blends_merit_consensus_and_model_agreement(tmp_path):
-    data = clusters(approach("a1", vote("reuse", 8), vote("risk", 8)))
+    data = clusters(approach("a1", vote("prior-art", 8), vote("risk", 8)))
     row = ok(tmp_path, data)["ranked"][0]
-    assert row["score"] == round(0.5 * 8 + 0.3 * 10 * 0.4 + 0.2 * 10 * 0.5, 2) == 6.2
+    assert row["score"] == round(0.5 * 8 + 0.3 * 10 * 0.4 + 0.2 * 10 * 2 / 3, 2) == 6.53
 
 
 def test_weights_flag_changes_the_score(tmp_path):
-    data = clusters(approach("a1", vote("reuse", 8), vote("risk", 8)))
+    data = clusters(approach("a1", vote("prior-art", 8), vote("risk", 8)))
     assert ok(tmp_path, data, "--weights", "1,0,0")["ranked"][0]["score"] == 8.0
     assert ok(tmp_path, data, "--weights", "0,1,0")["ranked"][0]["score"] == 4.0
-    assert ok(tmp_path, data, "--weights", "0,0,1")["ranked"][0]["score"] == 5.0
+    assert ok(tmp_path, data, "--weights", "0,0,1")["ranked"][0]["score"] == 6.67
 
 
 def test_score_is_rounded_to_two_places(tmp_path):
@@ -107,15 +107,15 @@ def test_score_is_rounded_to_two_places(tmp_path):
 
 
 def test_three_models_beat_one_model_at_equal_merit_and_supporters(tmp_path):
-    roster = ROSTER + [{"name": "sonnet-extra", "model": "sonnet"}]
-    narrow = approach("a1", vote("prior-art", 7), vote("primary-docs", 7),
-                      vote("sonnet-extra", 7))
-    wide = approach("a2", vote("reuse", 7), vote("prior-art", 7), vote("risk", 7))
+    roster = ROSTER + [{"name": "opus-extra", "model": "opus"}]
+    narrow = approach("a1", vote("reuse", 7), vote("primary-docs", 7),
+                      vote("opus-extra", 7))
+    wide = approach("a2", vote("simplest", 7), vote("prior-art", 7), vote("risk", 7))
     out = ok(tmp_path, clusters(narrow, wide, researchers=roster))
     rows = {r["id"]: r for r in out["ranked"]}
     assert rows["a1"]["supporters"] == rows["a2"]["supporters"] == 3
     assert rows["a1"]["merit"] == rows["a2"]["merit"]
-    assert rows["a1"]["models"] == ["sonnet"] and rows["a2"]["models"] == ["haiku", "opus", "sonnet"]
+    assert rows["a1"]["models"] == ["opus"] and rows["a2"]["models"] == ["fable", "opus", "sonnet"]
     assert out["winner"] == "a2"
 
 
@@ -132,10 +132,10 @@ def test_ties_break_on_consensus_then_model_agreement_then_merit_then_id(tmp_pat
     assert ok(tmp_path, same)["winner"] == "a"
     # equal score 3.0 at weights 0,1,0 (consensus only) and 0,0,1: tie on consensus, id decides
     out = ok(tmp_path, clusters(approach("b", vote("reuse", 5), vote("simplest", 9)),
-                                approach("a", vote("prior-art", 9), vote("primary-docs", 5))),
+                                approach("a", vote("risk", 9), vote("primary-docs", 5))),
              "--weights", "0,1,0")
     assert out["ranked"][0]["score"] == out["ranked"][1]["score"]
-    assert out["winner"] == "b"  # same consensus, more models (haiku+fable vs sonnet)
+    assert out["winner"] == "b"  # same consensus, more models (opus+fable vs opus)
     by_merit = ok(tmp_path, clusters(approach("b", vote("reuse", 5)), approach("a", vote("risk", 9))),
                   "--weights", "0,1,0")
     assert by_merit["winner"] == "a"
@@ -166,8 +166,9 @@ def test_a_roster_missing_a_model_is_refused(tmp_path):
     fails(tmp_path, clusters(approach("a1", vote("reuse", 5)), researchers=roster), "fable")
 
 
-def test_an_unknown_model_is_refused(tmp_path):
-    roster = [dict(r, model="gpt" if r["name"] == "risk" else r["model"]) for r in ROSTER]
+@pytest.mark.parametrize("model", ["gpt", "haiku"])
+def test_an_unknown_model_is_refused(tmp_path, model):
+    roster = [dict(r, model=model if r["name"] == "risk" else r["model"]) for r in ROSTER]
     fails(tmp_path, clusters(approach("a1", vote("reuse", 5)), researchers=roster), "unknown model")
 
 
