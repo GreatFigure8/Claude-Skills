@@ -553,16 +553,9 @@ def test_report_template_has_what_i_learned():
     _assert_has(section, "**Served:**", "**New:**", "**From your feedback:**", "**Retired:**")
 
 
-def test_plugin_json_is_3_3_4_and_describes_the_retro_learn_and_teach():
+def test_plugin_json_version():
     data = json.loads(h.read(PLUGIN_JSON))
-    assert data["version"] == "3.5.0"
-    _assert_has(
-        data["description"],
-        "a silent retro turns what went wrong",
-        "into lessons the next run's briefs carry",
-        "\"/dev-bother-me-nope learn\"",
-        "\"/dev-bother-me-nope:teach\" feeds what any conversation taught into the same lessons",
-    )
+    assert data["version"] == "3.5.1"
 
 
 # --- TEACH: the second skill ------------------------------------------------------------

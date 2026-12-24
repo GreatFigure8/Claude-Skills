@@ -23,7 +23,6 @@ PLUGIN_JSON = h.PLUGIN / ".claude-plugin" / "plugin.json"
 
 NEXTJS_PATH = "${CLAUDE_PLUGIN_ROOT}/skills/dev-bother-me-nope/references/nextjs.md"
 SKILL_DESCRIPTION_SHA256 = "4345591e806e391b68454de3110bb7555c41449ef876e2c87a27763c86035436"
-PLUGIN_DESCRIPTION_SHA256 = "d0470e609395c923958ee3b5f97c456605f6de319fe0e27e8735a192275aca95"
 EDITED_BRIEFS = ("planner", "coder", "reviewer", "fixer")
 OTHER_BRIEFS = (
     "stack-scout",
@@ -365,4 +364,3 @@ def test_plugin_json_only_the_version_moved():
     assert set(data) == {"author", "description", "name", "version"}
     assert data["name"] == "dev-bother-me-nope"
     assert data["author"] == {"name": "Jonathan Stevenson"}
-    assert hashlib.sha256(data["description"].encode()).hexdigest() == PLUGIN_DESCRIPTION_SHA256

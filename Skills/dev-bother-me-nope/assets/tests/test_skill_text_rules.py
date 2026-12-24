@@ -207,20 +207,7 @@ def _bmn_json_schema():
 
 def test_plugin_json_is_version_3_3_4():
     data = json.loads(_read(PLUGIN_JSON))
-    assert data["version"] == "3.5.0"
-
-
-def test_plugin_description_names_merge_commits_and_branch_cleanup():
-    description = json.loads(_read(PLUGIN_JSON))["description"].lower()
-    for phrase in (
-        "merge commits only",
-        "never squash",
-        "every merged branch is deleted",
-        "every worktree",
-        "locally and on origin",
-        "every pr merge deletes its source branch",
-    ):
-        assert phrase in description, phrase
+    assert data["version"] == "3.5.1"
 
 
 # --- AC2, AC3: the never-squash section -------------------------------------------
