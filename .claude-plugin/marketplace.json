@@ -290,6 +290,20 @@
       ]
     },
     {
+      "name": "oracle-solution-storyboard",
+      "description": "Turns rough notes about an Oracle Cloud solution into an approved storyboard, then a client-ready interactive HTML target-state architecture: clickable system map, playable business cycle with accounting, pain points, functions rehomed, AI with controls and design decisions. Learns from every run and proposes its own rewrite to the owner.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-finance-scm",
+      "source": "./Skills/oracle-solution-storyboard",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "oic-iar-integration-review",
       "description": "Analyze an exported Oracle Integration Cloud integration (an .iar file) against Oracle's published REST API docs and OIC design best practices, then render findings as an interactive single-file HTML report — a step-through request trace, a severity-filterable findings register, API conformance…",
       "version": "1.0.0",
