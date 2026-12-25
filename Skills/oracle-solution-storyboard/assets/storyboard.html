@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:dark;--primary:#184389;--bright:#235CE8;--accent:#80BCF9;--bg:#070f1e;--on-accent:#061224;--ai:#c9b0ff;--keep:#4fdc8a;--oracle:#ff8a73;--crit:#ffa3a3;
+ --panel:color-mix(in srgb,var(--primary) 18%,var(--bg));--panel-2:color-mix(in srgb,var(--primary) 32%,var(--bg));--line:color-mix(in srgb,var(--accent) 24%,var(--bg));--text:#f2f5f9;--soft:#d6dee8;--muted:#a9b7c7;
+ --font:Inter,"Segoe UI",system-ui,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--font)}
+button,textarea{font:inherit;color:inherit}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(100deg,color-mix(in srgb,var(--primary) 55%,#000),var(--primary));border-bottom:3px solid var(--accent);padding:24px 0}
+.k{font-size:14px;font-weight:700;color:var(--accent)}h1{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:4px 0 8px;text-wrap:balance}header p{margin:0;max-width:74ch}
+.screen{background:var(--panel);border:1px solid var(--accent);border-radius:14px;overflow:hidden;margin:24px 0 14px}
+.view{position:relative;background:#02060d;overflow:hidden}.view svg{display:block;width:100%;height:auto}
+.slate{position:absolute;left:12px;top:10px;font:600 13px var(--mono);color:var(--accent);background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px}
+.info{padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 32px}.info>div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.info h2{margin:0;font-size:22px;line-height:1.2}.info p{margin:0;font-size:15px;color:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;font-size:14px}dt{color:var(--muted)}dd{margin:0}
+.bad{color:var(--crit)}.je{font:400 13px/1.5 var(--mono)}
+.film{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.fr{flex:0 0 190px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;text-align:left;cursor:pointer}
+.fr svg{display:block;width:100%;background:#02060d}.fr span{display:block;padding:8px 10px;font-size:14px;line-height:1.3}.fr[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.fr.chg{border-color:var(--oracle)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.btn{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}.btn:hover{border-color:var(--accent)}.btn.main{background:var(--accent);color:var(--on-accent);font-weight:700}
+.t{font-size:13px;padding:3px 8px;border:1px solid var(--oracle);color:var(--oracle);border-radius:6px}
+textarea{width:100%;min-height:64px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px}label{font-size:14px;color:var(--muted);display:block}
+h3{font-size:22px;margin:30px 0 6px}.ass{display:grid;gap:8px;padding:0;margin:0;list-style:none}.ass label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;color:var(--soft);cursor:pointer}
+.ass input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+.send{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:18px;margin:30px 0 50px}.send pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:400 14px/1.5 var(--mono);margin:12px 0}
+.bx{fill:color-mix(in srgb,var(--primary) 45%,#02060d);stroke:var(--line);stroke-width:1.5;opacity:.45}.bx.on{fill:var(--primary);stroke:var(--accent);stroke-width:3;opacity:1}.bx.fusion.on{stroke:var(--oracle)}
+.wl{fill:none;stroke:var(--accent);stroke-width:4}.wl.ai{stroke:var(--ai)}.wl.keep{stroke:var(--keep)}.wl.transition,.wl.option{stroke:#cfd6e0;stroke-dasharray:10 8}
+.view .wl{stroke-dasharray:14 9;animation:mv 1s linear infinite}@keyframes mv{to{stroke-dashoffset:-23}}
+.lb{fill:#fff;font:600 17px var(--font);text-anchor:middle}
+@media(max-width:820px){.info{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="k" id="k"></div><h1 id="h"></h1><p id="l"></p></div></header>
+<main class="wrap">
+<section class="screen"><div class="view" id="view"></div><div class="info" id="info"></div></section>
+<div class="bar"><button class="btn" id="prev" type="button">‹ Back</button><button class="btn main" id="play" type="button">▶ Roll it</button><button class="btn" id="next" type="button">Next ›</button><span id="count" style="color:var(--muted);font-size:14px"></span></div>
+<div class="film" id="film"></div>
+<label for="note" id="nl"></label><textarea id="note" placeholder="Leave blank if this scene is right"></textarea>
+<section id="as"><h3>Assumptions to confirm</h3><p style="color:var(--muted);margin:0 0 12px">Untick any that are wrong and say what is right in the scene notes.</p><ul class="ass" id="ass"></ul></section>
+<section class="send"><h3 style="margin-top:0">Send it back in one go</h3><p style="margin:0">This builds your reply as you add notes. Copy it and paste it into the chat.</p><pre id="reply"></pre><button class="btn main" id="copy" type="button">Copy my reply</button></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=i=>document.getElementById(i),list=x=>Array.isArray(x)?x:[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for(const [k,v] of Object.entries(D.brand||{}))if(/^(primary|bright|accent|bg|ai|keep|oracle|font)$/.test(k))document.documentElement.style.setProperty("--"+k,v);
+const S=[...D.scenes,...(D.gate?[Object.assign({gate:1},D.gate)]:[])],F={},N={},notes=S.map(()=>""),bad=new Set();let cur=0,timer=null;
+D.flows.forEach(f=>F[f.from+">"+f.to]=f);
+const cols=D.zones.flatMap(z=>z.cols.map(c=>c.nodes.map(n=>Object.assign({},n,{kind:z.kind})))),rows=Math.max(...cols.map(c=>c.length)),CW=250,RH=78,VW=cols.length*CW,VH=Math.max(rows*RH+30,cols.length*CW*.52);
+cols.forEach((c,i)=>{const off=(VH-c.length*RH)/2;c.forEach((n,j)=>N[n.id]=Object.assign(n,{x:i*CW+35,y:off+j*RH+12,c:i}))});
+const ids=s=>new Set([...list(s.nodes),...list(s.flows).flatMap(k=>k.split(">"))]);
+const cut=s=>{const o=[];let l="";for(const w of String(s).split(" ")){if((l+" "+w).trim().length>19&&l){o.push(l);l=w}else l=(l+" "+w).trim()}o.push(l);return o.length>2?[o[0],o[1]+"…"]:o};
+function pic(s,lab){const on=ids(s);let h="";
+  Object.values(N).forEach(n=>{h+=`<rect class="bx ${n.kind} ${on.has(n.id)?"on":""}" x="${n.x}" y="${n.y}" width="180" height="54" rx="9"/>`});
+  list(s.flows).forEach(k=>{const [a,b]=k.split(">").map(i=>N[i]),f=F[k]||{};let d;
+    if(a.c===b.c){const dn=b.y>a.y,x=a.x+90;d=Math.abs(a.y-b.y)<RH*1.5?`M${x} ${dn?a.y+54:a.y}L${x} ${dn?b.y:b.y+54}`:`M${a.x+180} ${a.y+27}C${a.x+222} ${a.y+27},${a.x+222} ${b.y+27},${b.x+180} ${b.y+27}`}
+    else{const r=b.x>a.x,x1=r?a.x+180:a.x,x2=r?b.x:b.x+180,m=(x1+x2)/2;d=`M${x1} ${a.y+27}C${m} ${a.y+27},${m} ${b.y+27},${x2} ${b.y+27}`}
+    h+=`<path class="wl ${f.type||""}" d="${d}"/>`});
+  if(lab)on.forEach(i=>{const n=N[i],t=cut(n.name);t.forEach((l,j)=>h+=`<text class="lb" x="${n.x+90}" y="${n.y+33+(j-(t.length-1)/2)*19}">${esc(l)}</text>`)});
+  let vb=[0,0,VW,VH];
+  if(lab){const a=[...on].map(i=>N[i]),x0=Math.min(...a.map(n=>n.x))-50,x1=Math.max(...a.map(n=>n.x))+230,y0=Math.min(...a.map(n=>n.y))-50,y1=Math.max(...a.map(n=>n.y))+94,w=Math.max(720,x1-x0,(y1-y0)/.36),q=w*.36;vb=[(x0+x1-w)/2,(y0+y1-q)/2,w,q]}
+  return `<svg viewBox="${vb.join(" ")}" aria-hidden="true">${h}</svg>`}
+function draw(){const s=S[cur],num=s.gate?"Go-live gate":"Scene "+(cur+1);
+  $("view").innerHTML=pic(s,1)+`<span class="slate">${num}${s.when?" · "+esc(s.when):""}</span>`;
+  const r=[["Who",s.actor],["Where",s.screen],["Moves",list(s.flows).map(k=>(F[k]||{}).title).join("; ")]].filter(x=>x[1]);
+  $("info").innerHTML=`<div><h2>${esc(s.title)}</h2>${s.assume?'<div><span class="t">Assumption</span></div>':""}<p>${esc(s.text)}</p></div><dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}${list(s.accounting).map(j=>`<dt>Accounting</dt><dd class="je">Dr ${esc(j.dr)}<br>&nbsp;&nbsp;Cr ${esc(j.cr)}</dd>`).join("")}${s.exception?`<dt>If it breaks</dt><dd class="bad">${esc(s.exception)}</dd>`:""}${list(s.pains).length?`<dt>Removes</dt><dd>${s.pains.map(p=>esc(p.text)).join("; ")}</dd>`:""}</dl>`;
+  [...$("film").children].forEach((f,i)=>{f.setAttribute("aria-current",i===cur);f.classList.toggle("chg",!!notes[i].trim())});
+  const f=$("film").children[cur];$("film").scrollTo({left:f.offsetLeft-$("film").offsetLeft-40,behavior:"smooth"});
+  $("note").value=notes[cur];$("nl").textContent="Change something in "+num.toLowerCase()+"?";$("count").textContent=(cur+1)+" of "+S.length;reply()}
+function reply(){const n=S.map((s,i)=>notes[i].trim()?`${s.gate?"Gate":"Scene "+(i+1)} (${s.title}): ${notes[i].trim()}`:"").filter(Boolean),a=[...bad].map(i=>"Wrong assumption: "+D.assumptions[i]);
+  $("reply").textContent=n.length||a.length?["Storyboard changes:",...n.map(x=>"- "+x),...a.map(x=>"- "+x),"Everything else is approved. Build it."].join("\n"):"Storyboard approved. Build it."}
+const stop=()=>{clearInterval(timer);timer=null;$("play").textContent="▶ Roll it"},move=d=>{cur=(cur+d+S.length)%S.length;draw()};
+$("film").innerHTML=S.map((s,i)=>`<button type="button" class="fr" data-i="${i}">${pic(s)}<span>${s.gate?"Gate":i+1}. ${esc(s.title)}</span></button>`).join("");
+$("film").onclick=e=>{const b=e.target.closest(".fr");if(b){stop();cur=+b.dataset.i;draw()}};$("prev").onclick=()=>{stop();move(-1)};$("next").onclick=()=>{stop();move(1)};
+$("play").onclick=()=>{if(timer)return stop();$("play").textContent="❚❚ Cut";timer=setInterval(()=>{if(cur===S.length-1)stop();else move(1)},4500);if(cur===S.length-1){cur=0;draw()}};
+$("note").oninput=e=>{stop();notes[cur]=e.target.value;$("film").children[cur].classList.toggle("chg",!!e.target.value.trim());reply()};
+$("ass").innerHTML=list(D.assumptions).map((a,i)=>`<li><label><input type="checkbox" checked data-i="${i}"><span>${esc(a)}</span></label></li>`).join("");$("as").hidden=!list(D.assumptions).length;
+$("ass").onchange=e=>{const i=+e.target.dataset.i;e.target.checked?bad.delete(i):bad.add(i);reply()};
+$("copy").onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($("reply").textContent)}catch{const r=document.createRange();r.selectNodeContents($("reply"));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch{ok=false}}$("copy").textContent=ok?"Copied. Paste it into the chat":"Selected. Press Ctrl+C";setTimeout(()=>$("copy").textContent="Copy my reply",2500)};
+addEventListener("keydown",e=>{if(e.target.closest("textarea,button,input"))return;if(e.key==="ArrowRight"){stop();move(1)}if(e.key==="ArrowLeft"){stop();move(-1)}});
+$("k").textContent=D.meta.client+" · Storyboard for review";$("h").textContent=D.meta.title;$("l").textContent=D.meta.lede;draw();
+</script>
+</body>
+</html>
