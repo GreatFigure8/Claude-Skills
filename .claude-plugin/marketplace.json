@@ -220,6 +220,104 @@
       ]
     },
     {
+      "name": "fusion-absence-mgmt",
+      "description": "Create, change, query and convert worker absences and leave balances in Oracle Fusion Cloud Absence Management - absence entries, maternity and family leave, accrual and qualification plans, enrollments, balances, carryover, absence cases and calendar events - across REST APIs (absences, planBalances, absence calendars and LOVs), HCM Data Loader files (PersonAbsenceEntry, PersonAccrualDetail, PersonAccrualPlanEnrollment, PersonEntitlementDetail) and the ANC_ tables. Use whenever someone books, changes, withdraws or loads an absence by API or HDL, reads a PTO or leave balance, writes SQL or BIP on absences or accruals, asks which table, HDL object or resource holds an absence field, or uploads an absence history or leave balance extract to profile it or judge load-readiness. Triggers include PTO, time off, leave of absence, sick leave, accrual, opening balance, carryover, entitlement, absence type, absence plan. Not for time cards, payroll runs, benefits, or hiring and assignments.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-hcm",
+      "source": "./Skills/fusion-absence-mgmt",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "fusion-time-mgmt",
+      "description": "Create, change, query and convert time cards, clock events and work schedules in Oracle Fusion Cloud Time and Labor and Workforce Scheduling - time entries, punches, time card status, transfer to payroll and projects, shifts, work patterns, workload plans and schedule imports - across REST APIs (timeRecordEventRequests, timeEventRequests, timeRecordGroups, statusChangeRequests, scheduleRequests), HCM Data Loader files (TimeRecordGroup, PayrollTimeCard, ScheduleRequest, WorkPattern, EnterpriseShift) and the HWM_ and HTS_ tables. Use whenever someone loads or reads hours by API or HDL, connects a time clock, writes SQL or BIP on time cards or schedules, asks which table, HDL object or resource holds a time field, or uploads a timesheet, punch or schedule extract to profile it or judge load-readiness. Triggers include time card, timesheet, punch, web clock, overtime, shift, work schedule, HWM tables. Not for absences and leave balances, payroll runs, or project billing.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-hcm",
+      "source": "./Skills/fusion-time-mgmt",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "fusion-payroll-mgmt",
+      "description": "Create, change, query and convert payroll data in Oracle Fusion Cloud Global Payroll - element entries, assigned payrolls, calculation and tax cards, personal payment methods, bank accounts, costing, opening balances, balance adjustments, flows and run results - across REST APIs (elementEntries, personalPaymentMethods, calculationEntries, payrollRelationships, flowInstances, payslips), HCM Data Loader files (ElementEntry, CalculationCard, PersonalPaymentMethod, InitializeBalanceBatchLine and more) and the PAY_ tables. Use whenever someone loads or changes an earning, deduction, direct deposit or tax card by API or HDL, submits or checks a payroll flow, writes SQL or BIP on elements, run results, balances or costing, or uploads a payroll register, deduction, bank or year-to-date extract to profile it or judge load-readiness. Triggers include element, input value, LDG, pay run, payslip, W-4, garnishment, YTD balance. Not for base salary, time cards, leave, or benefit elections.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-hcm",
+      "source": "./Skills/fusion-payroll-mgmt",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "fusion-benefits-mgmt",
+      "description": "Create, change, query and convert benefits data in Oracle Fusion Cloud Benefits - enrollments, dependents, beneficiaries, life events, coverage and rates, benefit groups, benefit balances, eligibility and billing calendars - across REST APIs (benefitEnrollments, benefitEnrollmentOpportunities, benefitGroups, eligibilityObjects), HCM Data Loader files (ParticipantEnrollment, DependentEnrollment, BeneficiaryEnrollment, PersonBenefitGroup, PersonHabits) and the BEN_ tables. Use whenever someone loads or reads elections by API or HDL, writes SQL or BIP on enrollments, coverage, contributions or life events, asks which table, HDL object or resource holds a benefits field, or uploads an enrollment, dependent, beneficiary or carrier extract to profile it or judge load-readiness. Triggers include open enrollment, medical, dental, 401(k), HSA, FSA, COBRA, dependents, beneficiaries, life event, program, plan, option. Not for payroll deductions already in payroll, leave plans, or salary.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-hcm",
+      "source": "./Skills/fusion-benefits-mgmt",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "fusion-talent-mgmt",
+      "description": "Create, change, query and convert talent management data in Oracle Fusion Cloud HCM - talent profiles, skills, competencies, languages, degrees, licenses and certifications, goals and goal plans, performance documents, check-ins, feedback, succession plans, talent pools, talent ratings and talent review meetings - across REST APIs (talentPersonProfiles, goalPlans, performanceGoals, checkInDocuments, performanceEvaluations, talentRatings), HCM Data Loader files (EnhancedTalentProfile, Goal, GoalPlan, PerfDocComplete, SuccessionPlan, TalentPool) and the HRT_, HRG_, HRA_ and HRM_ tables. Use whenever someone loads or reads talent data by API or HDL, writes SQL or BIP on profiles, goals, evaluations or successors, or uploads a skills, license, goal or review extract to profile it or judge load-readiness. Triggers include performance review, 9-box, readiness, potential, risk of loss, rating model, content item. Not for course records, job applicants, or pay.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-hcm",
+      "source": "./Skills/fusion-talent-mgmt",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "fusion-recruiting-mgmt",
+      "description": "Create, change, query and convert recruiting data in Oracle Fusion Cloud Recruiting (ORC) - job requisitions, postings, candidates, job applications, prospects, referrals, candidate pools, job offers, hiring teams, career sites, background checks and assessments - across REST APIs (recruitingJobRequisitions, recruitingCandidates, recruitingJobApplications, recruitingJobOffers, recruitingCEJobRequisitions), HCM Data Loader files (JobRequisition, Candidate, CandidateJobApplication, CandidatePool, Prospect, Referral, JobOffer) and the IRC_ tables. Use whenever someone loads or reads requisitions or applicants by API or HDL, builds a job board, career site or screening partner integration, writes SQL or BIP on applications, phases or time to fill, or uploads an applicant tracking extract to profile it or judge load-readiness. Triggers include ORC, Taleo, applicant, candidate selection process, job posting, offer letter. Not for purchase requisitions, or hiring steps after the offer is accepted.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-hcm",
+      "source": "./Skills/fusion-recruiting-mgmt",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "fusion-learning-mgmt",
+      "description": "Create, change, query and convert learning data in Oracle Fusion Cloud Learning (OLC) - courses, offerings, activities, learning paths, eLearning content, classrooms, instructors, training suppliers, assignments, enrollments, completions, renewals and learning history - across REST APIs (learnerLearningRecords, learningAssignments, learningAssignmentProfiles, learningCourses, learningPaths, learningContentItems), HCM Data Loader files (CourseV3, OfferingV3, SpecializationV3, LearningRecord, LegacyLearningItem) and the WLF_ tables. Use whenever someone loads or reads training data by API or HDL, connects an outside learning system, writes SQL or BIP on enrollments, completions, overdue or expiring training, or uploads a training history or course catalog extract to profile it or judge load-readiness. Triggers include LMS, OLC, SCORM, transcript, compliance training, class roster, recertification, specialization. Not for licenses held on a talent profile, or goals and reviews.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-hcm",
+      "source": "./Skills/fusion-learning-mgmt",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "oracle-solution-storyboard",
       "description": "Turns rough notes about an Oracle Cloud solution into an approved storyboard, then a client-ready interactive HTML target-state architecture: clickable system map, playable business cycle with accounting, pain points, functions rehomed, AI with controls and design decisions. Learns from every run and proposes its own rewrite to the owner.",
       "version": "1.0.0",

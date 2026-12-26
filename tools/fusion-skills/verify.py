@@ -46,7 +46,14 @@ ALLOCATE_GRP_CMP CHANGE_SALARY CMP_SALARY_BASIS GLB_TRANSFER HIRE_ADD_WORK_RELAT
 GeneratedUserAccountFlag PersonDuplicateCheck SendCredentialsEmailFlag EMPL_GLB_TRANSFER MANAGER_CHANGE
 ORA_LN_FI_DOB_NID findContactsByWorker findReports DELETE_CHANGES GLB_TEMP_TRANSFER CMP_GRADE_STEP_PROGRESSION
 CMP_GSP_GP CMP_GSP_GSP HCM_DISABILITY_ORGANIZATION HCM_DIVISION HCM_REPORTING_ESTABLISHMENT
-HR_DISABLE_PENDING_APPROVALS_CHECK_IN_HCM_DATA_LOADER PER_DEPT_TREE_STRUCTURE PER_WORKER_UNION""".split())
+HR_DISABLE_PENDING_APPROVALS_CHECK_IN_HCM_DATA_LOADER PER_DEPT_TREE_STRUCTURE PER_WORKER_UNION
+ORA_ANC_PREVCOVR PER_CAL_EVENT_CATEGORY TIME_SUBMIT PayrollTimeType
+ LastVerifiedOn ORA_ADD_PARTICIPANT ORA_CANCEL_PD ORA_COMPLETE_PD ORA_CREATE_PD ORA_DELETE_PD
+ORA_EMP_MGR_DEL_GOAL ORA_MGR_DEL_GOAL ORA_RATING_PD ORA_REOPEN_PD ORA_RESTORE_PD ClobFiles ORA_CANDIDATE_POOL
+ORA_CANDIDATE_SEARCH ORA_PRIVATE ORA_PUBLIC ORA_REQUISITION ORA_SHARED REQUISITION_APPROVAL
+REQUISITION_CANCELLED REQUISITION_DELETED REQUISITION_DRAFT REQUISITION_IN_PROGRESS REQUISITION_JOB_FORMATTING
+REQUISITION_OPEN REQUISITION_POSTING REQUISITION_REJECTED ORA_CLASS ORA_COURSE ORA_ELEARNING ORA_LEGACY
+ORA_NONCATALOG ORA_SPECIALIZATION ORA_TUTORIAL ORA_VIDEO ORA_INSTRUCTOR ORA_TRNG_VENDOR findReqs ORA_ASSN_REC_ACTIVE ORA_REQUIRE_ASSIGNMENT""".split())
 F = {}
 for r in fbdi:
     F.setdefault(r["t"], set()).update({c.split(" ")[0] for c in r["csv"]} | set(r.get("auto", [])))
@@ -76,7 +83,7 @@ for p in guides:
         if re.fullmatch(r"[A-Z][A-Z0-9]*(_[A-Z0-9]+)+\*?", tok):
             tok.endswith("*") or tok in upper or say("unknown name " + tok)
             tok.endswith("*") and (any(u.startswith(tok[:-1]) for u in upper) or say("unknown prefix " + tok))
-        elif m := re.fullmatch(r"([A-Z_0-9]+)\.([A-Z_0-9]+)", tok):
+        elif m := re.fullmatch(r"([A-Z][A-Z_0-9]+)\.([A-Z][A-Z_0-9]+)", tok):
             m[2] in T.get(m[1], F.get(m[1], ())) or say("no such column " + tok)
         elif re.fullmatch(r"[a-z][A-Za-z0-9]*(/[A-Za-z0-9{}]+)*", tok) and re.search(r"[A-Z/]", tok):
             t = short(re.sub(r"/action$", "", tok))
@@ -85,23 +92,26 @@ for p in guides:
             tok.split("(")[0] in pascal or say("unknown field " + tok)
     for sql in re.findall(r"```sql\n(.*?)```", text, re.S):
         alias = {a.lower(): t.upper() for t, a in re.findall(r"(?i)\b(?:from|join)\s+(\w+)\s+(\w+)", sql)}
+        inline = {a.lower() for a in re.findall(r"\)\s+(\w+)\s*(?:\n|$)", sql)}
         for t in alias.values():
             t in T or say("SQL table not in references " + t)
         for a, c in re.findall(r"\b([a-z]\w*)\.(\w+)", sql):
             seen += 1
             if a in alias and alias[a] in T:
                 c.upper() in T[alias[a]] or say(f"SQL {alias[a]}.{c}")
-            elif a not in alias:
+            elif a not in alias and a not in inline:
                 say(f"SQL alias {a}")
     for line in re.findall(r"^METADATA\|(.+)$", text, re.M):
         c, *cols = line.split("|")
         for a in cols:
             seen += 1
             c in H and a in H[c] or say(f"HDL {c}.{a} is not in Oracle's examples")
-    heads = re.findall(r"^METADATA\|(.+)$", text, re.M)
-    for m in re.finditer(r"^MERGE\|(\w+)\|(.*)$", text, re.M):
-        head = [h for h in heads if h.startswith(m[1] + "|")]
-        head and len(head[0].split("|")) == len(m[0].split("|")) - 1 or say("HDL column count " + m[0][:60])
+    heads = {}  # each data line belongs to the last METADATA line above it for that component
+    for kind, c, tail in re.findall(r"^(METADATA|MERGE)\|(\w+)\|(.*)$", text, re.M):
+        if kind == "METADATA":
+            heads[c] = tail.count("|")
+        else:
+            heads.get(c) == tail.count("|") or say(f"HDL column count {c}|{tail[:50]}")
     for call in re.findall(r"^GET (\S.*)$", text, re.M):
         path, _, q = call.partition("?")
         r = R.get(short(path))
