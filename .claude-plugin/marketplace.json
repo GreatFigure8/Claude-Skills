@@ -332,6 +332,18 @@
       ]
     },
     {
+      "name": "oic-rest-api",
+      "description": "Correct, efficient requests for the Oracle Integration 3 (OIC) Developer REST APIs: JSON bodies for POST, PUT, PATCH and the method-override pattern, DELETE preconditions, q-filter GET queries, how the entities join, paging, and Oracle's documentation errors. Includes a searchable digest of all 395 operations and an offline request checker. Use when calling, scripting or debugging OIC, B2B or RPA REST endpoints.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jonathan Stevenson"
+      },
+      "category": "oracle-integration",
+      "source": "./Skills/oic-rest-api",
+      "strict": false,
+      "skills": ["./"]
+    },
+    {
       "name": "oic-skill",
       "description": "Patterns, platform constraints, and design decisions for building Oracle Integration Cloud (OIC) integrations against Oracle Fusion REST and SOAP services.",
       "version": "1.0.0",
