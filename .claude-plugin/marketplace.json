@@ -347,8 +347,8 @@
     },
     {
       "name": "oic-integration-build",
-      "description": "Patterns, platform constraints, and design decisions for building Oracle Integration Cloud (OIC) integrations against Oracle Fusion REST and SOAP services.",
-      "version": "1.0.0",
+      "description": "Design Oracle Integration 3 integrations from native components as an approved JSON plan, then build, activate and test them in the background in OIC's own screens with a Playwright step library.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },

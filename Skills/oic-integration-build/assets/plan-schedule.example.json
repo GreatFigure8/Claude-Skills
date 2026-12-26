@@ -1,0 +1,27 @@
+{
+  "purpose": "Checks every night how an ESS job ended and writes its status to the log.",
+  "description": "Logs the status of an ESS job.",
+  "trigger": { "kind": "schedule", "ical": "FREQ=DAILY;BYHOUR=2;BYMINUTE=0;" },
+  "identifier": { "field": "Schedule.startTime", "label": "startTime" },
+  "steps": [
+    { "do": "assign", "name": "Start", "set": { "job": "'NOT CALLED'" } },
+    {
+      "do": "scope",
+      "name": "TryJob",
+      "steps": [
+        {
+          "do": "erp",
+          "name": "JobStatus",
+          "connection": "FUSION_ERP",
+          "service": "ErpIntegrationService",
+          "operation": "getESSJobStatus",
+          "body": { "requestId": "'1'" }
+        },
+        { "do": "assign", "name": "NoteJob", "set": { "job": "concat('STATUS ', {JobStatus.result})" } }
+      ],
+      "onFault": [{ "do": "assign", "name": "NoteJobFault", "set": { "job": "concat('FAULT ', {TryJob.fault.errorCode})" } }]
+    },
+    { "do": "log", "name": "LogResult", "message": "$job" }
+  ],
+  "tests": [{ "name": "One run", "expect": { "log": { "LogResult": "STATUS WAIT" } } }]
+}

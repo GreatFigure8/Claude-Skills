@@ -1,0 +1,145 @@
+{
+  "purpose": "Says whether there is a business unit whose name starts with the given text, logs what it found, and reports a failed call instead of hiding it.",
+  "description": "Looks up business units in Fusion by name.",
+  "trigger": {
+    "kind": "rest",
+    "connection": "REST_TRIGGER",
+    "name": "Receive",
+    "path": "/business-units",
+    "query": [
+      "unitName"
+    ],
+    "response": {
+      "result": "FOUND",
+      "unitCount": "1"
+    }
+  },
+  "identifier": {
+    "field": "Receive.unitName",
+    "label": "unitName"
+  },
+  "steps": [
+    {
+      "do": "assign",
+      "name": "Start",
+      "set": {
+        "result": "'NONE'",
+        "unitCount": "'NOT READ'"
+      }
+    },
+    {
+      "do": "scope",
+      "name": "TryUnits",
+      "steps": [
+        {
+          "do": "call",
+          "name": "GetUnits",
+          "connection": "FUSION_REST",
+          "method": "GET",
+          "path": "/fscmRestApi/resources/{version}/finBusinessUnitsLOV",
+          "pathValues": {
+            "version": "'11.13.18.05'"
+          },
+          "headers": {
+            "REST-Framework-Version": "'4'"
+          },
+          "query": {
+            "q": "concat(\"BusinessUnitName LIKE '\", replace({Receive.unitName}, \"'\", \"''\"), \"%'\")",
+            "onlyData": "'true'",
+            "limit": "'25'"
+          },
+          "response": {
+            "items": [
+              {
+                "BusinessUnitId": 300000046987012,
+                "BusinessUnitName": "US1 Business Unit"
+              }
+            ],
+            "count": 1,
+            "hasMore": false
+          }
+        },
+        {
+          "do": "assign",
+          "name": "NoteCount",
+          "set": {
+            "unitCount": "string(count({GetUnits.items}))"
+          }
+        },
+        {
+          "do": "switch",
+          "name": "AnyUnits",
+          "routes": [
+            {
+              "name": "Some",
+              "when": "count({GetUnits.items}) > 0",
+              "steps": [
+                {
+                  "do": "assign",
+                  "name": "SayFound",
+                  "set": {
+                    "result": "'FOUND'"
+                  }
+                }
+              ]
+            }
+          ],
+          "otherwise": [
+            {
+              "do": "log",
+              "name": "LogNone",
+              "message": "concat('No unit for ', {Receive.unitName})"
+            }
+          ]
+        },
+        {
+          "do": "each",
+          "name": "EachUnit",
+          "list": "{GetUnits.items}",
+          "as": "unit",
+          "steps": [
+            {
+              "do": "log",
+              "name": "LogUnit",
+              "message": "{unit.BusinessUnitName}"
+            }
+          ]
+        }
+      ],
+      "onFault": [
+        {
+          "do": "assign",
+          "name": "NoteFault",
+          "set": {
+            "result": "concat('FAULT ', {TryUnits.fault.errorCode})"
+          }
+        }
+      ]
+    }
+  ],
+  "reply": {
+    "result": "$result",
+    "unitCount": "$unitCount"
+  },
+  "tests": [
+    {
+      "name": "A unit that exists",
+      "send": {
+        "unitName": "US1"
+      },
+      "expect": {
+        "result": "FOUND"
+      }
+    },
+    {
+      "name": "No such unit",
+      "send": {
+        "unitName": "ZZ No Such Unit"
+      },
+      "expect": {
+        "result": "NONE",
+        "unitCount": "0"
+      }
+    }
+  ]
+}
