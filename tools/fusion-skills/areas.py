@@ -165,4 +165,197 @@ AREAS = {
         "fbdi": {"scm": ["Item", "Inventory Transaction Import", "Standard Costs", "Inventory Balance Message Import",
                          "Reference Org Item Import"]},
     },
+    "fusion-absence-mgmt": {
+        "rest": {"hcm": {
+            "absences": "absences absenceCalendars absenceNoEntitlements planBalances",
+            "lovs": "absenceTypesLOV absenceTypeReasonsLOV absencePlansLOV absenceBusinessTitlesLOV legalEmployersLov "
+                    "legislativeDataGroupsLOV commonLookupsLOV",
+        }},
+        "tables": {
+            "entries": "ANC_PER_ABS_ENTRIES ANC_PER_ABS_ENTRY_DTLS ANC_PER_ABS_DAILY_DTLS ANC_PER_ABS_PLAN_ENTRIES ANC_PER_ABS_TYPE_ENTRIES "
+                       "ANC_PER_ABS_MATERNITY ANC_PER_ABS_CERTS ANC_PER_ABS_AGRMNTS ANC_PER_ABS_AGRMNT_ENT ANC_PER_CASE_ABSENCES "
+                       "ANC_PER_PLAN_ENROLLMENT ANC_PER_ACCRUAL_ENTRIES ANC_PER_ACRL_ENTRY_DTLS ANC_PER_ABS_PLN_SUMM_ENT "
+                       "ANC_PER_ABS_QUAL_ENTL ANC_PER_EVENTS ANC_PROCESS_MESSAGES ANC_PER_ABS_ENTRIES_V ANC_ACCRUAL_BALANCES_V "
+                       "PER_ALL_PEOPLE_F PER_PERSON_NAMES_F PER_ALL_ASSIGNMENTS_M HRC_INTEGRATION_KEY_MAP",
+            "setup": "ANC_ABSENCE_TYPES_F ANC_ABSENCE_TYPES_F_TL ANC_ABSENCE_TYPES_VL ANC_ABSENCE_PLANS_F ANC_ABSENCE_PLANS_F_TL "
+                     "ANC_ABSENCE_PLANS_VL ANC_ABSENCE_REASONS_F ANC_ABSENCE_REASONS_F_TL ANC_ABSENCE_TYPE_REASONS_F "
+                     "ANC_ABSENCE_TYPE_PLANS_F ANC_ABSENCE_CATEGORIES_F ANC_ABSENCE_PATTERNS_F ANC_ABS_CERTIFICATIONS_F "
+                     "ANC_ACCRUAL_BANDS_F ANC_ENTL_BANDS_F ANC_ENTL_BANDS_DTL_F ANC_PLAN_ELIG_PROFILES_F ANC_ABSENCE_AGREEMENTS_F",
+        },
+        "hdl": [("guidelines-for-loading-absence-cases.html", "guidelines-for-loading-absence-cases.html"),
+                ("guidelines-for-loading-calendar-events.html", "guidelines-for-loading-calendar-events.html"),
+                ("guidelines-for-loading-absence-entry.html", "examples-of-loading-carryover-balance.html")],
+    },
+    "fusion-time-mgmt": {
+        "rest": {"hcm": {
+            "time": "timeRecordEventRequests timeRecordGroups timeRecords timeEventRequests timeEvents webClockEvents "
+                    "statusChangeRequests attendanceViolations timeAttributes timeAttributeValues timeLayoutSets timeGeofences",
+            "scheduling": "scheduleRequests workforceScheduleDefinitions workforceScheduleShifts workloadPlans staffingVolumes "
+                          "schedulingShiftsLOV",
+            "lovs": "timeCardsLOV timeCardFieldValuesLOV timeCategoriesLOV workforceRuleMessagesLOV payrollTimePeriodsLOV "
+                    "payrollElementDefinitionsLOV absenceTypesLOV commonLookupsLOV",
+        }},
+        "tables": {
+            "time": "HWM_TM_REC HWM_TM_REC_GRP HWM_TM_REC_GRP_USAGES HWM_TM_REC_GRP_SUM HWM_TM_REP_ATRBS HWM_TM_REP_ATRB_USAGES "
+                    "HWM_TM_REP_MSGS HWM_TM_ATRB_FLDS_B HWM_TM_ATRB_FLDS_VL HWM_TM_STATUSES HWM_TM_STATUS_DEF_B HWM_TM_EVENTS "
+                    "HWM_TM_EVENT_ATRBS HWM_TM_EVENT_REQS HWM_TM_REC_EVENTS HWM_TM_REC_EVENT_REQS HWM_TM_REC_CHANGES HWM_XFR_TRANS "
+                    "HWM_EXT_TIMECARD_HDR_V HWM_EXT_TIMECARD_DETAIL_V HWM_EXT_TIMEENTRY_XFR_V HWM_TIMECARDS HWM_TIME_ENTRIES "
+                    "PER_ALL_PEOPLE_F PER_PERSON_NAMES_F PER_ALL_ASSIGNMENTS_M PAY_ELEMENT_TYPES_F HRC_INTEGRATION_KEY_MAP",
+            "setup-schedules": "HWM_RULES HWM_RULE_SETS_F HWM_TCATS_B HWM_GRPS_B HWM_GRP_MEMBERS_F HWM_RP_TM_PERIODS_B HWM_RP_TM_PATTERNS "
+                               "HWM_TCSMRS_B HWM_ATTENDANCE_VIOLATIONS HTS_SCHEDULES HTS_SCHEDULE_SHIFTS HTS_SCHEDULE_SHIFT_DETAILS "
+                               "HTS_SHIFTS_B HTS_SHIFTS_TL HTS_WORK_PATTERNS_B HTS_WORK_PATTERN_ASSIGNMENTS HTS_WORK_PATTERN_SHIFTS "
+                               "HTS_SCHED_UNITS HTS_WORKLOAD_PLANS HTS_WORKLOADS HTS_STAFFING_VOLUMES PER_SCHEDULE_ASSIGNMENTS "
+                               "ZMM_SR_SCHEDULES_VL ZMM_SR_SHIFTS_VL",
+        },
+        "hdl": [("examples-of-loading-resource-exceptions.html", "examples-of-loading-time-and-labor-event-actions.html"),
+                ("guidelines-for-loading-time-record-groups.html", "examples-of-loading-time-record-groups.html"),
+                ("guidelines-for-loading-worker-schedules.html", "examples-of-updating-worker-workforce-schedules.html"),
+                ("overview-of-loading-enterprise-shifts.html", "example-of-loading-an-event-action-for-time-card-resubmission.html"),
+                ("example-of-loading-payroll-time-cards.html", "how-you-roll-back-payroll-time-cards.html")],
+    },
+    "fusion-payroll-mgmt": {
+        "rest": {"hcm": {
+            "entries-payments": "elementEntries calculationEntries payrollRelationships personalPaymentMethods assignmentCosting "
+                                "payrollRelationshipCosting payAdvances payslips payrollDocumentRecords userDefinedTables",
+            "flows-results": "flowInstances flowPatterns processResults personProcessResults objectProcessResults "
+                             "payrollActivityCenterStatistics",
+            "lovs": "payrollDefinitionsLOV payrollElementDefinitionsLOV payrollInputValuesLOV payrollBalanceDefinitionsLOV "
+                    "payrollTimePeriodsLOV payrollTimeDefinitionsLOV payrollStatutoryUnitsLOV payrollGenericLOV "
+                    "organizationPaymentMethodsLOV flowInstancesLOV flowPatternsLOV flowParameterValuesLOV legislativeDataGroupsLOV "
+                    "taxReportingUnitsLOV extractCalculationCardTemplates fastFormulaDatabaseItems fastFormulaFunctions "
+                    "fastFormulaGlobals commonLookupsLOV",
+        }},
+        "tables": {
+            "entries-cards": "PAY_PAY_RELATIONSHIPS_DN PAY_REL_GROUPS_DN PAY_ASSIGNED_PAYROLLS_DN PAY_ASSIGNED_PAYROLLS_F PAY_ELEMENT_ENTRIES_F "
+                             "PAY_ELEMENT_ENTRY_VALUES_F PAY_ENTRY_USAGES PAY_PERSON_PAY_METHODS_F PAY_PERSONAL_PAYMENT_METHODS_F "
+                             "PAY_ORG_PAY_METHODS_F PAY_ORG_PAY_METHODS_VL PAY_BANK_ACCOUNTS PAY_DIR_CARDS_F PAY_DIR_CARD_COMPONENTS_F "
+                             "PAY_DIR_COMP_DETAILS_F PAY_DIR_REP_CARDS_F PAY_DIR_REP_CARD_USAGES_F PAY_VALUE_DEFINITIONS_F "
+                             "PAY_RANGE_ITEMS_F PAY_COST_ALLOCATIONS_F PAY_COST_ALLOC_ACCOUNTS PER_ALL_PEOPLE_F PER_PERSON_NAMES_F "
+                             "PER_ALL_ASSIGNMENTS_M HRC_INTEGRATION_KEY_MAP",
+            "setup": "PAY_ALL_PAYROLLS_F PAY_TIME_PERIODS PAY_TIME_DEFINITIONS PAY_CONSOLIDATION_SETS PAY_ELEMENT_TYPES_F PAY_ELEMENT_TYPES_TL "
+                     "PAY_ELEMENT_TYPES_VL PAY_ELE_CLASSIFICATIONS PAY_INPUT_VALUES_F PAY_INPUT_VALUES_TL PAY_INPUT_VALUES_VL PAY_ELEMENT_LINKS_F "
+                     "PAY_BALANCE_TYPES PAY_BALANCE_TYPES_TL PAY_BALANCE_TYPES_VL PAY_BALANCE_DIMENSIONS PAY_DIMENSION_USAGES "
+                     "PAY_BALANCE_FEEDS_F PAY_DEFINED_BALANCES PAY_DIR_CARD_DEFINITIONS PAY_DIR_CARD_COMP_DEFS_F "
+                     "PER_LEGISLATIVE_DATA_GROUPS PER_LEGISLATIVE_DATA_GROUPS_VL FF_FORMULAS_F FF_USER_TABLES FF_USER_COLUMN_INSTANCES_F",
+            "runs-results": "PAY_FLOWS PAY_FLOW_INSTANCES PAY_FLOW_TASK_INSTANCES PAY_REQUESTS PAY_PAYROLL_ACTIONS PAY_PAYROLL_REL_ACTIONS "
+                            "PAY_ACTION_CLASSES PAY_ACTION_INTERLOCKS PAY_RUN_TYPES_F PAY_RUN_RESULTS PAY_RUN_RESULT_VALUES PAY_RUN_BALANCES "
+                            "PAY_PRE_PAYMENTS PAY_COSTS PAY_MESSAGE_LINES PAY_BAL_ADJ_HEADERS PAY_BAL_ADJ_LINES PAY_XLA_EVENTS",
+        },
+        "hdl": [("overview-of-loading-payroll-details.html", "example-of-loading-pensions-calculation-card-for-ireland.html")],
+    },
+    "fusion-benefits-mgmt": {
+        "rest": {"hcm": {
+            "enrollment": "benefitEnrollments benefitEnrollmentOpportunities benefitPlansComparison benefitGroups benefitBillCalendars "
+                          "benefitYearPeriods eligibilityObjects eligibilityObjectResults healthCareFsaCalculator "
+                          "dependentCareFsaCalculator healthSavingsAccountCalculator",
+            "lovs": "benefitPlansLOV benefitPlanTypesLOV benefitProgramsLOV benefitOptionsLOV benefitGroupsLOV benefitPlansComparisonLOV "
+                    "lifeEventsLOV eligibilityProfilesLOV eligiblePlansLOV eligibleOptionsLOV eligibleContactsLOV "
+                    "benefitsFastFormulasLOV benefitsFastFormulaTypesLOV commonLookupsLOV",
+        }},
+        "tables": {
+            "enrollment": "BEN_PRTT_ENRT_RSLT BEN_PRTT_RT_VAL BEN_ELIG_CVRD_DPNT BEN_PL_BNF BEN_PER_IN_LER BEN_PTNL_LER_FOR_PER BEN_ELIG_PER_F "
+                          "BEN_ELIG_PER_OPT_F BEN_ELIG_PER_ELCTBL_CHC BEN_ENRT_BNFT BEN_ENRT_RT BEN_PIL_ELCTBL_CHC_POPL BEN_PRTT_ENRT_ACTN "
+                          "BEN_PRTT_ENRT_CTFN_PRVDD BEN_PER_BENEFIT_GROUP_F BEN_PER_BNFTS_BAL_F BEN_PER_LE_HABITS_COV_F BEN_PER_BNF_ORG "
+                          "BEN_BILL_CHARGES BEN_BILL_PAYMENTS BEN_EXTRACT_REQUEST BEN_EXTRACT_REQ_DETAILS PER_ALL_PEOPLE_F PER_PERSON_NAMES_F "
+                          "PER_CONTACT_RELSHIPS_F PER_ALL_ASSIGNMENTS_M HRC_INTEGRATION_KEY_MAP",
+            "setup": "BEN_PGM_F BEN_PL_F BEN_PL_TYP_F BEN_OPT_F BEN_OIPL_F BEN_PLIP_F BEN_PTIP_F BEN_OIPLIP_F BEN_LER_F BEN_LEE_RSN_F "
+                     "BEN_ENRT_PERD BEN_YR_PERD BEN_POPL_YR_PERD BEN_ACTY_BASE_RT_F BEN_VRBL_RT_PRFL_F BEN_CVG_AMT_CALC_MTHD_F "
+                     "BEN_ELIGY_PRFL BEN_PRTN_ELIG_F BEN_PRTN_ELIG_PRFL_F BEN_BENFTS_GRP BEN_BNFTS_BAL_F BEN_ACTN_TYP BEN_PL_CARRIER "
+                     "BEN_DSGN_RQMT_F",
+        },
+        "hdl": [("example-of-loading-beneficiary-enrollments.html", "example-of-loading-person-habits.html")],
+    },
+    "fusion-talent-mgmt": {
+        "rest": {"hcm": {
+            "profiles-skills": "talentPersonProfiles careerInterests talentExternalCandidatesLOV talentRatings talentCareerInsights "
+                               "talentSkillAssociations talentProviderSkillItems talentProviderCertificationItems personalIntents "
+                               "developmentIntents",
+            "goals": "performanceGoals libraryGoals goalPlans goalPlanAssignees goalPlanGoalWeights goalActions goalsProgressDetails perfCycles "
+                     "devGoalPersonDetails searchGoals",
+            "performance-feedback": "performanceEvaluations checkInDocuments givenFeedbacks talentReviewTasks "
+                                    "talentReviewTemplateConfigRatings questionnaires questions questionnaireParticipants questionnaireTemplates",
+            "lovs": "contentItemsLov contentTypesLOV profilesLov profileTypeSectionsLOV talentProfileItemsLOV talentProfileSectionSubscribersLOV "
+                    "ratingModelsLOV ratingLevelsLOV reviewPeriodsLOV goalPlansLOV goalPlanSetsLOV libraryGoalsLOV successionPlansLOV "
+                    "talentPoolsLOV performanceTemplateDocumentNamesLOV performanceTemplateTaskNamesLOV checkInTemplatesLOV "
+                    "questionnairesLOV questionsLOV majorsLOV commonLookupsLOV",
+        }},
+        "tables": {
+            "profiles": "HRT_PROFILES_B HRT_PROFILES_TL HRT_PROFILE_ITEMS HRT_PROFILE_RELATIONS HRT_PROFILE_TYPES_B HRT_PROFILE_TYP_SECTIONS "
+                        "HRT_CONTENT_ITEMS_B HRT_CONTENT_ITEMS_TL HRT_CONTENT_ITEMS_VL HRT_CONTENT_TYPES_B HRT_CONTENT_TYPES_TL "
+                        "HRT_CONTENT_ITEM_RLATS HRT_RATING_MODELS_B HRT_RATING_MODELS_TL HRT_RATING_LEVELS_B HRT_RATING_LEVELS_TL "
+                        "HRT_QUALIFIERS_B HRT_QUALIFIER_SETS_B HRT_ESTABLISHMENTS_B HRT_REVIEW_PERIODS_B HRT_POOLS_B HRT_POOL_MEMBERS "
+                        "HRT_SKILLS_ASSIGNMENTS HRT_SKILLS_ASSIGNEE",
+            "goals-performance": "HRG_GOALS HRG_GOAL_MEASUREMENTS HRG_GOAL_ALIGNMENTS HRG_GOAL_ACTIONS HRG_GOAL_PLANS_B HRG_GOAL_PLANS_TL "
+                                 "HRG_GOAL_PLAN_GOALS HRG_GOAL_PLN_ASSIGNMENTS HRG_GOAL_PLAN_SETS_B HRA_EVALUATIONS HRA_EVAL_PARTICIPANTS "
+                                 "HRA_EVAL_ROLES HRA_EVAL_SECTIONS HRA_EVAL_ITEMS HRA_EVAL_RATINGS HRA_EVAL_STEPS HRA_CHECK_IN_MEETINGS "
+                                 "HRA_FEEDBACK_REQUEST HRA_FEEDBACK_RESPONSE HRA_DOC_TYPES_B",
+            "succession-review": "HRM_PLANS HRM_PLAN_CANDIDATES HRM_PLAN_INCUMBENTS HRM_PLAN_OWNERS HRM_PLAN_TALENTPOOLS HRM_PLAN_EXTERNAL_CANDIDATES "
+                                 "HRR_MEETINGS HRR_MEETING_REVIEWEES HRR_MEETING_PARTICIPANTS HRR_DASHBOARDS HRQ_QUESTIONNAIRES_B HRQ_QUESTIONS_B "
+                                 "HRQ_QSTN_RESPONSES HRQ_QSTNR_RESPONSES HRQ_QSTNR_PARTICIPANTS PER_ALL_PEOPLE_F PER_PERSON_NAMES_F "
+                                 "PER_ALL_ASSIGNMENTS_M HRC_INTEGRATION_KEY_MAP",
+        },
+        "hdl": [("guidelines-for-loading-skills.html", "guidelines-for-loading-skills.html"),
+                ("overview-of-loading-goals-goal-plans-and-goal-plan-sets.html", "examples-of-loading-questionnaires.html")],
+    },
+    "fusion-recruiting-mgmt": {
+        "rest": {"hcm": {
+            "requisitions-offers": "recruitingJobRequisitions recruitingJobOffers recruitingJobOfferActions recruitingUICreateOrUpdateJobOffers "
+                                   "jobDistributionDetails jobPostingDetails",
+            "candidates": "recruitingCandidates recruitingCandidateDetails recruitingCandidateDuplicates recruitingCandidateExtraInformation "
+                          "recruitingCandidatePIIData recruitingJobApplications recruitingUIProspects recruitingAgencyCandidatesLOV",
+            "career-sites": "recruitingCESites recruitingCEJobRequisitions recruitingCEJobRequisitionDetails recruitingCECandidates "
+                            "recruitingCEJobApplications recruitingCEApplyFlows recruitingCEReferrals recruitingCESourceTrackings "
+                            "recruitingICEJobRequisitions recruitingICEJobApplications recruitingJobSitePostedJobs "
+                            "recruitingJobSiteCandidates recruitingJobSiteJobApplications recruitingJobSiteApplyFlows",
+            "partners": "bcCandidateDetails bcCandidateResults bcScreeningPackages recruitingAssessmentAccountPackages "
+                        "recruitingCandidateAssessmentResults recruitingBGCheckAccountPackages recruitingTaxCreditsAccountPackages "
+                        "recruitingTaxCreditsCandidateDetails recruitingTaxCreditsCandidateResults recruitingPartnerCandidateDetails",
+            "lovs": "recruitingJobRequisitionsLOV recruitingCandidatesLOV recruitingJobOffersLOV recruitingCandidatePoolsLOV "
+                    "recruitingJobRequisitionTemplatesLOV recruitingLocationsLOV recruitingOrganizationsLOV recruitingRepresentativesLOV "
+                    "recruitingSourcesLOV recruitingSourceMediumsLOV recruitingApplyFlowsLOV recruitingCESitesLOV recruitingPersonTypesLOV "
+                    "recruitingGeographyHierarchyLocationsLOV recruitingHierarchyLocations recruitingJobFamilies recruitingTPPartnersLOV "
+                    "commonLookupsLOV",
+        }},
+        "tables": {
+            "requisitions-applications": "IRC_REQUISITIONS_B IRC_REQUISITIONS_TL IRC_REQUISITIONS_VL IRC_REQ_LOCATIONS IRC_REQ_WORK_LOCATIONS "
+                                         "IRC_REQ_LANGUAGES IRC_PUBLISHED_JOBS IRC_TEAM_MEMBERS IRC_DESCRIPTIONS_B IRC_DESC_VERSIONS_B "
+                                         "IRC_SUBMISSIONS IRC_CS_PROGRESS_HISTORY IRC_PROCESSES_B IRC_PHASES_B IRC_PHASES_TL IRC_PHASES_VL "
+                                         "IRC_STATES_B IRC_STATES_TL IRC_STATES_VL IRC_LC_REASONS_B IRC_OFFERS IRC_IS_INTERVIEWS "
+                                         "IRC_IS_SCHEDULES_B IRC_REGULATORY_RESPONSES IRC_JA_EXTRA_INFO PER_ALL_ASSIGNMENTS_M",
+            "candidates": "IRC_CANDIDATES IRC_CAND_PREFERENCES IRC_CAND_PREF_LOCATIONS IRC_CAND_DUP_CHECK_SUMMARY IRC_CAND_POOL_MEMBERS "
+                          "IRC_POOLS_V IRC_PROSPECTS IRC_RF_REFERRALS IRC_SOURCE_TRACKING IRC_DIMENSION_DEF_B IRC_INTERACTIONS "
+                          "IRC_BC_CAND_SCREENINGS IRC_BC_CAND_RESULTS IRC_ASMT_RESULTS IRC_TC_CAND_PKG_RESULTS IRC_AGENCIES IRC_AGENTS "
+                          "IRC_CX_SITES_B IRC_CX_SITES_TL IRC_GEO_HIERARCHIES IRC_GEO_HIER_NODES IRC_REC_EVENTS_B IRC_CAMPAIGNS_B "
+                          "IRC_CAND_EMAIL_ADDRESS_V IRC_CAND_PREFERRED_PHONE_V IRC_CANDIDATE_ADDRESS_V PER_ALL_PEOPLE_F "
+                          "PER_PERSON_NAMES_F HRC_INTEGRATION_KEY_MAP",
+        },
+        "hdl": [("can-i-load-any-type-of-requisition-using-the-requisition-object.html",
+                 "can-i-load-any-type-of-requisition-using-the-requisition-object.html"),
+                ("overview-of-loading-candidates.html", "examples-of-loading-job-offers.html")],
+    },
+    "fusion-learning-mgmt": {
+        "rest": {"hcm": {
+            "records": [("learnerLearningRecords", r"^(?!(?:.*/child/){2})")],
+            "assignments": "learningAssignments learningAssignmentProfiles learningCriteriaLists learningItemAudiences",
+            "catalog": [("learningCourses", r"^(?!(?:.*/child/){3})"), ("learningPaths", r"^(?!(?:.*/child/){3})"),
+                        ("learningSelfPacedItems", r"^(?!(?:.*/child/){3})"), ("learningEvents", r"^(?!(?:.*/child/){3})"),
+                        ("learningContentItems", ""), ("learningCatalogProfiles", ""), ("learningClassrooms", ""),
+                        ("learningInstructors", ""), ("learningTrainingSuppliers", ""), ("wlfClassificationMappings", ""),
+                        ("wlfProviderSkillMappings", ""), ("wlfCalendarEventTemplates", "")],
+        }},
+        "tables": {
+            "catalog": "WLF_LEARNING_ITEMS_F WLF_LEARNING_ITEMS_F_TL WLF_LEARNING_ITEMS_F_VL WLF_LI_COURSES_F WLF_LI_CLASSES_F WLF_LI_ACTIVITIES_F "
+                       "WLF_LI_SPECIALIZATIONS_F WLF_LI_SECTIONS_F WLF_LI_HIERARCHIES_F WLF_LI_RELATIONS_F WLF_LI_COMMUNITIES_F "
+                       "WLF_LI_ELEARNINGS_F WLF_LI_CONTENT_F WLF_LI_VIDEOS_F WLF_LI_OBSERVERS_F WLF_LI_ACCESS_GROUPS_F WLF_LI_AG_RELATIONS_F "
+                       "WLF_LI_ADHOC_ITEMS_B WLF_LEARNING_PLANS_F WLF_ACCESS_PERMISSIONS_F WLF_RESOURCES_B WLF_INSTRUCTOR_RESOURCES "
+                       "WLF_CM_CONTENTS_B WLF_PRICING_RULES_F WLF_PRICING_COMPONENTS_F",
+            "records": "WLF_ASSIGNMENT_RECORDS_F WLF_ASSIGNMENT_TASKS_F WLF_ASSIGNMENT_DESTINATIONS_F WLF_ASSIGNMENT_RULES "
+                       "WLF_EVENTS WLF_EVENT_ASSIGNMENTS_F WLF_EVENT_ATTEMPTS WLF_LMC_ATTEMPTS WLF_LMC_PERFORMANCES WLF_CERTIFICATES "
+                       "WLF_PAY_TRANSACTIONS WLF_PLAN_RECORDS_F WLF_PERSON_GROUPS WLF_LEARN_COMPLETION_DETAILS_V WLF_ACTIVITY_STATUS_V "
+                       "WLF_CLASS_ASSIGNMENT_RECORDS_F WLF_PH_DESTINATIONS_F PER_ALL_PEOPLE_F PER_PERSON_NAMES_F PER_ALL_ASSIGNMENTS_M "
+                       "HRC_INTEGRATION_KEY_MAP",
+        },
+        "hdl": [("guidelines-for-loading-a-course-to-oracle-learning-using-coursev3.html",
+                 "guidelines-for-loading-legacy-learning-items-to-oracle-learning.html")],
+    },
 }
