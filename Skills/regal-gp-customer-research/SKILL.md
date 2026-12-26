@@ -330,4 +330,4 @@ Primary sources (each reference file carries its own citations):
 - Project: `AIX-GreenLight/docs/playbooks/ax-to-fusion-fbdi-conversion-playbook.md` (the proven
   AX pattern), Greenlight skills "Oracle Customer Conversion Rules", "Great Plains ERP Skill",
   "Oracle Load Error Prediction", and the sibling skills `ax-erp-source`,
-  `great-plains-erp-source`, `ar-transaction-conversion-profiling`.
+  `great-plains-erp-source`, `fusion-receivables-mgmt`.
