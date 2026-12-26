@@ -94,70 +94,14 @@
       ]
     },
     {
-      "name": "hcm-grades-data-profiling",
-      "description": "Profile client HCM GRADES conversion artifacts as an Oracle Fusion HCM functional architect — validate a grade conversion file (the HDL grade objects: GradeLadder, Grade, GradesInLadder, GradeStep, GradeRate/Value, StepRate/Value) for load-readiness and reverse- engineer the client's grade,…",
-      "version": "1.0.0",
+      "name": "fusion-workforce-structures-mgmt",
+      "description": "Create, change, query and convert jobs, grades, positions, locations and organizations in Oracle Fusion Cloud HCM across REST APIs, HCM Data Loader and the PER_ and HR_ tables, plus source-data profiling and load validation. Replaces the hcm grades, job, location, organization and position profiling skills.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-hcm",
-      "source": "./Skills/hcm-grades-data-profiling",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "hcm-job-conversion-profiling",
-      "description": "Profile client HCM JOB conversion artifacts as an Oracle Fusion HCM functional architect — validate a Job conversion file (the HDL Job.dat / job extract) for load- readiness and reverse-engineer the job catalog, job-family/function, and set/legislation model.",
-      "version": "1.0.0",
-      "author": {
-        "name": "Jonathan Stevenson"
-      },
-      "category": "oracle-hcm",
-      "source": "./Skills/hcm-job-conversion-profiling",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "hcm-location-conversion-profiling",
-      "description": "Profile client HCM LOCATION conversion artifacts as an Oracle Fusion HCM functional architect — validate a Location conversion file (the HDL Location.dat / location extract) for load-readiness and reverse-engineer the location inventory, address/ geography model, and set link.",
-      "version": "1.0.0",
-      "author": {
-        "name": "Jonathan Stevenson"
-      },
-      "category": "oracle-hcm",
-      "source": "./Skills/hcm-location-conversion-profiling",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "hcm-organization-conversion-profiling",
-      "description": "Profile client HCM ORGANIZATION conversion artifacts as an Oracle Fusion HCM functional architect — validate an organization conversion file (the HDL Organization.dat / org-unit extract) for load-readiness and reverse-engineer the org tree, classifications, and cost- center link.",
-      "version": "1.0.0",
-      "author": {
-        "name": "Jonathan Stevenson"
-      },
-      "category": "oracle-hcm",
-      "source": "./Skills/hcm-organization-conversion-profiling",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "hcm-position-conversion-profiling",
-      "description": "Profile client HCM POSITION conversion artifacts as an Oracle Fusion HCM functional architect — validate a Position conversion file (the HDL Position.dat / position extract) for load-readiness and reverse-engineer the position catalog, its department/job/location/ grade references, and the…",
-      "version": "1.0.0",
-      "author": {
-        "name": "Jonathan Stevenson"
-      },
-      "category": "oracle-hcm",
-      "source": "./Skills/hcm-position-conversion-profiling",
+      "source": "./Skills/fusion-workforce-structures-mgmt",
       "strict": false,
       "skills": [
         "./"
@@ -178,112 +122,98 @@
       ]
     },
     {
-      "name": "hcm-salary-conversion-profiling",
-      "description": "Profile client HCM SALARY conversion artifacts as an Oracle Fusion HCM / Compensation functional architect — validate a salary conversion file (the HDL Salary.dat / salary extract) for load-readiness and reverse-engineer the salary-basis, rate, and effective- dating model.",
-      "version": "1.0.0",
+      "name": "fusion-compensation-mgmt",
+      "description": "Create, change, query and convert salaries, salary bases and pay ranges in Oracle Fusion Cloud HCM across REST APIs, HCM Data Loader (Salary.dat) and the CMP_ tables, plus source-data profiling and load validation. Replaces hcm-salary-conversion-profiling.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-hcm",
-      "source": "./Skills/hcm-salary-conversion-profiling",
+      "source": "./Skills/fusion-compensation-mgmt",
       "strict": false,
       "skills": [
         "./"
       ]
     },
     {
-      "name": "hcm-worker-data-profiling",
-      "description": "Profile client HCM WORKER / PERSON conversion artifacts as an Oracle Fusion HCM functional architect — validate the worker load (Worker, PersonName, Assignment, and the person/ assignment sub-entities) for load-readiness and reverse-engineer the workforce population and worker operating model.…",
-      "version": "1.0.0",
+      "name": "fusion-employee-mgmt",
+      "description": "Create, change, terminate, query and convert employees in Oracle Fusion Cloud HCM across REST APIs, HCM Data Loader (Worker.dat) and the PER_* tables, plus worker source-data profiling and load validation. Replaces hcm-worker-data-profiling.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-hcm",
-      "source": "./Skills/hcm-worker-data-profiling",
+      "source": "./Skills/fusion-employee-mgmt",
       "strict": false,
       "skills": [
         "./"
       ]
     },
     {
-      "name": "ap-invoice-conversion-profiling",
-      "description": "Profile client ACCOUNTS PAYABLE conversion artifacts as an Oracle Fusion Payables functional architect — validate an AP invoice / open-liability conversion file (the FBDI Payables Invoice Import header + lines interfaces) for load-readiness and reverse- engineer the supplier, payment-terms, and…",
-      "version": "1.0.0",
+      "name": "fusion-payables-mgmt",
+      "description": "Create, validate, hold, pay, query and convert supplier invoices, payments, suppliers and bank accounts in Oracle Fusion Cloud across REST APIs, FBDI load files and the AP_, POZ_ and IBY_ tables, plus source-data profiling and load validation. Replaces ap-invoice-conversion-profiling.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-finance-scm",
-      "source": "./Skills/ap-invoice-conversion-profiling",
+      "source": "./Skills/fusion-payables-mgmt",
       "strict": false,
       "skills": [
         "./"
       ]
     },
     {
-      "name": "ar-transaction-conversion-profiling",
-      "description": "Profile client ACCOUNTS RECEIVABLE conversion artifacts as an Oracle Fusion Receivables functional architect — validate an AR open-receivables conversion file (the AutoInvoice FBDI: RA_INTERFACE_LINES_ALL + optional distributions) for load-readiness and reverse- engineer the customer,…",
-      "version": "1.0.0",
+      "name": "fusion-receivables-mgmt",
+      "description": "Create, apply, credit, query and convert customer invoices, credit memos, receipts and customers in Oracle Fusion Cloud across REST APIs, FBDI load files (AutoInvoice, lockbox, Customer Import) and the RA_, AR_ and HZ_ tables, plus source-data profiling and load validation. Replaces ar-transaction-conversion-profiling.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-finance-scm",
-      "source": "./Skills/ar-transaction-conversion-profiling",
+      "source": "./Skills/fusion-receivables-mgmt",
       "strict": false,
       "skills": [
         "./"
       ]
     },
     {
-      "name": "fa-asset-conversion-profiling",
-      "description": "Profile client FIXED ASSETS conversion artifacts as an Oracle Fusion Assets functional architect — validate an asset / Mass Additions conversion file (the FBDI Mass Additions import: FA_MASS_ADDITIONS) for load-readiness and reverse-engineer the asset-category, depreciation, and cost-vs-reserve…",
-      "version": "1.0.0",
+      "name": "fusion-assets-mgmt",
+      "description": "Load, change, query and convert fixed assets in Oracle Fusion Cloud across FBDI load files (Mass Additions, adjustments, retirements, transfers), the available REST resources and the FA_ tables, plus asset register profiling and load validation. Replaces fa-asset-conversion-profiling.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-finance-scm",
-      "source": "./Skills/fa-asset-conversion-profiling",
+      "source": "./Skills/fusion-assets-mgmt",
       "strict": false,
       "skills": [
         "./"
       ]
     },
     {
-      "name": "finance-data-profiling",
-      "description": "Profile client-provided FINANCE data artifacts as an Oracle Fusion Financials functional architect, to reverse-engineer the client's current-state operating model and translate it into Fusion configuration decisions, conversion items, and a current-state summary.",
-      "version": "1.0.0",
+      "name": "fusion-ledger-mgmt",
+      "description": "Load, reverse, query and convert journals, balances, budgets, rates and chart-of-accounts values in Oracle Fusion Cloud across REST APIs, FBDI load files and the GL_ and XLA_ tables, plus trial balance and finance extract profiling. Replaces gl-journal-conversion-profiling and finance-data-profiling.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-finance-scm",
-      "source": "./Skills/finance-data-profiling",
+      "source": "./Skills/fusion-ledger-mgmt",
       "strict": false,
       "skills": [
         "./"
       ]
     },
     {
-      "name": "gl-journal-conversion-profiling",
-      "description": "Profile client GENERAL LEDGER journal-conversion artifacts as an Oracle Fusion Financials (GL) functional architect — validate a GL_INTERFACE / FBDI Journal Import file for load-readiness and reverse-engineer the chart of accounts and opening-balance conversion.",
-      "version": "1.0.0",
+      "name": "fusion-inventory-mgmt",
+      "description": "Create, transact, query and convert items, on-hand stock, lots, serials and standard costs in Oracle Fusion Cloud SCM across REST APIs, FBDI load files and the EGP_, INV_ and CST_ tables, plus stock balance profiling and load validation. Replaces inventory-onhand-conversion-profiling.",
+      "version": "2.0.0",
       "author": {
         "name": "Jonathan Stevenson"
       },
       "category": "oracle-finance-scm",
-      "source": "./Skills/gl-journal-conversion-profiling",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "inventory-onhand-conversion-profiling",
-      "description": "Profile client ON-HAND INVENTORY BALANCE conversion artifacts as an Oracle Fusion SCM (Inventory & Cost Management) functional architect — validate an on-hand quantity / inventory- balance conversion file (the FBDI on-hand quantity and cost interfaces) for load-readiness and reverse-engineer the…",
-      "version": "1.0.0",
-      "author": {
-        "name": "Jonathan Stevenson"
-      },
-      "category": "oracle-finance-scm",
-      "source": "./Skills/inventory-onhand-conversion-profiling",
+      "source": "./Skills/fusion-inventory-mgmt",
       "strict": false,
       "skills": [
         "./"
@@ -341,7 +271,9 @@
       "category": "oracle-integration",
       "source": "./Skills/oic-rest-api",
       "strict": false,
-      "skills": ["./"]
+      "skills": [
+        "./"
+      ]
     },
     {
       "name": "oic-skill",
@@ -486,7 +418,7 @@
     {
       "name": "regal-gp-customer-research",
       "description": "Convert Microsoft Dynamics GP (Great Plains) customers for the Regal / Cineworld Picturehouse UK companies into Oracle Fusion Receivables customers through the Customer Import FBDI.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jonathan Stevenson"
       },

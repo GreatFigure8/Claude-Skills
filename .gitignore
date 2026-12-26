@@ -34,3 +34,7 @@ docs/epics/*/status/
 docs/epics/*/CANCEL
 .claude/stories/
 Skills/*-workspace/
+
+# Fusion skill builds
+/dist/
+/tools/fusion-skills/.cache/
